@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard (Demo Prototype) — VALEN Estates</title>
+  <meta name="description" content="Front-end UI demonstration for managing property listings, availability statuses, enquiries, and site visits using browser localStorage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body data-page="admin">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header class="site-header is-solid" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark" aria-label="VALEN Estates Home"><svg class="brand-mark__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4" y="4" width="17" height="17" /><rect x="11" y="11" width="17" height="17" /></svg><span class="brand-mark__text"><span class="brand-mark__name">VALEN</span><span class="brand-mark__sub">ADMIN DEMO</span></span></a>
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Public Home</a>
+        <a href="properties.html" class="nav-link">Listings</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions"><a href="properties.html" class="header-cta">View Live Site</a><button type="button" class="menu-toggle" aria-label="Open full navigation menu" aria-expanded="false" aria-controls="siteDrawer"><span></span><span></span><span></span></button></div>
+    </div>
+  </header>
+
+  <div id="siteDrawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation drawer">
+    <div class="mobile-drawer__backdrop" data-drawer-close></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top"><span class="brand-mark__text"><span class="brand-mark__name">VALEN</span><span class="brand-mark__sub">ESTATES · DIRECTORY</span></span><button type="button" class="drawer-close" data-drawer-close aria-label="Close navigation menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <nav class="drawer-nav" aria-label="Complete page directory">
+        <a href="index.html" class="drawer-nav__link">Home <span class="num">01</span></a>
+        <a href="about.html" class="drawer-nav__link">About Us <span class="num">02</span></a>
+        <a href="properties.html" class="drawer-nav__link">All Properties <span class="num">03</span></a>
+        <a href="property-details.html?id=VE-101" class="drawer-nav__link">Property Details <span class="num">04</span></a>
+        <a href="residential.html" class="drawer-nav__link">Residential <span class="num">05</span></a>
+        <a href="commercial.html" class="drawer-nav__link">Commercial <span class="num">06</span></a>
+        <a href="projects.html" class="drawer-nav__link">Projects <span class="num">07</span></a>
+        <a href="services.html" class="drawer-nav__link">Services <span class="num">08</span></a>
+        <a href="agents.html" class="drawer-nav__link">Agents <span class="num">09</span></a>
+        <a href="blog.html" class="drawer-nav__link">Insights <span class="num">10</span></a>
+        <a href="testimonials.html" class="drawer-nav__link">Testimonials <span class="num">11</span></a>
+        <a href="contact.html" class="drawer-nav__link">Contact <span class="num">12</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="mainContent" class="admin-shell band--deep">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:1.75rem;">
+        <div>
+          <span class="eyebrow eyebrow--line">Additional Functional Interface</span>
+          <h1 class="section-heading" style="margin-top:0.5rem;">Admin <em>dashboard</em> prototype</h1>
+        </div>
+        <button type="button" id="adminResetDemo" class="btn btn--outline btn--sm">Reset Demo Data</button>
+      </div>
+
+      <div class="admin-banner" role="note">
+        <div>
+          <strong style="color:var(--accent-bronze-light);letter-spacing:0.1em;text-transform:uppercase;font-size:0.72rem;display:block;margin-bottom:0.2rem;">Front-End Only Demonstration (NFR-11 · TC-12)</strong>
+          This interface uses browser <code>localStorage</code> to simulate adding/editing listings, updating statuses, and viewing enquiry/site-visit logs. Secure multi-user authentication, server-side storage, email delivery, and cross-device sync require a backend outside the approved HTML/CSS/JS stack.
+        </div>
+      </div>
+
+      <div class="admin-kpi-grid">
+        <div class="admin-kpi"><span>Total Listings (Local)</span><strong id="kpiTotalProps">0</strong></div>
+        <div class="admin-kpi"><span>Available</span><strong id="kpiAvailable">0</strong></div>
+        <div class="admin-kpi"><span>Enquiries (Local)</span><strong id="kpiEnquiries">0</strong></div>
+        <div class="admin-kpi"><span>Site Visits (Local)</span><strong id="kpiVisits">0</strong></div>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="Admin sections">
+        <button type="button" class="tab-btn is-active" data-admin-tab="listings">Manage Properties</button>
+        <button type="button" class="tab-btn" data-admin-tab="enquiries">Enquiries Inbox</button>
+        <button type="button" class="tab-btn" data-admin-tab="visits">Site Visit Requests</button>
+      </div>
+
+      <!-- PANE 1: LISTINGS -->
+      <div data-admin-pane="listings">
+        <div class="table-wrap" style="margin-bottom:2.5rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Property</th>
+                <th>Category / Type</th>
+                <th>Price (Sample)</th>
+                <th>Availability Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminListingsBody"></tbody>
+          </table>
+        </div>
+
+        <form id="adminPropForm" style="background:var(--bg-charcoal);border:1px solid var(--border-dark);padding:clamp(1.5rem,3vw,2.5rem);" novalidate>
+          <input type="hidden" id="adminEditId" value="" />
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+            <h2 id="adminFormTitle" class="sub-heading" style="color:var(--text-white);">Add New Property (Demo)</h2>
+            <button type="button" id="adminCancelEdit" class="btn btn--outline btn--sm" style="display:none;">Cancel Edit</button>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label" for="apTitle">Property Title <span class="req">*</span></label><input id="apTitle" name="title" class="form-control" required placeholder="e.g. Slate Courtyard Villa" /><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apCategory">Division</label><select id="apCategory" name="category" class="form-control"><option>Residential</option><option>Commercial</option></select><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apType">Property Type</label><select id="apType" name="type" class="form-control"><option>Villa</option><option>Apartment</option><option>Independent House</option><option>Plot</option><option>Commercial Space</option></select><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apStatus">Status</label><select id="apStatus" name="status" class="form-control"><option>Available</option><option>Under Construction</option><option>Rented</option><option>Sold</option></select><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apLocation">Location / District <span class="req">*</span></label><input id="apLocation" name="location" class="form-control" required placeholder="e.g. Coastal Ridge" /><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apCity">City <span class="req">*</span></label><input id="apCity" name="city" class="form-control" required placeholder="e.g. Cedar Valley" /><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apPrice">Price Value (USD) <span class="req">*</span></label><input id="apPrice" name="priceValue" type="number" min="1" class="form-control" required placeholder="2500000" /><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apArea">Area (sq ft) <span class="req">*</span></label><input id="apArea" name="areaSqFt" type="number" min="100" class="form-control" required placeholder="3800" /><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apBeds">Bedrooms</label><input id="apBeds" name="bedrooms" type="number" min="0" value="3" class="form-control" /><div class="form-error"></div></div>
+            <div class="form-group"><label class="form-label" for="apBaths">Bathrooms</label><input id="apBaths" name="bathrooms" type="number" min="0" value="3" class="form-control" /><div class="form-error"></div></div>
+            <div class="form-group form-group--full">
+              <label class="form-label" for="apImage">Cover Image Asset</label>
+              <select id="apImage" name="image" class="form-control">
+                <option value="assets/images/prop-maple-pavilion.jpg">Maple Pavilion</option>
+                <option value="assets/images/prop-cliffside-villa.jpg">Cliffside Residence</option>
+                <option value="assets/images/prop-courtyard-home.jpg">Courtyard Home</option>
+                <option value="assets/images/prop-oak-stone-villa.jpg">Oak &amp; Stone Interior</option>
+                <option value="assets/images/prop-desert-pavilion.jpg">Desert Pavilion</option>
+                <option value="assets/images/prop-riverbend-estate.jpg">Monolith Terrace</option>
+                <option value="assets/images/prop-skyline-penthouse.jpg">Skyline Penthouse</option>
+                <option value="assets/images/prop-glass-office.jpg">Glass Office Tower</option>
+                <option value="assets/images/prop-retail-showroom.jpg">Retail Showroom</option>
+                <option value="assets/images/prop-industrial-hub.jpg">Industrial Hub</option>
+              </select>
+              <div class="form-error"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary" style="margin-top:1.5rem;">Save Property to Local Demo</button>
+        </form>
+      </div>
+
+      <!-- PANE 2: ENQUIRIES -->
+      <div data-admin-pane="enquiries" style="display:none;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID / Date</th><th>Visitor</th><th>Reference</th><th>Message</th><th>Status</th></tr>
+            </thead>
+            <tbody id="adminEnquiriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PANE 3: VISITS -->
+      <div data-admin-pane="visits" style="display:none;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID / Logged</th><th>Visitor</th><th>Property / Project</th><th>Requested Slot</th><th>Notes</th></tr>
+            </thead>
+            <tbody id="adminVisitsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border:none;">
+        <span>&copy; 2026 VALEN ESTATES · ADMIN DEMO PROTOTYPE</span>
+        <span class="footer-note">Changes persist only in your browser localStorage. No real backend or authentication is connected.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-label="Indicative architectural villa floor plan drawing">
+  <rect width="960" height="680" fill="#F1EEE8"/>
+  <!-- Fine drafting grid -->
+  <defs>
+    <pattern id="cadGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1A1D20" stroke-opacity="0.05" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+  <rect x="40" y="40" width="880" height="600" fill="url(#cadGrid)" stroke="#1A1D20" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Outer dimension lines (Muted Bronze) -->
+  <g stroke="#8F7354" stroke-width="0.9" fill="none">
+    <line x1="120" y1="90" x2="840" y2="90"/>
+    <line x1="120" y1="82" x2="120" y2="104"/><line x1="840" y1="82" x2="840" y2="104"/>
+    <line x1="84" y1="120" x2="84" y2="560"/>
+    <line x1="76" y1="120" x2="98" y2="120"/><line x1="76" y1="560" x2="98" y2="560"/>
+    <!-- Tick marks -->
+    <line x1="115" y1="95" x2="125" y2="85"/><line x1="835" y1="95" x2="845" y2="85"/>
+    <line x1="79" y1="125" x2="89" y2="115"/><line x1="79" y1="565" x2="89" y2="555"/>
+  </g>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#7D6447">
+    <text x="480" y="80" text-anchor="middle">28.4 M — OVERALL WIDTH (INDICATIVE)</text>
+    <text x="70" y="340" text-anchor="middle" transform="rotate(-90 70 340)">17.6 M — SITE DEPTH</text>
+  </g>
+
+  <!-- Main structural concrete walls -->
+  <g fill="none" stroke="#1A1D20">
+    <!-- Outer architectural shell -->
+    <rect x="120" y="120" width="720" height="440" stroke-width="6"/>
+    <!-- Interior partitions -->
+    <line x1="360" y1="120" x2="360" y2="410" stroke-width="3.5"/>
+    <line x1="600" y1="120" x2="600" y2="330" stroke-width="3.5"/>
+    <line x1="120" y1="300" x2="360" y2="300" stroke-width="3.5"/>
+    <line x1="600" y1="270" x2="840" y2="270" stroke-width="3.5"/>
+    <line x1="360" y1="410" x2="660" y2="410" stroke-width="3.5"/>
+    <!-- Infinity pool basin -->
+    <rect x="155" y="455" width="430" height="82" fill="#D9D4CA" stroke="#1A1D20" stroke-width="2"/>
+    <line x1="155" y1="478" x2="585" y2="478" stroke="#8F7354" stroke-width="0.6" stroke-dasharray="6 5"/>
+    <line x1="155" y1="504" x2="585" y2="504" stroke="#8F7354" stroke-width="0.6" stroke-dasharray="6 5"/>
+    <line x1="155" y1="528" x2="585" y2="528" stroke="#8F7354" stroke-width="0.6" stroke-dasharray="6 5"/>
+    <!-- Glazed sliding door openings -->
+    <rect x="380" y="407" width="190" height="6" fill="#F1EEE8" stroke="#8F7354" stroke-width="1"/>
+    <rect x="155" y="407" width="170" height="6" fill="#F1EEE8" stroke="#8F7354" stroke-width="1"/>
+    <!-- Door swing arcs -->
+    <path d="M360 330 A34 34 0 0 0 326 364" stroke="#8F7354" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M600 220 A32 32 0 0 1 632 252" stroke="#8F7354" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M660 410 A36 36 0 0 1 696 374" stroke="#8F7354" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- Minimal furniture outlines -->
+  <g fill="none" stroke="#58544E" stroke-width="1">
+    <!-- Living salon sofa -->
+    <rect x="405" y="185" width="145" height="34"/>
+    <rect x="405" y="219" width="32" height="58"/>
+    <rect x="454" y="242" width="76" height="42"/>
+    <!-- Dining table -->
+    <rect x="415" y="330" width="128" height="46"/>
+    <!-- Kitchen island -->
+    <rect x="175" y="170" width="130" height="32"/>
+    <rect x="175" y="232" width="130" height="22"/>
+    <!-- Master bed -->
+    <rect x="655" y="150" width="110" height="86"/>
+    <rect x="665" y="156" width="38" height="20"/>
+    <rect x="717" y="156" width="38" height="20"/>
+    <!-- Study / Guest bed -->
+    <rect x="665" y="305" width="120" height="62"/>
+    <!-- Terrace loungers -->
+    <rect x="620" y="472" width="32" height="64"/>
+    <rect x="670" y="472" width="32" height="64"/>
+    <rect x="720" y="472" width="32" height="64"/>
+    <!-- Courtyard planting symbol -->
+    <circle cx="240" cy="355" r="24" stroke="#8F7354"/>
+    <circle cx="240" cy="355" r="10" stroke="#8F7354" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Room labels -->
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#1A1D20" text-anchor="middle">
+    <text x="240" y="152">SHOW KITCHEN</text>
+    <text x="240" y="282" font-size="9" fill="#58544E">PANTRY &amp; SCULLERY</text>
+    <text x="240" y="395" fill="#7D6447">COURTYARD</text>
+    <text x="480" y="156">LIVING GALLERY</text>
+    <text x="480" y="318">DINING PAVILION</text>
+    <text x="720" y="138">PRIMARY SUITE</text>
+    <text x="720" y="294">GUEST SUITE</text>
+    <text x="370" y="502" fill="#1A1D20">INFINITY POOL &amp; REFLECTING BASIN</text>
+    <text x="690" y="458" font-size="9.5" fill="#58544E">TIMBER SUN DECK</text>
+  </g>
+
+  <!-- Architectural Compass & Title Block -->
+  <g transform="translate(868,595)" stroke="#1A1D20" stroke-width="1" fill="none">
+    <circle r="18" stroke="#8F7354"/>
+    <path d="M0 -18 L4 0 L0 18 L-4 0 Z" fill="#1A1D20"/>
+    <text x="0" y="-24" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="9" fill="#1A1D20" stroke="none">N</text>
+  </g>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" fill="#1A1D20">
+    <text x="58" y="612" font-size="11" letter-spacing="2.6" font-weight="600">VALEN ESTATES · INDICATIVE LAYOUT</text>
+    <text x="58" y="628" font-size="9.5" letter-spacing="1.2" fill="#58544E">SCHEMATIC ILLUSTRATION ONLY — NOT FOR CONSTRUCTION OR SURVEY</text>
+  </g>
+</svg>
