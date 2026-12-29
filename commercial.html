@@ -58,6 +58,20 @@
       </nav>
 
       <div class="header-actions">
+        <div class="profile-dropdown">
+          <button type="button" class="profile-trigger" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5" />
+            </svg>
+          </button>
+          <div class="profile-menu" role="menu" aria-label="Account options">
+            <div class="profile-menu__label">Account</div>
+            <a href="login.html" class="profile-menu__link" role="menuitem">Login / Signup</a>
+            <a href="customer-dashboard.html" class="profile-menu__link" role="menuitem">Customer Dashboard</a>
+            <a href="admin.html" class="profile-menu__link" role="menuitem">Admin Dashboard</a>
+          </div>
+        </div>
         <a href="contact.html" class="header-cta">Enquire</a>
         <button type="button" class="menu-toggle" aria-label="Open full navigation menu" aria-expanded="false" aria-controls="siteDrawer">
           <span></span><span></span><span></span>
@@ -96,7 +110,9 @@
 
       <div class="drawer-footer">
         <div class="drawer-footer__links">
-          <a href="admin.html">Admin Demo Console</a>
+          <a href="login.html">Sign In</a>
+          <a href="customer-dashboard.html">Customer Portal</a>
+          <a href="admin.html">Admin Console</a>
           <a data-whatsapp-link target="_blank" rel="noopener">WhatsApp</a>
         </div>
         <p class="meta-text">Demo showcase dataset. Replace sample listings and contact placeholders with approved client data.</p>

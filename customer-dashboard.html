@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Portal — VALEN Estates</title>
+  <meta name="description" content="VALEN Estates Customer Dashboard to view saved properties, track enquiries, request site visits, browse listings, and manage profile settings." />
+  <meta name="theme-color" content="#111315" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="shortcut icon" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body class="app-body" data-page="customer-app">
+  <div class="app-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- FIXED LEFT SIDEBAR (NO PUBLIC MAIN NAVLINKS, NO FOOTER) -->
+    <aside class="app-sidebar" aria-label="Customer portal navigation">
+      <div class="app-sidebar__head">
+        <a href="index.html" class="brand-mark" aria-label="VALEN Estates Home">
+          <svg class="brand-mark__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="35" height="35" stroke="#A58A6A" stroke-opacity="0.52" stroke-width="1"/>
+            <path d="M7.5 17.5L20 7.5L32.5 17.5" stroke="#C1A687" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="10" y1="16" x2="10" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
+            <line x1="30" y1="16" x2="30" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
+            <path d="M13.5 16.5L20 29.5L26.5 16.5" stroke="#F1EEE8" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="6.5" y1="31.5" x2="33.5" y2="31.5" stroke="#C1A687" stroke-width="1.4" stroke-linecap="square"/>
+          </svg>
+          <span class="brand-mark__text">
+            <span class="brand-mark__name">VALEN</span>
+            <span class="brand-mark__sub">ESTATES</span>
+          </span>
+        </a>
+        <button type="button" class="app-sidebar__close" data-sb-close aria-label="Close sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="app-sidebar__role-pill">Customer Portal</div>
+
+      <nav class="app-sidebar__nav">
+        <div class="sb-group-label">My Workspace</div>
+        <button type="button" class="sb-link is-active" data-nav-pane="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-8.5C.8 9.4 2.5 5 6.8 5c2.2 0 3.7 1.2 5.2 2.9C13.5 6.2 15 5 17.2 5c4.3 0 6 4.4 4.3 7.5C19 16.5 12 21 12 21z"/></svg>
+          Saved Properties
+          <span id="badgeSaved" class="sb-badge">0</span>
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="enquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v12H7l-3 3V5z"/></svg>
+          My Enquiries
+          <span id="badgeMyEnqs" class="sb-badge">0</span>
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="visits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          My Site Visits
+          <span id="badgeMyVisits" class="sb-badge">0</span>
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="browse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          Browse Listings
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Profile &amp; Settings
+        </button>
+
+        <div class="sb-group-label">Quick Links</div>
+        <a href="https://wa.me/919876543210?text=Hello%20VALEN%20Estates%2C%20I%20need%20assistance%20from%20my%20Customer%20Portal." target="_blank" rel="noopener" class="sb-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.69 8.23-8.23 8.23z"/></svg>
+          WhatsApp Support
+        </a>
+        <a href="index.html" class="sb-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>
+          Back to Website
+        </a>
+      </nav>
+
+      <div class="app-sidebar__foot">
+        <div class="sb-user">
+          <span id="sbUserAvatar" class="sb-avatar">KR</span>
+          <div class="sb-user__meta">
+            <div id="sbUserName" class="sb-user__name">Karthik Raman</div>
+            <div id="sbUserEmail" class="sb-user__email">customer@valen-estates.example</div>
+          </div>
+        </div>
+        <div class="sb-foot-actions">
+          <button type="button" id="signOutBtn" class="sb-action-btn sb-action-btn--danger">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE (MINIMAL TOPBAR — ZERO MAIN NAVLINKS, ZERO FOOTER) -->
+    <div class="app-main">
+      <header class="app-topbar" role="banner">
+        <div class="app-topbar__left">
+          <button type="button" class="app-menu-btn" data-sb-open aria-label="Open sidebar navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="app-page-title">
+            <span id="topbarCrumb">Client Portal</span>
+            <h1 id="topbarHeading">Overview</h1>
+          </div>
+        </div>
+
+        <div class="app-topbar__right">
+          <button type="button" class="btn btn--primary btn--sm" data-nav-pane="visits">Book Site Visit</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- PANE 1: OVERVIEW -->
+        <section class="app-pane is-active" data-pane="overview" aria-label="Customer overview">
+          <div style="margin-bottom:1.5rem;">
+            <span class="eyebrow eyebrow--line">Welcome Back</span>
+            <h2 class="section-heading" style="margin-top:0.45rem;font-size:clamp(1.85rem,3vw,2.6rem);">Hello, <em id="custWelcomeName">Karthik</em></h2>
+            <p class="meta-text" style="margin-top:0.35rem;">Manage your shortlisted residences, track enquiries, and arrange private viewings in one calm workspace.</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-card__top"><span class="kpi-card__label">Saved Homes</span><span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-8.5C.8 9.4 2.5 5 6.8 5c2.2 0 3.7 1.2 5.2 2.9C13.5 6.2 15 5 17.2 5c4.3 0 6 4.4 4.3 7.5C19 16.5 12 21 12 21z"/></svg></span></div>
+              <div id="custKpiSaved" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Shortlisted properties</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__top"><span class="kpi-card__label">My Enquiries</span><span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v12H7l-3 3V5z"/></svg></span></div>
+              <div id="custKpiEnqs" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Synced to advisor inbox</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__top"><span class="kpi-card__label">Site Visits</span><span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></div>
+              <div id="custKpiVisits" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Scheduled &amp; requested</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__top"><span class="kpi-card__label">Available Now</span><span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg></span></div>
+              <div id="custKpiMatches" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Open active listings</div>
+            </div>
+          </div>
+
+          <div class="panel-grid-main">
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Shortlisted Highlights</h2><p>Your saved residences and spaces</p></div>
+                <button type="button" class="btn btn--outline btn--sm" data-nav-pane="saved">View All Saved</button>
+              </div>
+              <div id="custOverviewSaved" class="dash-prop-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));"></div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Upcoming Visits</h2><p>Your private viewing requests</p></div>
+                <button type="button" class="btn btn--outline btn--sm" data-nav-pane="visits">Schedule</button>
+              </div>
+              <div id="custOverviewVisits" class="feed-list"></div>
+              <div style="margin-top:1.35rem;padding-top:1rem;border-top:1px solid var(--border-dark-soft);display:flex;gap:0.6rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn--primary btn--sm" data-nav-pane="browse">Explore Listings</button>
+                <button type="button" class="btn btn--outline btn--sm" data-nav-pane="enquiries">Ask Advisor</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 2: SAVED PROPERTIES -->
+        <section class="app-pane" data-pane="saved" aria-label="Saved properties">
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <div><h2>Saved Shortlist</h2><p>Click the heart icon to remove or visit any listing to inspect floor plans</p></div>
+              <button type="button" class="btn btn--outline btn--sm" data-nav-pane="browse">+ Add More</button>
+            </div>
+            <div id="custSavedGrid" class="dash-prop-grid"></div>
+          </div>
+        </section>
+
+        <!-- PANE 3: MY ENQUIRIES -->
+        <section class="app-pane" data-pane="enquiries" aria-label="My enquiries">
+          <div class="panel-grid-main">
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Enquiry History</h2><p>Updates immediately when the Admin Console updates status</p></div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" style="min-width:560px;">
+                  <thead><tr><th>ID / Date</th><th>Reference</th><th>Message</th><th>Status</th></tr></thead>
+                  <tbody id="custEnquiriesBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <form id="custEnquiryForm" class="dash-card" novalidate>
+              <div class="dash-card__head">
+                <div><h2>New Enquiry</h2><p>Logged directly to Admin Console</p></div>
+              </div>
+              <div class="form-group" style="margin-bottom:0.95rem;">
+                <label class="form-label" for="cePropRef">Property Reference <span class="req">*</span></label>
+                <select id="cePropRef" name="propertyRef" class="form-control" required></select>
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:1.1rem;">
+                <label class="form-label" for="ceCustMsg">Message <span class="req">*</span></label>
+                <textarea id="ceCustMsg" name="message" class="form-control" required placeholder="Ask about availability, floor plans, or financing options..."></textarea>
+                <div class="form-error"></div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%;">Submit Enquiry</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- PANE 4: MY SITE VISITS -->
+        <section class="app-pane" data-pane="visits" aria-label="My site visits">
+          <div class="panel-grid-main">
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Viewing Schedule</h2><p>Track all private visit requests</p></div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" style="min-width:600px;">
+                  <thead><tr><th>ID / Logged</th><th>Property</th><th>Date &amp; Time</th><th>Notes</th><th>Status</th></tr></thead>
+                  <tbody id="custVisitsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <form id="custVisitForm" class="dash-card" novalidate>
+              <div class="dash-card__head">
+                <div><h2>Request Site Visit</h2><p>Select preferred date &amp; time slot</p></div>
+              </div>
+              <div class="form-group" style="margin-bottom:0.95rem;">
+                <label class="form-label" for="cvPropRef">Property <span class="req">*</span></label>
+                <select id="cvPropRef" name="propertyRef" class="form-control" required></select>
+                <div class="form-error"></div>
+              </div>
+              <div class="form-grid" style="margin-bottom:0.95rem;">
+                <div class="form-group">
+                  <label class="form-label" for="cvDate">Date <span class="req">*</span></label>
+                  <input id="cvDate" name="preferredDate" class="form-control" type="date" data-future-date required />
+                  <div class="form-error"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cvTime">Time <span class="req">*</span></label>
+                  <select id="cvTime" name="preferredTime" class="form-control" required>
+                    <option value="">Select</option>
+                    <option>10:00</option>
+                    <option>12:30</option>
+                    <option>15:00</option>
+                    <option>17:30</option>
+                  </select>
+                  <div class="form-error"></div>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:1.1rem;">
+                <label class="form-label" for="cvNotes">Notes</label>
+                <textarea id="cvNotes" name="notes" class="form-control" rows="2" placeholder="Optional preferences..."></textarea>
+                <div class="form-error"></div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%;">Request Site Visit</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- PANE 5: BROWSE LISTINGS -->
+        <section class="app-pane" data-pane="browse" aria-label="Browse listings">
+          <div class="dash-card">
+            <div class="dash-toolbar">
+              <div class="dash-toolbar__filters">
+                <input id="custBrowseSearch" class="form-control" style="min-width:220px;padding:0.55rem 0.85rem;font-size:0.8rem;" type="search" placeholder="Filter by title or location..." />
+                <select id="custBrowseCat" class="form-control dash-select">
+                  <option value="">All Divisions</option>
+                  <option value="Residential">Residential</option>
+                  <option value="Commercial">Commercial</option>
+                </select>
+              </div>
+              <a href="properties.html" class="btn btn--outline btn--sm">Open Full Gallery</a>
+            </div>
+            <div id="custBrowseGrid" class="dash-prop-grid"></div>
+          </div>
+        </section>
+
+        <!-- PANE 6: PROFILE & SETTINGS -->
+        <section class="app-pane" data-pane="profile" aria-label="Profile and settings">
+          <div class="panel-grid-2">
+            <form id="custProfileForm" class="dash-card" novalidate>
+              <div class="dash-card__head"><div><h2>Personal Profile</h2><p>Manage your contact details and preferences</p></div></div>
+              <div class="form-group" style="margin-bottom:0.95rem;"><label class="form-label" for="cpName">Full Name <span class="req">*</span></label><input id="cpName" name="name" class="form-control" required /><div class="form-error"></div></div>
+              <div class="form-group" style="margin-bottom:0.95rem;"><label class="form-label" for="cpEmail">Email (Read-only)</label><input id="cpEmail" name="email" class="form-control" readonly style="opacity:0.7;" /></div>
+              <div class="form-group" style="margin-bottom:0.95rem;"><label class="form-label" for="cpPhone">Phone Number</label><input id="cpPhone" name="phone" class="form-control" type="tel" placeholder="+91 9876543210" /><div class="form-error"></div></div>
+              <div class="form-group" style="margin-bottom:1.25rem;">
+                <label class="form-label" for="cpInterest">Primary Interest</label>
+                <select id="cpInterest" name="interest" class="form-control">
+                  <option>Residential Buyer</option>
+                  <option>Commercial / Investor</option>
+                  <option>Seller / Property Owner</option>
+                  <option>Tenant / Executive Leasing</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn--primary">Save Profile</button>
+            </form>
+
+            <div style="display:flex;flex-direction:column;gap:1.15rem;">
+              <div class="dash-card" style="margin:0;">
+                <div class="dash-card__head"><div><h2>Notification Preferences</h2><p>Choose which updates you receive</p></div></div>
+                <label class="pref-row"><div><strong style="color:var(--text-white);font-size:0.86rem;display:block;">New Listings Alerts</strong><span class="meta-text">Notify when curated estates launch</span></div><input type="checkbox" class="pref-switch" data-pref-key="newListings" /></label>
+                <label class="pref-row"><div><strong style="color:var(--text-white);font-size:0.86rem;display:block;">Price &amp; Status Updates</strong><span class="meta-text">Saved shortlist changes</span></div><input type="checkbox" class="pref-switch" data-pref-key="priceUpdates" /></label>
+                <label class="pref-row"><div><strong style="color:var(--text-white);font-size:0.86rem;display:block;">Site Visit Reminders</strong><span class="meta-text">Upcoming viewing confirmations</span></div><input type="checkbox" class="pref-switch" data-pref-key="visitReminders" /></label>
+                <label class="pref-row"><div><strong style="color:var(--text-white);font-size:0.86rem;display:block;">Market Journal Digest</strong><span class="meta-text">Quarterly editorial insights</span></div><input type="checkbox" class="pref-switch" data-pref-key="marketJournal" /></label>
+              </div>
+
+              <form id="custPasswordForm" class="dash-card" style="margin:0;" novalidate>
+                <div class="dash-card__head"><div><h2>Update Password</h2><p>Keep your account secure</p></div></div>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label" for="cpCurPw">Current Password</label><input id="cpCurPw" name="currentPassword" class="form-control" type="password" required /></div>
+                  <div class="form-group"><label class="form-label" for="cpNewPw">New Password</label><input id="cpNewPw" name="newPassword" class="form-control" type="password" minlength="6" required /></div>
+                </div>
+                <div id="custPwFeedback" class="auth-alert" role="alert"></div>
+                <button type="submit" class="btn btn--outline btn--sm" style="margin-top:1rem;">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

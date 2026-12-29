@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard (Demo Prototype) — VALEN Estates</title>
-  <meta name="description" content="Front-end UI demonstration for managing property listings, availability statuses, enquiries, and site visits using browser localStorage." />
+  <title>Admin Console — VALEN Estates</title>
+  <meta name="description" content="VALEN Estates Admin Console for managing property listings, enquiries, site visits, and registered accounts." />
   <meta name="theme-color" content="#111315" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="shortcut icon" href="assets/images/favicon.svg" />
@@ -13,314 +13,353 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
-  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
 </head>
-<body data-page="admin">
-  <a href="#mainContent" class="skip-link">Skip to main content</a>
-  <header class="site-header is-solid" role="banner">
-    <div class="header-inner">
-      <a href="index.html" class="brand-mark" aria-label="VALEN Estates Home">
-        <svg class="brand-mark__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="35" height="35" stroke="#A58A6A" stroke-opacity="0.52" stroke-width="1"/>
-          <path d="M7.5 17.5L20 7.5L32.5 17.5" stroke="#C1A687" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
-          <line x1="10" y1="16" x2="10" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
-          <line x1="30" y1="16" x2="30" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
-          <path d="M13.5 16.5L20 29.5L26.5 16.5" stroke="#F1EEE8" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
-          <line x1="6.5" y1="31.5" x2="33.5" y2="31.5" stroke="#C1A687" stroke-width="1.4" stroke-linecap="square"/>
-        </svg>
-        <span class="brand-mark__text">
-          <span class="brand-mark__name">VALEN</span>
-          <span class="brand-mark__sub">ESTATES</span>
-        </span>
-      </a>
+<body class="app-body" data-page="admin-app">
+  <div class="app-backdrop" aria-hidden="true"></div>
 
-      <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <div class="nav-dropdown">
-          <a href="properties.html" class="nav-link nav-dropdown__trigger" aria-haspopup="true" aria-expanded="false">
-            Properties
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </a>
-          <div class="nav-dropdown__menu" role="menu">
-            <a href="properties.html" class="nav-dropdown__link" role="menuitem">All Properties</a>
-            <a href="residential.html" class="nav-dropdown__link" role="menuitem">Residential</a>
-            <a href="commercial.html" class="nav-dropdown__link" role="menuitem">Commercial</a>
+  <div class="app-layout">
+    <!-- FIXED LEFT SIDEBAR (NO PUBLIC MAIN NAVLINKS, NO FOOTER) -->
+    <aside class="app-sidebar" aria-label="Admin navigation">
+      <div class="app-sidebar__head">
+        <a href="index.html" class="brand-mark" aria-label="VALEN Estates Home">
+          <svg class="brand-mark__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="35" height="35" stroke="#A58A6A" stroke-opacity="0.52" stroke-width="1"/>
+            <path d="M7.5 17.5L20 7.5L32.5 17.5" stroke="#C1A687" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="10" y1="16" x2="10" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
+            <line x1="30" y1="16" x2="30" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
+            <path d="M13.5 16.5L20 29.5L26.5 16.5" stroke="#F1EEE8" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="6.5" y1="31.5" x2="33.5" y2="31.5" stroke="#C1A687" stroke-width="1.4" stroke-linecap="square"/>
+          </svg>
+          <span class="brand-mark__text">
+            <span class="brand-mark__name">VALEN</span>
+            <span class="brand-mark__sub">ESTATES</span>
+          </span>
+        </a>
+        <button type="button" class="app-sidebar__close" data-sb-close aria-label="Close sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="app-sidebar__role-pill">Admin Console</div>
+
+      <nav class="app-sidebar__nav">
+        <div class="sb-group-label">Workspace</div>
+        <button type="button" class="sb-link is-active" data-nav-pane="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="properties">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+          Properties
+          <span id="badgeProps" class="sb-badge">0</span>
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18"/><path d="M12 8v8M8 12h8"/></svg>
+          Add / Edit Listing
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="enquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v12H7l-3 3V5z"/></svg>
+          Enquiries Inbox
+          <span id="badgeEnqs" class="sb-badge">0</span>
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="visits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          Site Visits
+          <span id="badgeVisits" class="sb-badge">0</span>
+        </button>
+        <button type="button" class="sb-link" data-nav-pane="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M19 14c1.8.8 3 2.7 3 5"/></svg>
+          Registered Users
+          <span id="badgeUsers" class="sb-badge">0</span>
+        </button>
+
+        <div class="sb-group-label">Shortcuts</div>
+        <a href="customer-dashboard.html" class="sb-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Customer Portal
+        </a>
+        <a href="index.html" class="sb-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>
+          Open Live Website
+        </a>
+      </nav>
+
+      <div class="app-sidebar__foot">
+        <div class="sb-user">
+          <span id="sbUserAvatar" class="sb-avatar">AS</span>
+          <div class="sb-user__meta">
+            <div id="sbUserName" class="sb-user__name">Admin Account</div>
+            <div id="sbUserEmail" class="sb-user__email">admin@valen-estates.example</div>
           </div>
         </div>
-        <a href="services.html" class="nav-link">Services</a>
-        <a href="projects.html" class="nav-link">Projects</a>
-        <a href="agents.html" class="nav-link">Agents</a>
-        <a href="testimonials.html" class="nav-link">Reviews</a>
-        <a href="blog.html" class="nav-link">Blog</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="contact.html" class="header-cta">Enquire</a>
-        <button type="button" class="menu-toggle" aria-label="Open full navigation menu" aria-expanded="false" aria-controls="siteDrawer">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div id="siteDrawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation drawer">
-    <div class="mobile-drawer__backdrop" data-drawer-close></div>
-    <div class="mobile-drawer__panel">
-      <div class="mobile-drawer__top">
-        <span class="brand-mark__text">
-          <span class="brand-mark__name">VALEN</span>
-          <span class="brand-mark__sub">ESTATES</span>
-        </span>
-        <button type="button" class="drawer-close" data-drawer-close aria-label="Close navigation menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-
-      <nav class="drawer-nav" aria-label="Complete page directory">
-        <a href="index.html" class="drawer-nav__link">Home</a>
-        <a href="about.html" class="drawer-nav__link">About</a>
-        <a href="properties.html" class="drawer-nav__link">Properties</a>
-        <a href="properties.html" class="drawer-nav__link" style="padding-left:1.25rem;font-size:1.3rem;">All Properties</a>
-        <a href="residential.html" class="drawer-nav__link" style="padding-left:1.25rem;font-size:1.3rem;">Residential</a>
-        <a href="commercial.html" class="drawer-nav__link" style="padding-left:1.25rem;font-size:1.3rem;">Commercial</a>
-        <a href="services.html" class="drawer-nav__link">Services</a>
-        <a href="projects.html" class="drawer-nav__link">Projects</a>
-        <a href="agents.html" class="drawer-nav__link">Agents</a>
-        <a href="testimonials.html" class="drawer-nav__link">Reviews</a>
-        <a href="blog.html" class="drawer-nav__link">Blog</a>
-        <a href="contact.html" class="drawer-nav__link">Contact</a>
-      </nav>
-
-      <div class="drawer-footer">
-        <div class="drawer-footer__links">
-          <a href="admin.html">Admin Demo Console</a>
-          <a data-whatsapp-link target="_blank" rel="noopener">WhatsApp</a>
+        <div class="sb-foot-actions">
+          <button type="button" id="resetDemoBtn" class="sb-action-btn">Reset Data</button>
+          <button type="button" id="signOutBtn" class="sb-action-btn sb-action-btn--danger">Sign Out</button>
         </div>
-        <p class="meta-text">Demo showcase dataset. Replace sample listings and contact placeholders with approved client data.</p>
       </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE (MINIMAL TOPBAR — ZERO MAIN NAVLINKS, ZERO FOOTER) -->
+    <div class="app-main">
+      <header class="app-topbar" role="banner">
+        <div class="app-topbar__left">
+          <button type="button" class="app-menu-btn" data-sb-open aria-label="Open sidebar navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="app-page-title">
+            <span id="topbarCrumb">Admin Console</span>
+            <h1 id="topbarHeading">Overview</h1>
+          </div>
+        </div>
+
+        <div class="app-topbar__right">
+          <div class="app-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="adminGlobalSearch" type="search" placeholder="Search listings, leads..." aria-label="Search listings and enquiries" />
+          </div>
+          <button type="button" class="btn btn--primary btn--sm" data-quick-add>+ Add Property</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- PANE 1: OVERVIEW -->
+        <section class="app-pane is-active" data-pane="overview" aria-label="Dashboard overview">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Total Listings</span>
+                <span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg></span>
+              </div>
+              <div id="kpiTotalProps" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Active portfolio inventory</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Available Units</span>
+                <span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12l5 5L20 7"/></svg></span>
+              </div>
+              <div id="kpiAvailable" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Ready for viewing &amp; sale</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Open Enquiries</span>
+                <span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v12H7l-3 3V5z"/></svg></span>
+              </div>
+              <div id="kpiEnquiries" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Pending advisor follow-up</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Site Visits</span>
+                <span class="kpi-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+              </div>
+              <div id="kpiVisits" class="kpi-card__value">0</div>
+              <div class="kpi-card__sub">Logged viewing requests</div>
+            </div>
+          </div>
+
+          <div class="panel-grid-main">
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Portfolio Status Distribution</h2><p>Live breakdown across current inventory</p></div>
+                <button type="button" class="btn btn--outline btn--sm" data-nav-pane="properties">Manage Inventory</button>
+              </div>
+              <div id="statusBreakdown" class="bar-list"></div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Division Split</h2><p>Residential vs. commercial share</p></div>
+              </div>
+              <div id="divisionBreakdown" class="bar-list"></div>
+              <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border-dark-soft);display:flex;gap:0.65rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn--primary btn--sm" data-quick-add>New Listing</button>
+                <a href="properties.html" class="btn btn--outline btn--sm">Preview Grid</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-grid-2">
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Recent Enquiries</h2><p>Latest incoming property leads</p></div>
+                <button type="button" class="btn btn--outline btn--sm" data-nav-pane="enquiries">View All</button>
+              </div>
+              <div id="overviewEnqFeed" class="feed-list"></div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <div><h2>Upcoming Site Visits</h2><p>Recent viewing requests</p></div>
+                <button type="button" class="btn btn--outline btn--sm" data-nav-pane="visits">View Schedule</button>
+              </div>
+              <div id="overviewVisitFeed" class="feed-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 2: PROPERTIES TABLE -->
+        <section class="app-pane" data-pane="properties" aria-label="Manage properties">
+          <div class="dash-card">
+            <div class="dash-toolbar">
+              <div class="dash-toolbar__filters">
+                <select id="adminPropCatFilter" class="form-control dash-select" aria-label="Filter by division">
+                  <option value="">All Divisions</option>
+                  <option value="Residential">Residential</option>
+                  <option value="Commercial">Commercial</option>
+                </select>
+                <select id="adminPropStatusFilter" class="form-control dash-select" aria-label="Filter by status">
+                  <option value="">All Statuses</option>
+                  <option value="Available">Available</option>
+                  <option value="Under Construction">Under Construction</option>
+                  <option value="Rented">Rented</option>
+                  <option value="Sold">Sold</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" data-quick-add>+ Add Property</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Property</th>
+                    <th>Division / Specs</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminListingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 3: ADD / EDIT PROPERTY EDITOR -->
+        <section class="app-pane" data-pane="editor" aria-label="Add or edit property">
+          <div class="prop-editor-grid">
+            <form id="adminPropForm" class="dash-card" novalidate>
+              <input type="hidden" id="adminEditId" value="" />
+              <div class="dash-card__head">
+                <div><h2 id="adminFormTitle">Add New Property</h2><p>Updates reflect immediately across the listings catalog</p></div>
+                <button type="button" id="adminCancelEdit" class="btn btn--outline btn--sm" style="display:none;">Cancel Edit</button>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="apTitle">Property Title <span class="req">*</span></label><input id="apTitle" name="title" class="form-control" required placeholder="e.g. Slate Courtyard Villa" /><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apCategory">Division</label><select id="apCategory" name="category" class="form-control"><option>Residential</option><option>Commercial</option></select><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apType">Property Type</label><select id="apType" name="type" class="form-control"><option>Villa</option><option>Apartment</option><option>Independent House</option><option>Plot</option><option>Commercial Space</option></select><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apStatus">Status</label><select id="apStatus" name="status" class="form-control"><option>Available</option><option>Under Construction</option><option>Rented</option><option>Sold</option></select><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apLocation">Location / District <span class="req">*</span></label><input id="apLocation" name="location" class="form-control" required placeholder="e.g. Coastal Ridge" /><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apCity">City <span class="req">*</span></label><input id="apCity" name="city" class="form-control" required placeholder="e.g. Cedar Valley" /><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apPrice">Price Value (USD) <span class="req">*</span></label><input id="apPrice" name="priceValue" type="number" min="1" class="form-control" required placeholder="2500000" /><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apArea">Area (sq ft) <span class="req">*</span></label><input id="apArea" name="areaSqFt" type="number" min="100" class="form-control" required placeholder="3800" /><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apBeds">Bedrooms</label><input id="apBeds" name="bedrooms" type="number" min="0" value="3" class="form-control" /><div class="form-error"></div></div>
+                <div class="form-group"><label class="form-label" for="apBaths">Bathrooms</label><input id="apBaths" name="bathrooms" type="number" min="0" value="3" class="form-control" /><div class="form-error"></div></div>
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="apImage">Cover Image Asset</label>
+                  <select id="apImage" name="image" class="form-control">
+                    <option value="assets/images/prop-maple-pavilion.jpg">Maple Pavilion</option>
+                    <option value="assets/images/prop-cliffside-villa.jpg">Cliffside Residence</option>
+                    <option value="assets/images/prop-courtyard-home.jpg">Courtyard Home</option>
+                    <option value="assets/images/prop-oak-stone-villa.jpg">Oak &amp; Stone Interior</option>
+                    <option value="assets/images/prop-desert-pavilion.jpg">Desert Pavilion</option>
+                    <option value="assets/images/prop-riverbend-estate.jpg">Monolith Terrace</option>
+                    <option value="assets/images/prop-skyline-penthouse.jpg">Skyline Penthouse</option>
+                    <option value="assets/images/prop-glass-office.jpg">Glass Office Tower</option>
+                    <option value="assets/images/prop-retail-showroom.jpg">Retail Showroom</option>
+                    <option value="assets/images/prop-industrial-hub.jpg">Industrial Hub</option>
+                  </select>
+                  <div class="form-error"></div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="margin-top:1.35rem;">Save Property</button>
+            </form>
+
+            <aside class="preview-card" aria-label="Live listing card preview">
+              <div style="position:relative;">
+                <img id="prevImg" src="assets/images/prop-maple-pavilion.jpg" alt="Listing cover preview" />
+                <span id="prevStatus" class="status-badge status-badge--available" style="position:absolute;top:0.85rem;left:0.85rem;">Available</span>
+              </div>
+              <div class="preview-card__body">
+                <div class="meta-text" style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-bronze-light);">Live Preview</div>
+                <h3 id="prevTitle" class="sub-heading" style="color:var(--text-white);margin-top:0.35rem;">Untitled Residence</h3>
+                <p id="prevMeta" class="meta-text" style="margin-top:0.3rem;">Residential · Villa · Location</p>
+                <div id="prevPrice" style="font-family:var(--font-serif);font-size:1.45rem;color:var(--text-white);margin-top:0.85rem;">$—</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- PANE 4: ENQUIRIES INBOX -->
+        <section class="app-pane" data-pane="enquiries" aria-label="Enquiries inbox">
+          <div class="dash-card">
+            <div class="dash-toolbar">
+              <div class="dash-toolbar__filters">
+                <select id="adminEnqStatusFilter" class="form-control dash-select" aria-label="Filter enquiries by status">
+                  <option value="">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="Reviewed">Reviewed</option>
+                  <option value="Followed Up">Followed Up</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+              <span class="meta-text">Synced with public Contact, Details &amp; Customer Portal forms</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>ID / Date</th><th>Visitor</th><th>Reference</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="adminEnquiriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 5: SITE VISITS -->
+        <section class="app-pane" data-pane="visits" aria-label="Site visit schedule">
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <div><h2>Site Visit Requests</h2><p>Manage requested private viewings from public pages and client portal</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>ID / Logged</th><th>Visitor</th><th>Property / Project</th><th>Requested Slot</th><th>Notes</th><th>Status</th></tr>
+                </thead>
+                <tbody id="adminVisitsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 6: REGISTERED USERS -->
+        <section class="app-pane" data-pane="users" aria-label="Registered users">
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <div><h2>Registered Accounts</h2><p>Administrator and registered client accounts</p></div>
+              <a href="signup.html" class="btn btn--outline btn--sm">+ Add User</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Name / ID</th><th>Contact</th><th>Role</th><th>Interest</th><th>Joined</th></tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <main id="mainContent" class="admin-shell band--deep">
-    <div class="container">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:1.75rem;">
-        <div>
-          <span class="eyebrow eyebrow--line">Additional Functional Interface</span>
-          <h1 class="section-heading" style="margin-top:0.5rem;">Admin <em>dashboard</em> prototype</h1>
-        </div>
-        <button type="button" id="adminResetDemo" class="btn btn--outline btn--sm">Reset Demo Data</button>
-      </div>
-
-      <div class="admin-banner" role="note">
-        <div>
-          <strong style="color:var(--accent-bronze-light);letter-spacing:0.1em;text-transform:uppercase;font-size:0.72rem;display:block;margin-bottom:0.2rem;">Front-End Only Demonstration (NFR-11 · TC-12)</strong>
-          This interface uses browser <code>localStorage</code> to simulate adding/editing listings, updating statuses, and viewing enquiry/site-visit logs. Secure multi-user authentication, server-side storage, email delivery, and cross-device sync require a backend outside the approved HTML/CSS/JS stack.
-        </div>
-      </div>
-
-      <div class="admin-kpi-grid">
-        <div class="admin-kpi"><span>Total Listings (Local)</span><strong id="kpiTotalProps">0</strong></div>
-        <div class="admin-kpi"><span>Available</span><strong id="kpiAvailable">0</strong></div>
-        <div class="admin-kpi"><span>Enquiries (Local)</span><strong id="kpiEnquiries">0</strong></div>
-        <div class="admin-kpi"><span>Site Visits (Local)</span><strong id="kpiVisits">0</strong></div>
-      </div>
-
-      <div class="tabs-bar" role="tablist" aria-label="Admin sections">
-        <button type="button" class="tab-btn is-active" data-admin-tab="listings">Manage Properties</button>
-        <button type="button" class="tab-btn" data-admin-tab="enquiries">Enquiries Inbox</button>
-        <button type="button" class="tab-btn" data-admin-tab="visits">Site Visit Requests</button>
-      </div>
-
-      <!-- PANE 1: LISTINGS -->
-      <div data-admin-pane="listings">
-        <div class="table-wrap" style="margin-bottom:2.5rem;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Image</th>
-                <th>Property</th>
-                <th>Category / Type</th>
-                <th>Price (Sample)</th>
-                <th>Availability Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="adminListingsBody"></tbody>
-          </table>
-        </div>
-
-        <form id="adminPropForm" style="background:var(--bg-charcoal);border:1px solid var(--border-dark);padding:clamp(1.5rem,3vw,2.5rem);" novalidate>
-          <input type="hidden" id="adminEditId" value="" />
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
-            <h2 id="adminFormTitle" class="sub-heading" style="color:var(--text-white);">Add New Property (Demo)</h2>
-            <button type="button" id="adminCancelEdit" class="btn btn--outline btn--sm" style="display:none;">Cancel Edit</button>
-          </div>
-          <div class="form-grid">
-            <div class="form-group"><label class="form-label" for="apTitle">Property Title <span class="req">*</span></label><input id="apTitle" name="title" class="form-control" required placeholder="e.g. Slate Courtyard Villa" /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apCategory">Division</label><select id="apCategory" name="category" class="form-control"><option>Residential</option><option>Commercial</option></select><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apType">Property Type</label><select id="apType" name="type" class="form-control"><option>Villa</option><option>Apartment</option><option>Independent House</option><option>Plot</option><option>Commercial Space</option></select><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apStatus">Status</label><select id="apStatus" name="status" class="form-control"><option>Available</option><option>Under Construction</option><option>Rented</option><option>Sold</option></select><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apLocation">Location / District <span class="req">*</span></label><input id="apLocation" name="location" class="form-control" required placeholder="e.g. Coastal Ridge" /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apCity">City <span class="req">*</span></label><input id="apCity" name="city" class="form-control" required placeholder="e.g. Cedar Valley" /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apPrice">Price Value (USD) <span class="req">*</span></label><input id="apPrice" name="priceValue" type="number" min="1" class="form-control" required placeholder="2500000" /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apArea">Area (sq ft) <span class="req">*</span></label><input id="apArea" name="areaSqFt" type="number" min="100" class="form-control" required placeholder="3800" /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apBeds">Bedrooms</label><input id="apBeds" name="bedrooms" type="number" min="0" value="3" class="form-control" /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="apBaths">Bathrooms</label><input id="apBaths" name="bathrooms" type="number" min="0" value="3" class="form-control" /><div class="form-error"></div></div>
-            <div class="form-group form-group--full">
-              <label class="form-label" for="apImage">Cover Image Asset</label>
-              <select id="apImage" name="image" class="form-control">
-                <option value="assets/images/prop-maple-pavilion.jpg">Maple Pavilion</option>
-                <option value="assets/images/prop-cliffside-villa.jpg">Cliffside Residence</option>
-                <option value="assets/images/prop-courtyard-home.jpg">Courtyard Home</option>
-                <option value="assets/images/prop-oak-stone-villa.jpg">Oak &amp; Stone Interior</option>
-                <option value="assets/images/prop-desert-pavilion.jpg">Desert Pavilion</option>
-                <option value="assets/images/prop-riverbend-estate.jpg">Monolith Terrace</option>
-                <option value="assets/images/prop-skyline-penthouse.jpg">Skyline Penthouse</option>
-                <option value="assets/images/prop-glass-office.jpg">Glass Office Tower</option>
-                <option value="assets/images/prop-retail-showroom.jpg">Retail Showroom</option>
-                <option value="assets/images/prop-industrial-hub.jpg">Industrial Hub</option>
-              </select>
-              <div class="form-error"></div>
-            </div>
-          </div>
-          <button type="submit" class="btn btn--primary" style="margin-top:1.5rem;">Save Property to Local Demo</button>
-        </form>
-      </div>
-
-      <!-- PANE 2: ENQUIRIES -->
-      <div data-admin-pane="enquiries" style="display:none;">
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>ID / Date</th><th>Visitor</th><th>Reference</th><th>Message</th><th>Status</th></tr>
-            </thead>
-            <tbody id="adminEnquiriesBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- PANE 3: VISITS -->
-      <div data-admin-pane="visits" style="display:none;">
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>ID / Logged</th><th>Visitor</th><th>Property / Project</th><th>Requested Slot</th><th>Notes</th></tr>
-            </thead>
-            <tbody id="adminVisitsBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand-mark" aria-label="VALEN Estates Home">
-            <svg class="brand-mark__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="35" height="35" stroke="#A58A6A" stroke-opacity="0.52" stroke-width="1"/>
-              <path d="M7.5 17.5L20 7.5L32.5 17.5" stroke="#C1A687" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
-              <line x1="10" y1="16" x2="10" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
-              <line x1="30" y1="16" x2="30" y2="30.5" stroke="#A58A6A" stroke-width="1.2" stroke-opacity="0.72"/>
-              <path d="M13.5 16.5L20 29.5L26.5 16.5" stroke="#F1EEE8" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
-              <line x1="6.5" y1="31.5" x2="33.5" y2="31.5" stroke="#C1A687" stroke-width="1.4" stroke-linecap="square"/>
-            </svg>
-            <span class="brand-mark__text">
-              <span class="brand-mark__name">VALEN</span>
-              <span class="brand-mark__sub">ESTATES</span>
-            </span>
-          </a>
-          <p>An editorial real estate discovery showcase uniting residential sanctuaries, commercial investments, and architectural developments.</p>
-          <div class="footer-socials" aria-label="Social media">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-            </a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <nav aria-label="Footer navigation" class="footer-links-grid">
-            <div class="footer-links-group">
-              <h3 class="footer-heading">Explore</h3>
-              <ul class="footer-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="properties.html">Properties</a></li>
-                <li><a href="residential.html">Residential</a></li>
-                <li><a href="commercial.html">Commercial</a></li>
-                <li><a href="contact.html">Contact</a></li>
-              </ul>
-            </div>
-            <div class="footer-links-group">
-              <h3 class="footer-heading">Advisory</h3>
-              <ul class="footer-links">
-                <li><a href="services.html">Services</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="agents.html">Agents</a></li>
-                <li><a href="testimonials.html">Reviews</a></li>
-                <li><a href="blog.html">Blog</a></li>
-              </ul>
-            </div>
-          </nav>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">Contact Us</h3>
-          <ul class="footer-contact">
-            <li class="footer-contact__item">
-              <span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-              <span><a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer">Suite 1400, Sample Architectural District<br />Approved City Address Pending</a></span>
-            </li>
-            <li class="footer-contact__item">
-              <span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 4-2 1.5a12 12 0 0 0 7 7L17 13.5l4 1.5v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
-              <span><a href="tel:+919876543210">+91 9876543210</a></span>
-            </li>
-            <li class="footer-contact__item">
-              <span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg></span>
-              <span><a href="mailto:enquiries@valen-estates.example">enquiries@valen-estates.example</a></span>
-            </li>
-            <li class="footer-contact__item">
-              <span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-              <span>Mon – Sat: 09:30 – 19:00 · Sun: By appointment</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer-col footer-newsletter">
-          <h3 class="footer-heading">Newsletter</h3>
-          <p class="footer-newsletter__desc">Subscribe for curated property releases, architectural insights, and market updates.</p>
-          <form id="footerNewsletterForm" class="footer-newsletter__form" novalidate>
-            <div class="form-group footer-newsletter__field">
-              <label class="sr-only" for="footerNewsletterEmail">Email address</label>
-              <input id="footerNewsletterEmail" class="form-control footer-newsletter__input" name="email" type="email" required placeholder="Your email address" autocomplete="email" />
-              <div class="form-error"></div>
-            </div>
-            <button type="submit" class="btn btn--primary">Subscribe</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-copyright">&copy; 2026 VALEN ESTATES. All rights reserved.</p>
-        <p class="footer-note">Residential Sanctuaries · Commercial Investments · Architectural Developments</p>
-      </div>
-    </div>
-  </footer>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/store.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/dashboard.js"></script>
 </body>
-</html>
+</html>

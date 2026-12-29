@@ -31,23 +31,23 @@
           id: 'ENQ-DEMO-1',
           type: 'Property Enquiry',
           propertyRef: 'VE-101 · The Cliffside Residence',
-          name: 'Sample Visitor (Pre-seeded)',
+          name: 'Rohan Sharma',
           email: 'visitor@example.com',
           phone: '+00 000 000 0001',
-          message: 'Requesting architectural dossier and private viewing availability (demo record).',
+          message: 'Requesting architectural dossier and private viewing availability.',
           createdAt: '2026-12-28 10:15',
-          status: 'New (Demo)'
+          status: 'New'
         },
         {
           id: 'ENQ-DEMO-2',
           type: 'Commercial Consultation',
           propertyRef: 'VE-201 · Meridian Glass Atrium',
-          name: 'Sample Corporate Lead',
+          name: 'Corporate Lead',
           email: 'corp@example.com',
           phone: '+00 000 000 0002',
-          message: 'Interested in full-plate office leasing terms and parking allocation (demo record).',
+          message: 'Interested in full-plate office leasing terms and parking allocation.',
           createdAt: '2026-12-28 11:40',
-          status: 'Reviewed (Demo)'
+          status: 'Reviewed'
         }
       ];
       localStorage.setItem(KEYS.enquiries, JSON.stringify(seed));
@@ -57,14 +57,14 @@
         {
           id: 'VIS-DEMO-1',
           propertyRef: 'VE-102 · The Courtyard Home',
-          name: 'Sample Buyer (Pre-seeded)',
+          name: 'Karthik Raman',
           email: 'buyer@example.com',
           phone: '+00 000 000 0003',
           preferredDate: '2026-12-30',
           preferredTime: '16:00',
-          notes: 'Evening viewing preferred to observe courtyard lighting (demo record).',
+          notes: 'Evening viewing preferred to observe courtyard lighting.',
           createdAt: '2026-12-28 12:05',
-          status: 'Scheduled (Demo)'
+          status: 'Scheduled'
         }
       ];
       localStorage.setItem(KEYS.visits, JSON.stringify(seedVisits));
@@ -173,7 +173,7 @@
     const record = Object.assign({
       id: `ENQ-${Date.now().toString().slice(-6)}`,
       createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      status: 'New (Demo)'
+      status: 'New'
     }, entry);
     list.unshift(record);
     localStorage.setItem(KEYS.enquiries, JSON.stringify(list));
@@ -182,6 +182,12 @@
 
   function updateEnquiryStatus(id, status) {
     const list = getEnquiries().map((item) => item.id === id ? Object.assign({}, item, { status }) : item);
+    localStorage.setItem(KEYS.enquiries, JSON.stringify(list));
+    return list;
+  }
+
+  function deleteEnquiry(id) {
+    const list = getEnquiries().filter((item) => item.id !== id);
     localStorage.setItem(KEYS.enquiries, JSON.stringify(list));
     return list;
   }
@@ -196,11 +202,17 @@
     const record = Object.assign({
       id: `VIS-${Date.now().toString().slice(-6)}`,
       createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      status: 'Requested (Demo)'
+      status: 'Requested'
     }, entry);
     list.unshift(record);
     localStorage.setItem(KEYS.visits, JSON.stringify(list));
     return record;
+  }
+
+  function updateVisitStatus(id, status) {
+    const list = getVisits().map((item) => item.id === id ? Object.assign({}, item, { status }) : item);
+    localStorage.setItem(KEYS.visits, JSON.stringify(list));
+    return list;
   }
 
   function resetAll() {
@@ -220,8 +232,10 @@
     getEnquiries,
     addEnquiry,
     updateEnquiryStatus,
+    deleteEnquiry,
     getVisits,
     addVisit,
+    updateVisitStatus,
     resetAll
   };
 })();

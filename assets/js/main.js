@@ -173,6 +173,33 @@
       });
     });
 
+    // Profile / Account Dropdown (click toggle, outside close, Escape close, Enter/Space native button)
+    document.querySelectorAll('.profile-dropdown').forEach((pd) => {
+      const trigger = pd.querySelector('.profile-trigger');
+      if (!trigger) return;
+      const closeMenu = () => {
+        pd.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      };
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = pd.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      });
+      pd.querySelectorAll('.profile-menu__link').forEach((item) => {
+        item.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('click', (e) => {
+        if (!pd.contains(e.target)) closeMenu();
+      });
+      pd.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && pd.classList.contains('is-open')) {
+          closeMenu();
+          trigger.focus();
+        }
+      });
+    });
+
     // Drawer Menu
     const drawer = document.querySelector('.mobile-drawer');
     const toggleBtn = document.querySelector('.menu-toggle');

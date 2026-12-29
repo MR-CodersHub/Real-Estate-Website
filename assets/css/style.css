@@ -800,6 +800,95 @@ ul, ol {
   color: var(--bg-deep);
 }
 
+/* Profile / Account Dropdown (Login & Signup Access) */
+.profile-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.profile-trigger {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(17, 19, 21, 0.35);
+  color: var(--text-white);
+  transition: border-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
+}
+
+.profile-trigger svg {
+  width: 17px;
+  height: 17px;
+}
+
+.profile-trigger:hover,
+.profile-dropdown.is-open .profile-trigger {
+  border-color: var(--accent-bronze-light);
+  color: var(--accent-bronze-light);
+  background: rgba(165, 138, 106, 0.12);
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  min-width: 225px;
+  max-width: calc(100vw - 2rem);
+  background: var(--bg-charcoal);
+  border: 1px solid var(--border-dark);
+  padding: 0.45rem 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity var(--dur-fast) var(--ease-smooth), transform var(--dur-fast) var(--ease-editorial), visibility var(--dur-fast);
+  z-index: 920;
+}
+
+.profile-dropdown.is-open .profile-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.profile-menu__label {
+  padding: 0.48rem 1.15rem 0.52rem;
+  font-size: 0.59rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-bronze-light);
+  border-bottom: 1px solid var(--border-dark-soft);
+  margin-bottom: 0.3rem;
+  text-align: start;
+}
+
+.profile-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.69rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-align: start;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+
+.profile-menu__link:hover,
+.profile-menu__link:focus-visible {
+  background: rgba(165, 138, 106, 0.12);
+  color: var(--accent-bronze-light);
+  outline: none;
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;

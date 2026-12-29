@@ -207,6 +207,15 @@
     display: none;
   }
 
+  .header-actions {
+    gap: 0.55rem;
+  }
+
+  .profile-trigger {
+    width: 34px;
+    height: 34px;
+  }
+
   .brand-mark__name {
     font-size: 1.12rem;
     letter-spacing: 0.18em;
