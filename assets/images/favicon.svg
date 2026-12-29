@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Deep near-black rounded tile -->
+  <rect width="64" height="64" rx="12" fill="#111315"/>
+  <!-- Muted bronze hairline frame -->
+  <rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="#A58A6A" stroke-opacity="0.6" stroke-width="1.5"/>
+  <!-- Architectural roofline gable -->
+  <path d="M13 28.5L32 13L51 28.5" fill="none" stroke="#C1A687" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Flanking residence columns -->
+  <line x1="17" y1="26.5" x2="17" y2="48" stroke="#A58A6A" stroke-width="2.2" stroke-opacity="0.75"/>
+  <line x1="47" y1="26.5" x2="47" y2="48" stroke="#A58A6A" stroke-width="2.2" stroke-opacity="0.75"/>
+  <!-- Warm ivory V monogram -->
+  <path d="M22.5 27.5L32 46.5L41.5 27.5" fill="none" stroke="#F1EEE8" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Foundation plinth -->
+  <line x1="12" y1="49.5" x2="52" y2="49.5" stroke="#C1A687" stroke-width="2.6" stroke-linecap="square"/>
+</svg>

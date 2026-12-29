@@ -11,10 +11,10 @@ window.VALEN_CONFIG = {
   brandName: 'VALEN',
   brandSub: 'ESTATES',
   isDemoData: true,
-  // Placeholder contact endpoints — replace with approved client details
-  whatsappNumber: '00000000000',
-  displayPhone: '+00 000 000 0000 (Placeholder)',
-  telHref: 'tel:+00000000000',
+  // Official business contact & WhatsApp endpoints
+  whatsappNumber: '919876543210',
+  displayPhone: '+91 9876543210',
+  telHref: 'tel:+919876543210',
   email: 'enquiries@valen-estates.example',
   officeAddress: 'Suite 1400, Sample Architectural District (To be confirmed by client)',
   businessHours: 'Mon – Sat: 09:30 – 19:00 | Sun: By private appointment',
@@ -875,7 +875,7 @@ window.VALEN_AGENTS = [
     experience: '14 Years (Sample Profile)',
     specializations: ['Architectural Villas', 'Coastal Estates', 'Off-Market Advisory'],
     languages: 'English, French',
-    phone: '+00 000 000 0101',
+    phone: '+91 9876543210',
     email: 'a.hale@valen-estates.example',
     image: 'assets/images/agent-1.svg',
     bio: 'Placeholder executive profile representing senior private-client residential advisory across coastal villas, collector residences, and architectural land acquisitions.'
@@ -888,7 +888,7 @@ window.VALEN_AGENTS = [
     experience: '11 Years (Sample Profile)',
     specializations: ['Luxury Penthouses', 'Courtyard Homes', 'Residential Plots'],
     languages: 'English, Spanish',
-    phone: '+00 000 000 0102',
+    phone: '+91 9876543210',
     email: 'e.moreau@valen-estates.example',
     image: 'assets/images/agent-2.svg',
     bio: 'Placeholder director profile specializing in turnkey urban residences, executive leasing, and boutique architectural developments.'
@@ -901,7 +901,7 @@ window.VALEN_AGENTS = [
     experience: '12 Years (Sample Profile)',
     specializations: ['Class-A Offices', 'Retail Showrooms', 'Industrial & Warehousing'],
     languages: 'English, Tamil, Hindi',
-    phone: '+00 000 000 0103',
+    phone: '+91 9876543210',
     email: 'r.nair@valen-estates.example',
     image: 'assets/images/agent-3.svg',
     bio: 'Placeholder commercial advisory lead overseeing corporate headquarters placements, flagship retail acquisitions, and industrial yield assets.'
@@ -914,7 +914,7 @@ window.VALEN_AGENTS = [
     experience: '9 Years (Sample Profile)',
     specializations: ['Gated Enclaves', 'Waterfront Homes', 'Buyer Representation'],
     languages: 'English, Swedish',
-    phone: '+00 000 000 0104',
+    phone: '+91 9876543210',
     email: 'c.lindholm@valen-estates.example',
     image: 'assets/images/agent-4.svg',
     bio: 'Placeholder senior advisor guiding international families through new-launch residential enclaves, relocation searches, and waterfront purchases.'

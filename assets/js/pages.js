@@ -345,8 +345,8 @@
                 </div>
               </div>
               <div style="display:flex;flex-direction:column;gap:0.65rem;">
-                <a href="${UI.buildWhatsAppHref('Hello, I am interested in ' + p.id + ' (' + p.title + '). Please share the dossier.')}" target="_blank" rel="noopener" class="btn btn--bronze" style="width:100%;">WhatsApp Enquiry (Placeholder)</a>
-                <a href="${UI.escapeHtml(window.VALEN_CONFIG.telHref)}" class="btn btn--outline" style="width:100%;">Direct Call Placeholder</a>
+                <a href="${UI.buildWhatsAppHref('Hello, I am interested in ' + p.id + ' (' + p.title + '). Please share the dossier.')}" target="_blank" rel="noopener" class="btn btn--bronze" style="width:100%;">WhatsApp Enquiry</a>
+                <a href="${UI.escapeHtml(window.VALEN_CONFIG.telHref)}" class="btn btn--outline" style="width:100%;">Direct Call · +91 9876543210</a>
               </div>
             ` : ''}
           </div>
@@ -371,7 +371,7 @@
               </div>
               <div class="form-group" style="margin-bottom:0.9rem;">
                 <label class="form-label" for="dePhone">Phone <span class="req">*</span></label>
-                <input class="form-control" id="dePhone" name="phone" type="tel" required placeholder="+00 000 000 0000" />
+                <input class="form-control" id="dePhone" name="phone" type="tel" required placeholder="+91 9876543210" />
                 <div class="form-error"></div>
               </div>
               <div class="form-group" style="margin-bottom:1rem;">
@@ -398,7 +398,7 @@
               </div>
               <div class="form-group" style="margin-bottom:0.9rem;">
                 <label class="form-label" for="dvPhone">Phone <span class="req">*</span></label>
-                <input class="form-control" id="dvPhone" name="phone" type="tel" required placeholder="+00 000 000 0000" />
+                <input class="form-control" id="dvPhone" name="phone" type="tel" required placeholder="+91 9876543210" />
                 <div class="form-error"></div>
               </div>
               <div class="form-grid" style="margin-bottom:0.9rem;">
@@ -603,7 +603,7 @@
             <div class="demo-disclosure" style="margin-bottom:1.5rem;">Sample development record for presentation. Verify delivery dates, progress percentages, and specifications prior to publication.</div>
             <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
               <a href="contact.html?ref=${encodeURIComponent(pr.id + ' · ' + pr.title)}" class="btn btn--primary">Request Project Visit</a>
-              <a data-whatsapp-link data-whatsapp-msg="Hello, please share development details for ${UI.escapeHtml(pr.title)}." target="_blank" rel="noopener" class="btn btn--outline">WhatsApp Placeholder</a>
+              <a data-whatsapp-link data-whatsapp-msg="Hello, please share development details for ${UI.escapeHtml(pr.title)}." target="_blank" rel="noopener" class="btn btn--outline">WhatsApp</a>
             </div>
           `);
           document.querySelectorAll('[data-proj-lb]').forEach((imgEl) => {
@@ -678,7 +678,7 @@
                 <p class="meta-text" style="margin-bottom:1.35rem;"><strong style="color:var(--text-white);">Email (Demo):</strong> ${UI.escapeHtml(a.email)}</p>
                 <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
                   <a href="contact.html?ref=${encodeURIComponent('Advisor: ' + a.name)}" class="btn btn--primary btn--sm">Send Enquiry</a>
-                  <a data-whatsapp-link data-whatsapp-msg="Hello, I would like to connect with ${UI.escapeHtml(a.name)}." target="_blank" rel="noopener" class="btn btn--outline btn--sm">WhatsApp Placeholder</a>
+                  <a data-whatsapp-link data-whatsapp-msg="Hello, I would like to connect with ${UI.escapeHtml(a.name)}." target="_blank" rel="noopener" class="btn btn--outline btn--sm">WhatsApp</a>
                 </div>
               </div>
             </div>
