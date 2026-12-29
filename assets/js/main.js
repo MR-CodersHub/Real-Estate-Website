@@ -270,13 +270,13 @@
       if (parallaxEls.length) {
         let ticking = false;
         const update = () => {
-          const sy = window.scrollY;
           parallaxEls.forEach((el) => {
             const rect = el.parentElement.getBoundingClientRect();
-            const speed = Number(el.getAttribute('data-parallax')) || 0.14;
+            const speed = Number(el.getAttribute('data-parallax')) || 0.08;
             if (rect.bottom > 0 && rect.top < window.innerHeight) {
-              const offset = (rect.top - sy * 0) * -speed;
-              el.style.transform = `translate3d(0, ${Math.max(-55, Math.min(55, offset)).toFixed(1)}px, 0) scale(1.06)`;
+              const maxShift = Math.min(rect.height * 0.032, 22);
+              const offset = Math.max(-maxShift, Math.min(maxShift, rect.top * -speed));
+              el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.09)`;
             }
           });
           ticking = false;
