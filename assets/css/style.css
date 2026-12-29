@@ -1595,17 +1595,45 @@ ul, ol {
 
 .listings-grid--list .prop-card {
   flex-direction: row;
-  min-height: 250px;
+  height: auto;
+  align-items: stretch;
+  min-height: 220px;
 }
 
 .listings-grid--list .prop-card__media {
-  flex: 0 0 38%;
+  flex: 0 0 340px;
+  width: 340px;
+  height: auto;
   aspect-ratio: auto;
-  min-height: 250px;
+  min-height: 220px;
+  max-height: 268px;
+  position: relative;
+}
+
+.listings-grid--list .prop-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .listings-grid--list .prop-card__body {
-  padding: 1.85rem 2.2rem;
+  padding: 1.45rem 2rem;
+  justify-content: center;
+}
+
+.listings-grid--list .prop-card__specs {
+  padding-block: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.listings-grid--list .prop-card__excerpt {
+  margin-bottom: 0.85rem;
+}
+
+.listings-grid--list .prop-card__location {
+  margin-bottom: 0.75rem;
 }
 
 .prop-card__excerpt {
@@ -1665,7 +1693,7 @@ ul, ol {
 .form-control {
   width: 100%;
   padding: 0.85rem 1rem;
-  background: var(--bg-charcoal);
+  background-color: var(--bg-charcoal);
   border: 1px solid var(--border-dark);
   color: var(--text-white);
   font-size: 0.9rem;
@@ -1685,16 +1713,48 @@ ul, ol {
 .form-control:focus {
   outline: none;
   border-color: var(--accent-bronze-light);
-  background: var(--bg-charcoal-elevated);
+  background-color: var(--bg-charcoal-elevated);
 }
 
 select.form-control {
+  color-scheme: dark;
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--accent-bronze-light) 50%), linear-gradient(135deg, var(--accent-bronze-light) 50%, transparent 50%);
-  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
-  background-size: 5px 5px, 5px 5px;
+  -webkit-appearance: none;
+  background-color: var(--bg-charcoal);
+  color: var(--text-white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23C1A687' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.95rem center;
+  background-size: 13px 13px;
   background-repeat: no-repeat;
-  padding-right: 2.5rem;
+  padding-right: 2.6rem;
+  cursor: pointer;
+}
+
+select.form-control option,
+select.form-control optgroup {
+  background-color: #1A1D20;
+  color: #F1EEE8;
+  padding: 0.55rem 0.85rem;
+}
+
+select.form-control option:checked,
+select.form-control option:hover {
+  background-color: #2E2922;
+  color: #FFFFFF;
+}
+
+input[type="date"].form-control {
+  color-scheme: dark;
+}
+
+input[type="date"].form-control::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+  cursor: pointer;
+}
+
+input[type="date"].form-control::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
 }
 
 textarea.form-control {
@@ -1703,7 +1763,7 @@ textarea.form-control {
 }
 
 .band--ivory .form-control {
-  background: var(--bg-deep-soft);
+  background-color: var(--bg-deep-soft);
   border-color: var(--border-dark);
   color: var(--text-white);
 }
@@ -1714,11 +1774,17 @@ textarea.form-control {
 
 .band--ivory .form-control:focus {
   border-color: var(--accent-bronze-light);
-  background: var(--bg-charcoal);
+  background-color: var(--bg-charcoal);
 }
 
 .band--ivory select.form-control {
-  background-image: linear-gradient(45deg, transparent 50%, var(--accent-bronze-light) 50%), linear-gradient(135deg, var(--accent-bronze-light) 50%, transparent 50%);
+  color-scheme: dark;
+  background-color: var(--bg-deep-soft);
+  color: var(--text-white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23C1A687' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.95rem center;
+  background-size: 13px 13px;
+  background-repeat: no-repeat;
 }
 
 .form-group.has-error .form-control {

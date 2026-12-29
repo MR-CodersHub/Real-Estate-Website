@@ -193,14 +193,14 @@
 
       syncPills();
       if (countEl) {
-        countEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${props.length}</strong> sample properties`;
+        countEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${props.length}</strong> properties`;
       }
 
       if (!filtered.length) {
         grid.innerHTML = `
           <div class="empty-state">
             <h3>No properties match these filters.</h3>
-            <p>Try broadening the location, price bracket, or bedroom count to explore our full sample portfolio.</p>
+            <p>Try broadening the location, price bracket, or bedroom count to explore our full portfolio.</p>
             <button type="button" class="btn btn--outline" id="emptyResetBtn">Reset All Filters</button>
           </div>`;
         grid.querySelector('#emptyResetBtn')?.addEventListener('click', resetAll);
@@ -918,10 +918,10 @@
       });
       const fb = form.querySelector('.form-feedback');
       if (fb) {
-        fb.innerHTML = `<strong>Demo Visit Request Recorded (${UI.escapeHtml(saved.id)})</strong>Requested for ${UI.escapeHtml(saved.preferredDate)} at ${UI.escapeHtml(saved.preferredTime)}. Stored locally in browser demo mode — replace with a real backend booking service before launch.`;
+        fb.innerHTML = `<strong>Visit Request Confirmed (${UI.escapeHtml(saved.id)})</strong>Requested for ${UI.escapeHtml(saved.preferredDate)} at ${UI.escapeHtml(saved.preferredTime)}. Our advisory desk will follow up with private viewing details.`;
         fb.classList.add('is-visible');
       }
-      UI.showToast(`Demo visit request ${saved.id} recorded locally.`);
+      UI.showToast(`Visit request ${saved.id} confirmed — our team will be in touch.`);
       form.reset();
     });
   }

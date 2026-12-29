@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Properties &amp; Listings — VALEN Estates</title>
-  <meta name="description" content="Search and filter curated apartments, villas, independent houses, plots, and commercial spaces in grid or list view. (Front-end demo showcase.)" />
+  <meta name="description" content="Search and filter curated apartments, villas, independent houses, plots, and commercial spaces in grid or list view." />
   <meta name="theme-color" content="#111315" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="shortcut icon" href="assets/images/favicon.svg" />
@@ -172,7 +172,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="filterBudget">Price Bracket (Demo)</label>
+              <label class="form-label" for="filterBudget">Price Bracket</label>
               <select id="filterBudget" class="form-control">
                 <option value="">Any Budget</option>
                 <option value="under-2m">Under $2,000,000</option>
@@ -200,7 +200,7 @@
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--border-dark-soft);">
-            <span class="meta-text">Demo dataset powered by browser <code>localStorage</code> — edits in <a href="admin.html" style="color:var(--accent-bronze-light);text-decoration:underline;">Admin Demo Console</a> reflect here immediately.</span>
+            <span class="meta-text">Explore verified residences, commercial spaces, and prime plots across key corridors.</span>
             <button type="button" id="resetFiltersBtn" class="btn btn--outline btn--sm">Reset Filters</button>
           </div>
         </div>
@@ -232,7 +232,7 @@
     <!-- SECTION 4: CURATED SHORTCUTS (FEATURED / NEW / UNDER CONSTRUCTION) -->
     <section class="band band--charcoal band--bordered-top">
       <div class="container">
-        <div class="section-bar reveal">
+        <div class="section-bar section-bar--stacked-center reveal">
           <div class="section-bar__title">
             <span class="eyebrow eyebrow--line">Collection Highlights</span>
             <h2 class="section-heading">Explore by <em>availability</em></h2>
@@ -254,7 +254,7 @@
           <a href="properties.html?sort=newest" class="service-card reveal delay-2">
             <span class="step-numeral">03</span>
             <h3 class="card-title-caps" style="color:var(--text-white);">Recently Added</h3>
-            <p class="lead-copy" style="font-size:0.86rem;">Latest portfolio entries including custom properties saved through the local Admin Demo Console.</p>
+            <p class="lead-copy" style="font-size:0.86rem;">Latest residential and commercial additions curated by our advisory desk.</p>
             <span class="link-arrow" style="margin-top:auto;">Sort Newest</span>
           </a>
         </div>
@@ -268,9 +268,9 @@
           <div class="reveal">
             <span class="eyebrow eyebrow--line">Private Viewings</span>
             <h2 id="listingsVisitHeading" class="section-heading">Arrange a <em>site visit</em></h2>
-            <p class="lead-copy" style="margin-top:1rem;">Select any sample listing reference and preferred viewing window. Validation runs in the browser and stores your demo request locally for inspection in the Admin Dashboard.</p>
+            <p class="lead-copy" style="margin-top:1rem;">Select a property reference and preferred viewing window. Our advisory desk coordinates private access and viewing schedules directly.</p>
             <div style="margin-top:1.75rem;">
-              <a data-whatsapp-link target="_blank" rel="noopener" class="btn btn--outline">WhatsApp Quick Chat (Placeholder)</a>
+              <a data-whatsapp-link target="_blank" rel="noopener" class="btn btn--outline">WhatsApp Quick Chat</a>
             </div>
           </div>
           <form id="listingsVisitForm" class="reveal delay-1" style="background:var(--bg-deep-soft);border:1px solid var(--border-dark);padding:clamp(1.5rem,3vw,2.5rem);" novalidate>
@@ -312,9 +312,26 @@
                 <div class="form-error"></div>
               </div>
             </div>
-            <button type="submit" class="btn btn--primary" style="margin-top:1.35rem;width:100%;">Request Demo Viewing</button>
+            <button type="submit" class="btn btn--primary" style="margin-top:1.35rem;width:100%;">Request Private Viewing</button>
             <div class="form-feedback"></div>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CLOSING CTA BANNER (CENTERED + UNSPLASH ARCHITECTURE) -->
+    <section class="cta-banner cta-banner--centered" aria-labelledby="propertiesCtaHeading">
+      <img src="assets/images/cta-properties.jpg" alt="Contemporary black steel and warm timber luxury home glowing at dusk" loading="lazy" data-parallax="0.1" />
+      <div class="cta-banner__overlay"></div>
+      <div class="container">
+        <div class="cta-banner__inner reveal">
+          <span class="eyebrow eyebrow--line">Bespoke Search</span>
+          <h2 id="propertiesCtaHeading" class="display-serif">Looking for something <em>distinct?</em></h2>
+          <p class="lead-copy" style="color:rgba(234,231,225,0.9);">Share your architectural preferences and location criteria — our advisory desk will curate private options beyond the public catalogue.</p>
+          <div class="cta-banner__actions">
+            <a href="contact.html" class="btn btn--primary">Start a Private Brief</a>
+            <a data-whatsapp-link data-whatsapp-msg="Hello, I would like tailored property recommendations from VALEN Estates." target="_blank" rel="noopener" class="btn btn--outline">WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>

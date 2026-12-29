@@ -206,8 +206,10 @@
 
   .listings-grid--list .prop-card__media {
     flex: none;
+    width: 100%;
     aspect-ratio: 16 / 10;
     min-height: auto;
+    max-height: none;
   }
 
   .specs-grid {
