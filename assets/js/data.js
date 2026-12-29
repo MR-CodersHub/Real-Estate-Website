@@ -1062,50 +1062,56 @@ window.VALEN_ARTICLES = [
 window.VALEN_TESTIMONIALS = [
   {
     id: 'TM-01',
-    quote: 'Working with this sample advisory model felt structured, unhurried, and deeply attuned to architectural quality rather than generic listings.',
-    author: 'Sample Client A.',
-    context: 'Residential Acquisition · Coastal Villa (Demo Quote)',
-    transaction: 'Villa Purchase · Demo Story',
+    quote: 'Working with the VALEN advisory team felt structured, unhurried, and deeply attuned to architectural quality rather than generic listings.',
+    author: 'Hannah Lindholm',
+    avatar: 'assets/images/client-1.jpg',
+    context: 'Residential Acquisition · Coastal Villa',
+    transaction: 'Villa Purchase',
     rating: 5
   },
   {
     id: 'TM-02',
-    quote: 'From clear floor-plan dossiers to twilight viewings, every detail demonstrated how a premium real estate showcase should communicate trust.',
-    author: 'Sample Client B.',
-    context: 'Corporate Office Placement · Financial Quarter (Demo Quote)',
-    transaction: 'Commercial Lease · Demo Story',
+    quote: 'From clear floor-plan dossiers to twilight viewings, every detail communicated discretion, clarity, and real market expertise.',
+    author: 'Adrian Holloway',
+    avatar: 'assets/images/client-2.jpg',
+    context: 'Corporate Office Placement · Financial Quarter',
+    transaction: 'Commercial Lease',
     rating: 5
   },
   {
     id: 'TM-03',
-    quote: 'The comparison between gated villas and waterfront residences made our relocation evaluation effortless across every stage of the brief.',
-    author: 'Sample Client C.',
-    context: 'Private Relocation · Courtyard Residence (Demo Quote)',
-    transaction: 'Family Residence · Demo Story',
+    quote: 'Comparing gated villas and waterfront residences side by side made our family relocation evaluation effortless at every stage.',
+    author: 'Claire Bennett',
+    avatar: 'assets/images/client-3.jpg',
+    context: 'Private Relocation · Courtyard Residence',
+    transaction: 'Family Residence',
     rating: 5
   },
   {
     id: 'TM-04',
     quote: 'Transparent documentation coordination and calm, informed communication turned a complex commercial showroom acquisition into a seamless handover.',
-    author: 'Sample Client D.',
-    context: 'Flagship Retail Acquisition · Design Blvd (Demo Quote)',
-    transaction: 'Showroom Purchase · Demo Story',
+    author: 'David Mercer',
+    avatar: 'assets/images/client-4.jpg',
+    context: 'Flagship Retail Acquisition · Design Blvd',
+    transaction: 'Showroom Purchase',
     rating: 5
   },
   {
     id: 'TM-05',
-    quote: 'Our sample marketing presentation focused on restraint, architectural storytelling, and qualified private buyers rather than high-volume foot traffic.',
-    author: 'Sample Owner E.',
-    context: 'Exclusive Seller Mandate · Desert Pavilion (Demo Quote)',
-    transaction: 'Archived Sale · Demo Story',
+    quote: 'Their marketing approach focused on restraint, architectural storytelling, and qualified private buyers rather than high-volume foot traffic.',
+    author: 'Sofia Alvarez',
+    avatar: 'assets/images/client-5.jpg',
+    context: 'Exclusive Seller Mandate · Desert Pavilion',
+    transaction: 'Private Sale',
     rating: 5
   },
   {
     id: 'TM-06',
-    quote: 'Having residential, commercial, and land plots curated under a single cohesive standard simplified our multi-asset review tremendously.',
-    author: 'Sample Investor F.',
-    context: 'Portfolio Advisory · Mixed-Use Assets (Demo Quote)',
-    transaction: 'Investment Brief · Demo Story',
+    quote: 'Having residential, commercial, and land plots curated under one cohesive standard simplified our multi-asset portfolio review tremendously.',
+    author: 'Devon Cruz',
+    avatar: 'assets/images/client-6.jpg',
+    context: 'Portfolio Advisory · Mixed-Use Assets',
+    transaction: 'Investment Brief',
     rating: 5
   }
 ];

@@ -52,15 +52,51 @@
     }
 
     if (quoteRoot && window.VALEN_TESTIMONIALS) {
-      quoteRoot.innerHTML = window.VALEN_TESTIMONIALS.slice(0, 4).map((t, i) => `
+      const starSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
+      const items = window.VALEN_TESTIMONIALS.slice(0, 4);
+      const getInitials = (name) => {
+        const clean = String(name || 'C').replace(/[^a-zA-Z\s]/g, '').trim();
+        const parts = clean.split(/\s+/).filter(Boolean);
+        return (parts.length >= 2 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] || 'C').slice(0, 2)).toUpperCase();
+      };
+      quoteRoot.innerHTML = items.map((t, i) => {
+        const rating = Math.max(1, Math.min(5, Number(t.rating || 5)));
+        const stars = Array.from({ length: rating }, () => starSvg).join('');
+        const tag = String(t.transaction || '').split('·')[0].trim() || 'Client Story';
+        const initials = getInitials(t.author);
+        return `
         <div class="quote-slide ${i === 0 ? 'is-active' : ''}">
-          <blockquote>“${UI.escapeHtml(t.quote)}”</blockquote>
-          <div class="quote-slide__cite">
-            <span class="quote-slide__name">${UI.escapeHtml(t.author)}</span>
-            <span class="quote-slide__role">${UI.escapeHtml(t.context)}</span>
+          <div class="review-slide-top">
+            <span class="reviews-stars" aria-label="${rating} out of 5 stars">${stars}</span>
+            <span class="review-tag">${UI.escapeHtml(tag)}</span>
           </div>
-        </div>
-      `).join('');
+          <blockquote>“${UI.escapeHtml(t.quote)}”</blockquote>
+          <div class="review-author-bar">
+            <span class="review-avatar">${t.avatar ? `<img src="${UI.escapeHtml(t.avatar)}" alt="${UI.escapeHtml(t.author)}" loading="lazy" />` : UI.escapeHtml(initials)}</span>
+            <div class="review-author-meta">
+              <span class="quote-slide__name">${UI.escapeHtml(t.author)}</span>
+              <span class="quote-slide__role">${UI.escapeHtml(t.context)}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const tabRail = document.querySelector('#homeQuoteTabs');
+      if (tabRail) {
+        tabRail.innerHTML = items.map((t, i) => {
+          const tag = String(t.transaction || '').split('·')[0].trim() || 'Client Story';
+          const initials = getInitials(t.author);
+          return `
+          <button type="button" class="review-tab ${i === 0 ? 'is-active' : ''}" data-carousel-goto="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+            <span class="review-tab__avatar">${t.avatar ? `<img src="${UI.escapeHtml(t.avatar)}" alt="" loading="lazy" />` : UI.escapeHtml(initials)}</span>
+            <span class="review-tab__body">
+              <span class="review-tab__name">${UI.escapeHtml(t.author)}</span>
+              <span class="review-tab__tag">${UI.escapeHtml(tag)}</span>
+            </span>
+          </button>`;
+        }).join('');
+      }
+      UI.initCarousels?.();
     }
 
     if (searchForm) {
@@ -807,24 +843,31 @@
       slides.innerHTML = items.slice(0, 4).map((t, i) => `
         <div class="quote-slide ${i === 0 ? 'is-active' : ''}">
           <blockquote>“${UI.escapeHtml(t.quote)}”</blockquote>
-          <div class="quote-slide__cite">
-            <span class="quote-slide__name">${UI.escapeHtml(t.author)}</span>
-            <span class="quote-slide__role">${UI.escapeHtml(t.context)}</span>
+          <div class="review-author-bar" style="border-top:none;padding-top:0;margin-top:1.5rem;">
+            <span class="review-avatar">${t.avatar ? `<img src="${UI.escapeHtml(t.avatar)}" alt="${UI.escapeHtml(t.author)}" loading="lazy" />` : ''}</span>
+            <div class="review-author-meta">
+              <span class="quote-slide__name">${UI.escapeHtml(t.author)}</span>
+              <span class="quote-slide__role">${UI.escapeHtml(t.context)}</span>
+            </div>
           </div>
         </div>
       `).join('');
+      UI.initCarousels?.();
     }
     if (grid) {
       grid.innerHTML = items.map((t) => `
         <article class="review-card reveal is-visible">
-          <div class="review-card__stars" aria-label="Sample 5 out of 5 rating">★ ★ ★ ★ ★</div>
+          <div class="review-card__stars" aria-label="${Number(t.rating || 5)} out of 5 rating">★ ★ ★ ★ ★</div>
           <blockquote>“${UI.escapeHtml(t.quote)}”</blockquote>
           <div class="review-card__footer">
-            <div>
-              <div class="quote-slide__name">${UI.escapeHtml(t.author)}</div>
-              <div class="meta-text" style="margin-top:0.2rem;">${UI.escapeHtml(t.context)}</div>
+            <div class="review-card__author">
+              <span class="review-avatar">${t.avatar ? `<img src="${UI.escapeHtml(t.avatar)}" alt="${UI.escapeHtml(t.author)}" loading="lazy" />` : ''}</span>
+              <div>
+                <div class="quote-slide__name">${UI.escapeHtml(t.author)}</div>
+                <div class="meta-text" style="margin-top:0.2rem;">${UI.escapeHtml(t.context)}</div>
+              </div>
             </div>
-            <span class="prop-card__type-tag" style="background:rgba(165,138,106,0.12);color:var(--accent-bronze-light);">${UI.escapeHtml(t.transaction)}</span>
+            <span class="review-tag">${UI.escapeHtml(t.transaction)}</span>
           </div>
         </article>
       `).join('');

@@ -1235,15 +1235,16 @@ ul, ol {
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.32rem 0.68rem;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  gap: 0.42rem;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   border: 1px solid currentColor;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
   line-height: 1;
 }
 
@@ -1256,51 +1257,51 @@ ul, ol {
 }
 
 .status-badge--available {
-  color: var(--status-available);
-  background: var(--status-available-bg);
-  border-color: rgba(184, 196, 178, 0.45);
+  color: #D6EBC9;
+  background: rgba(14, 24, 16, 0.9);
+  border-color: rgba(178, 214, 164, 0.72);
 }
 
 .status-badge--under-construction {
-  color: var(--status-construction);
-  background: var(--status-construction-bg);
-  border-color: rgba(201, 174, 139, 0.48);
+  color: #F2D7AA;
+  background: rgba(28, 21, 13, 0.9);
+  border-color: rgba(217, 178, 122, 0.74);
 }
 
 .status-badge--rented {
-  color: var(--status-rented);
-  background: var(--status-rented-bg);
-  border-color: rgba(169, 182, 196, 0.45);
+  color: #D2E3F4;
+  background: rgba(14, 21, 30, 0.9);
+  border-color: rgba(169, 196, 224, 0.72);
 }
 
 .status-badge--sold {
-  color: var(--status-sold);
-  background: var(--status-sold-bg);
-  border-color: rgba(176, 170, 162, 0.42);
+  color: #ECE8E1;
+  background: rgba(20, 20, 22, 0.9);
+  border-color: rgba(202, 196, 186, 0.68);
 }
 
 .band--ivory .status-badge--available {
-  color: var(--status-available);
-  background: var(--status-available-bg);
-  border-color: rgba(184, 196, 178, 0.45);
+  color: #D6EBC9;
+  background: rgba(14, 24, 16, 0.9);
+  border-color: rgba(178, 214, 164, 0.72);
 }
 
 .band--ivory .status-badge--under-construction {
-  color: var(--status-construction);
-  background: var(--status-construction-bg);
-  border-color: rgba(201, 174, 139, 0.48);
+  color: #F2D7AA;
+  background: rgba(28, 21, 13, 0.9);
+  border-color: rgba(217, 178, 122, 0.74);
 }
 
 .band--ivory .status-badge--rented {
-  color: var(--status-rented);
-  background: var(--status-rented-bg);
-  border-color: rgba(169, 182, 196, 0.45);
+  color: #D2E3F4;
+  background: rgba(14, 21, 30, 0.9);
+  border-color: rgba(169, 196, 224, 0.72);
 }
 
 .band--ivory .status-badge--sold {
-  color: var(--status-sold);
-  background: var(--status-sold-bg);
-  border-color: rgba(176, 170, 162, 0.42);
+  color: #ECE8E1;
+  background: rgba(20, 20, 22, 0.9);
+  border-color: rgba(202, 196, 186, 0.68);
 }
 
 /* ==========================================================================
@@ -1437,11 +1438,22 @@ ul, ol {
   filter: brightness(0.98) contrast(1.02) saturate(0.92);
 }
 
+.prop-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44%;
+  background: linear-gradient(180deg, rgba(10, 12, 15, 0.52) 0%, rgba(10, 12, 15, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .prop-card__badges {
   position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  right: 0.9rem;
+  top: 0.95rem;
+  left: 0.95rem;
+  right: 0.95rem;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1450,13 +1462,18 @@ ul, ol {
 }
 
 .prop-card__type-tag {
-  font-size: 0.59rem;
-  letter-spacing: 0.16em;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  padding: 0.3rem 0.62rem;
-  background: rgba(17, 19, 21, 0.72);
-  color: var(--text-light);
-  backdrop-filter: blur(8px);
+  padding: 0.4rem 0.72rem;
+  background: rgba(12, 14, 17, 0.9);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  line-height: 1;
 }
 
 .prop-card__body {

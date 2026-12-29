@@ -19,6 +19,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .spec-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .recognition-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -130,6 +134,19 @@
   }
 
   .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviews-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .review-selector-rail {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -301,6 +318,25 @@
 
   .detail-gallery__thumbs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-stats__grid,
+  .spec-grid,
+  .review-selector-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-card {
+    min-height: auto;
+  }
+
+  .review-feature-card {
+    min-height: auto;
+    padding: 1.65rem 1.35rem;
+  }
+
+  .section-bar--center {
+    align-items: flex-start;
   }
 
   .section-bar {

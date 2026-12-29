@@ -531,7 +531,10 @@
     document.querySelectorAll('[data-carousel]').forEach((root) => {
       const slides = Array.from(root.querySelectorAll('.quote-slide'));
       const dotsWrap = root.querySelector('.carousel-dots');
-      if (!slides.length) return;
+      const tabs = Array.from(root.querySelectorAll('[data-carousel-goto]'));
+      const counterEl = root.querySelector('[data-carousel-counter]');
+      if (!slides.length || root.dataset.carouselBound === 'true') return;
+      root.dataset.carouselBound = 'true';
       let idx = 0;
       let timer = null;
 
@@ -543,6 +546,14 @@
             d.classList.toggle('is-active', i === idx);
             d.setAttribute('aria-current', i === idx ? 'true' : 'false');
           });
+        }
+        tabs.forEach((t, i) => {
+          const active = i === idx;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-pressed', String(active));
+        });
+        if (counterEl) {
+          counterEl.innerHTML = `<strong>${String(idx + 1).padStart(2, '0')}</strong> / ${String(slides.length).padStart(2, '0')}`;
         }
       };
 
@@ -556,8 +567,14 @@
         }));
       }
 
+      tabs.forEach((tab) => tab.addEventListener('click', () => {
+        show(Number(tab.getAttribute('data-carousel-goto')) || 0);
+        restart();
+      }));
+
       root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => { show(idx - 1); restart(); });
       root.querySelector('[data-carousel-next]')?.addEventListener('click', () => { show(idx + 1); restart(); });
+      show(0);
 
       const restart = () => {
         if (timer) clearInterval(timer);
@@ -778,6 +795,7 @@
     openModal,
     closeModal,
     validateForm,
+    initCarousels,
     revealDynamic
   };
 
