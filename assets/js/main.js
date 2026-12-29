@@ -557,6 +557,17 @@
     });
   }
 
+  function initFooterNewsletter() {
+    const form = document.querySelector('#footerNewsletterForm');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateForm(form)) return;
+      form.reset();
+      showToast('Subscribed — curated property releases and insights from VALEN Estates are on their way.');
+    });
+  }
+
   // Expose shared utilities globally
   window.ValenUI = {
     ICONS,
@@ -578,5 +589,6 @@
     initScrollMotion();
     initAccordions();
     initCarousels();
+    initFooterNewsletter();
   });
 })();
