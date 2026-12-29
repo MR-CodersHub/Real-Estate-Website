@@ -454,6 +454,33 @@
   align-items: center;
 }
 
+.section-bar--stacked-center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.section-bar--stacked-center .section-bar__title {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-bar--stacked-center .eyebrow--line {
+  justify-content: center;
+}
+
+.section-bar--stacked-center .eyebrow--line::before {
+  content: '';
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background-color: var(--accent-bronze);
+  opacity: 0.75;
+}
+
 .band--ivory .section-bar {
   border-bottom-color: var(--border-dark-soft);
 }
@@ -684,8 +711,15 @@
 }
 
 @keyframes slideFade {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .quote-slide blockquote {
@@ -819,14 +853,16 @@
   justify-content: center;
 }
 
+.cta-banner--centered img {
+  filter: brightness(0.6) contrast(1.04) saturate(0.88);
+}
+
 .cta-banner--centered .display-serif {
   margin-block: 0.7rem 1rem;
 }
 
 .cta-banner--centered .cta-banner__overlay {
-  background:
-    radial-gradient(ellipse at center, rgba(17, 19, 21, 0.54) 0%, rgba(17, 19, 21, 0.84) 100%),
-    linear-gradient(180deg, rgba(17, 19, 21, 0.62) 0%, rgba(17, 19, 21, 0.36) 50%, rgba(17, 19, 21, 0.72) 100%);
+  background: radial-gradient(ellipse at center, rgba(17, 19, 21, 0.54) 0%, rgba(17, 19, 21, 0.72) 100%);
 }
 
 .cta-banner--centered .cta-banner__inner {
@@ -2017,8 +2053,15 @@
   transition: transform var(--dur-fast);
 }
 
-.accordion-plus::before { width: 16px; height: 1px; }
-.accordion-plus::after { width: 1px; height: 16px; }
+.accordion-plus::before {
+  width: 16px;
+  height: 1px;
+}
+
+.accordion-plus::after {
+  width: 1px;
+  height: 16px;
+}
 
 .accordion-item.is-open .accordion-plus::after {
   transform: translate(-50%, -50%) scaleY(0);
@@ -2101,7 +2144,283 @@
 .agent-card__loc {
   font-size: 0.78rem;
   color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.agent-card__bio {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: rgba(234, 231, 225, 0.78);
   margin-bottom: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   08B. ABOUT & AGENTS — Elevated Feature Cards, Territory Cards & Timeline
+   -------------------------------------------------------------------------- */
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.75rem, 2.6vw, 2.25rem) clamp(1.4rem, 2.1vw, 1.8rem);
+  background: linear-gradient(160deg, rgba(17, 19, 21, 0.82) 0%, rgba(22, 25, 29, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: transform var(--dur-med) var(--ease-editorial), border-color var(--dur-med) var(--ease-smooth), box-shadow var(--dur-med) var(--ease-smooth);
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-bronze) 0%, var(--accent-bronze-light) 100%);
+  transform: scaleX(0.24);
+  transform-origin: left center;
+  opacity: 0.7;
+  transition: transform var(--dur-med) var(--ease-editorial), opacity var(--dur-fast);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(193, 166, 135, 0.42);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.36);
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.feature-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.feature-card__icon {
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(165, 138, 106, 0.1);
+  border: 1px solid rgba(193, 166, 135, 0.34);
+  color: var(--accent-bronze-light);
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-med) var(--ease-editorial);
+}
+
+.feature-card:hover .feature-card__icon {
+  background: rgba(165, 138, 106, 0.2);
+  border-color: var(--accent-bronze-light);
+  transform: translateY(-2px);
+}
+
+.feature-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feature-card__num {
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--text-concrete);
+}
+
+.feature-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 400;
+  color: var(--text-white);
+  line-height: 1.16;
+}
+
+.feature-card__text {
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.feature-card__foot {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-dark-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-bronze-light);
+}
+
+.feature-card__foot svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+
+.feature-card:hover .feature-card__foot svg {
+  transform: translateX(4px);
+}
+
+/* Unique Alternating Architectural Timeline (About Page) */
+.timeline-band {
+  position: relative;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 45%, rgba(165, 138, 106, 0.07) 0%, transparent 72%),
+    var(--bg-deep);
+  overflow: hidden;
+}
+
+.valen-timeline {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: 1rem;
+}
+
+.valen-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent 0%, rgba(193, 166, 135, 0.5) 8%, rgba(193, 166, 135, 0.45) 92%, transparent 100%);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 72px 1fr;
+  align-items: center;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  grid-column: 2;
+  justify-self: center;
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+  border: 1.5px solid var(--accent-bronze-light);
+  color: var(--accent-bronze-light);
+  box-shadow: 0 0 0 6px rgba(17, 19, 21, 0.96), 0 0 0 7px rgba(193, 166, 135, 0.24);
+  transition: transform var(--dur-med) var(--ease-editorial), background-color var(--dur-fast), box-shadow var(--dur-med);
+}
+
+.timeline-item:hover .timeline-marker {
+  transform: scale(1.08);
+  background: rgba(165, 138, 106, 0.16);
+  box-shadow: 0 0 0 6px rgba(17, 19, 21, 0.96), 0 0 0 8px rgba(193, 166, 135, 0.45);
+}
+
+.timeline-marker svg {
+  width: 18px;
+  height: 18px;
+}
+
+.timeline-card {
+  position: relative;
+  padding: clamp(1.5rem, 2.5vw, 2.15rem);
+  background: linear-gradient(155deg, rgba(32, 35, 38, 0.95) 0%, rgba(22, 25, 29, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color var(--dur-med), transform var(--dur-med) var(--ease-editorial), box-shadow var(--dur-med);
+}
+
+.timeline-item:hover .timeline-card {
+  border-color: rgba(193, 166, 135, 0.42);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+}
+
+.timeline-item:nth-child(odd) .timeline-card {
+  grid-column: 1;
+  text-align: right;
+  border-right: 2px solid var(--accent-bronze);
+}
+
+.timeline-item:nth-child(odd) .timeline-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -15px;
+  width: 14px;
+  height: 1px;
+  background: rgba(193, 166, 135, 0.52);
+}
+
+.timeline-item:nth-child(even) .timeline-card {
+  grid-column: 3;
+  text-align: left;
+  border-left: 2px solid var(--accent-bronze);
+}
+
+.timeline-item:nth-child(even) .timeline-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -15px;
+  width: 14px;
+  height: 1px;
+  background: rgba(193, 166, 135, 0.52);
+}
+
+.timeline-year {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--accent-bronze-light);
+  line-height: 1;
+  margin-bottom: 0.55rem;
+}
+
+.timeline-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 1.9vw, 1.68rem);
+  font-weight: 400;
+  color: var(--text-white);
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
+}
+
+.timeline-desc {
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.timeline-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.68rem;
+  border: 1px solid rgba(193, 166, 135, 0.3);
+  background: rgba(165, 138, 106, 0.08);
+  color: var(--accent-bronze-light);
 }
 
 .agent-card__actions {

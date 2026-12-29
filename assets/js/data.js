@@ -870,54 +870,54 @@ window.VALEN_AGENTS = [
   {
     id: 'AG-01',
     name: 'Adrian Hale',
-    role: 'Founding Partner · Private Estates (Demo)',
+    role: 'Founding Partner · Private Estates',
     location: 'Coastal Ridge & West Plateau',
-    experience: '14 Years (Sample Profile)',
+    experience: '14 Years Experience',
     specializations: ['Architectural Villas', 'Coastal Estates', 'Off-Market Advisory'],
     languages: 'English, French',
     phone: '+91 9876543210',
     email: 'a.hale@valen-estates.example',
-    image: 'assets/images/agent-1.svg',
-    bio: 'Placeholder executive profile representing senior private-client residential advisory across coastal villas, collector residences, and architectural land acquisitions.'
+    image: 'assets/images/agent-1.jpg',
+    bio: 'Leads private-client residential advisory across coastal villas, collector residences, and off-market architectural land acquisitions.'
   },
   {
     id: 'AG-02',
     name: 'Elena Moreau',
-    role: 'Director · Urban Residences & Penthouses (Demo)',
+    role: 'Director · Urban Residences & Penthouses',
     location: 'Metro Centre & Greenridge North',
-    experience: '11 Years (Sample Profile)',
+    experience: '11 Years Experience',
     specializations: ['Luxury Penthouses', 'Courtyard Homes', 'Residential Plots'],
     languages: 'English, Spanish',
     phone: '+91 9876543210',
     email: 'e.moreau@valen-estates.example',
-    image: 'assets/images/agent-2.svg',
-    bio: 'Placeholder director profile specializing in turnkey urban residences, executive leasing, and boutique architectural developments.'
+    image: 'assets/images/agent-2.jpg',
+    bio: 'Specializes in turnkey urban penthouses, architectural courtyard homes, and executive leasing across premier city neighbourhoods.'
   },
   {
     id: 'AG-03',
-    name: 'Rohan Nair',
-    role: 'Head of Commercial & Investment (Demo)',
+    name: 'Rafael Mendes',
+    role: 'Head of Commercial & Investment',
     location: 'Financial Quarter & Port Belt',
-    experience: '12 Years (Sample Profile)',
+    experience: '12 Years Experience',
     specializations: ['Class-A Offices', 'Retail Showrooms', 'Industrial & Warehousing'],
-    languages: 'English, Tamil, Hindi',
+    languages: 'English, Portuguese, Spanish',
     phone: '+91 9876543210',
-    email: 'r.nair@valen-estates.example',
-    image: 'assets/images/agent-3.svg',
-    bio: 'Placeholder commercial advisory lead overseeing corporate headquarters placements, flagship retail acquisitions, and industrial yield assets.'
+    email: 'r.mendes@valen-estates.example',
+    image: 'assets/images/agent-3.jpg',
+    bio: 'Oversees corporate headquarters placements, flagship retail acquisitions, and yield-focused industrial mandates for institutional partners.'
   },
   {
     id: 'AG-04',
     name: 'Clara Lindholm',
-    role: 'Senior Advisor · Gated Communities & Waterfront (Demo)',
+    role: 'Senior Advisor · Gated Communities & Waterfront',
     location: 'Cedar Valley & Eastbend',
-    experience: '9 Years (Sample Profile)',
+    experience: '9 Years Experience',
     specializations: ['Gated Enclaves', 'Waterfront Homes', 'Buyer Representation'],
     languages: 'English, Swedish',
     phone: '+91 9876543210',
     email: 'c.lindholm@valen-estates.example',
-    image: 'assets/images/agent-4.svg',
-    bio: 'Placeholder senior advisor guiding international families through new-launch residential enclaves, relocation searches, and waterfront purchases.'
+    image: 'assets/images/agent-4.jpg',
+    bio: 'Guides international families through gated villa communities, waterfront purchases, and tailored relocation searches from brief to handover.'
   }
 ];
 

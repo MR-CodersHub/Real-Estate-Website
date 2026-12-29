@@ -214,6 +214,40 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .valen-timeline::before {
+    left: 22px;
+    transform: none;
+  }
+
+  .timeline-item {
+    grid-template-columns: 44px 1fr;
+    gap: 1.15rem;
+    align-items: start;
+  }
+
+  .timeline-marker {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0.75rem;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-card,
+  .timeline-item:nth-child(even) .timeline-card {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 2px solid var(--accent-bronze);
+  }
+
+  .timeline-item:nth-child(odd) .timeline-card::after,
+  .timeline-item:nth-child(even) .timeline-card::after {
+    top: 1.95rem;
+    right: auto;
+    left: -19px;
+    width: 18px;
+  }
+
   .amenities-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
