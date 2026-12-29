@@ -584,6 +584,176 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Custom Accessible Dropdown for Hero Search Bar (Arrow + Padded Options)
+     ------------------------------------------------------------------------ */
+  function initCustomSearchSelects() {
+    const selects = Array.from(document.querySelectorAll('.search-bar__field select'));
+    if (!selects.length) return;
+
+    const closeAll = (except) => {
+      document.querySelectorAll('.cs-select.is-open').forEach((wrap) => {
+        if (wrap === except) return;
+        wrap.classList.remove('is-open');
+        wrap.closest('.search-bar__field')?.classList.remove('is-dropdown-open');
+        wrap.querySelector('.cs-select__trigger')?.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    selects.forEach((select) => {
+      if (select.dataset.csEnhanced === 'true') return;
+      select.dataset.csEnhanced = 'true';
+
+      const field = select.closest('.search-bar__field');
+      const wrap = document.createElement('div');
+      wrap.className = 'cs-select';
+
+      const listId = `${select.id || 'cs'}-listbox`;
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'cs-select__trigger';
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', listId);
+      if (select.id) {
+        const lbl = document.querySelector(`label[for="${select.id}"]`);
+        if (lbl) {
+          if (!lbl.id) lbl.id = `${select.id}-label`;
+          trigger.setAttribute('aria-labelledby', `${lbl.id} ${select.id}-val`);
+          lbl.addEventListener('click', (e) => {
+            e.preventDefault();
+            trigger.focus();
+            toggleMenu();
+          });
+        }
+      }
+
+      const valSpan = document.createElement('span');
+      valSpan.className = 'cs-select__value';
+      if (select.id) valSpan.id = `${select.id}-val`;
+      valSpan.textContent = select.options[select.selectedIndex]?.textContent || '';
+
+      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      arrow.setAttribute('class', 'cs-select__arrow');
+      arrow.setAttribute('viewBox', '0 0 24 24');
+      arrow.setAttribute('fill', 'none');
+      arrow.setAttribute('stroke', 'currentColor');
+      arrow.setAttribute('stroke-width', '2');
+      arrow.setAttribute('stroke-linecap', 'round');
+      arrow.setAttribute('stroke-linejoin', 'round');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.innerHTML = '<path d="M6 9l6 6 6-6"/>';
+
+      trigger.appendChild(valSpan);
+      trigger.appendChild(arrow);
+
+      const menu = document.createElement('div');
+      menu.className = 'cs-select__menu';
+      menu.id = listId;
+      menu.setAttribute('role', 'listbox');
+
+      const optionButtons = Array.from(select.options).map((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cs-select__option' + (idx === select.selectedIndex ? ' is-selected' : '');
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', String(idx === select.selectedIndex));
+        btn.dataset.value = opt.value;
+        btn.dataset.index = String(idx);
+        btn.textContent = opt.textContent;
+        menu.appendChild(btn);
+        return btn;
+      });
+
+      const syncFromNative = () => {
+        const curIdx = select.selectedIndex;
+        valSpan.textContent = select.options[curIdx]?.textContent || '';
+        optionButtons.forEach((btn, idx) => {
+          const active = idx === curIdx;
+          btn.classList.toggle('is-selected', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+      };
+
+      const setOpen = (open, focusSelected = false) => {
+        if (open) {
+          closeAll(wrap);
+          wrap.classList.add('is-open');
+          field?.classList.add('is-dropdown-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          if (focusSelected) {
+            const target = optionButtons[select.selectedIndex] || optionButtons[0];
+            target?.focus();
+          }
+        } else {
+          wrap.classList.remove('is-open');
+          field?.classList.remove('is-dropdown-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      };
+
+      const toggleMenu = (focusSelected = false) => {
+        setOpen(!wrap.classList.contains('is-open'), focusSelected);
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu(false);
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          setOpen(true, true);
+        } else if (e.key === 'Escape') {
+          setOpen(false);
+        }
+      });
+
+      optionButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          select.selectedIndex = idx;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          syncFromNative();
+          setOpen(false);
+          trigger.focus();
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            optionButtons[(idx + 1) % optionButtons.length]?.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            optionButtons[(idx - 1 + optionButtons.length) % optionButtons.length]?.focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            optionButtons[0]?.focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            optionButtons[optionButtons.length - 1]?.focus();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            setOpen(false);
+            trigger.focus();
+          }
+        });
+      });
+
+      select.addEventListener('change', syncFromNative);
+      select.parentNode.insertBefore(wrap, select);
+      select.classList.add('cs-select__native');
+      select.setAttribute('tabindex', '-1');
+      wrap.appendChild(select);
+      wrap.appendChild(trigger);
+      wrap.appendChild(menu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.cs-select')) closeAll(null);
+    });
+  }
+
   function initFooterNewsletter() {
     const form = document.querySelector('#footerNewsletterForm');
     if (!form) return;
@@ -616,6 +786,7 @@
     initScrollMotion();
     initAccordions();
     initCarousels();
+    initCustomSearchSelects();
     initFooterNewsletter();
   });
 })();
