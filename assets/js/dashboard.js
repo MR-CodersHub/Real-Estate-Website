@@ -111,11 +111,14 @@
     const closeSb = () => {
       sidebar?.classList.remove('is-open');
       backdrop?.classList.remove('is-open');
+      openBtn?.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('no-scroll');
     };
+    openBtn?.setAttribute('aria-expanded', 'false');
     openBtn?.addEventListener('click', () => {
       sidebar?.classList.add('is-open');
       backdrop?.classList.add('is-open');
+      openBtn.setAttribute('aria-expanded', 'true');
       document.body.classList.add('no-scroll');
     });
     closeBtn?.addEventListener('click', closeSb);
@@ -123,6 +126,15 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && sidebar?.classList.contains('is-open')) closeSb();
     });
+    const desktopMq = window.matchMedia('(min-width: 1025px)');
+    const handleViewportChange = (e) => {
+      if (e.matches && sidebar?.classList.contains('is-open')) closeSb();
+    };
+    if (typeof desktopMq.addEventListener === 'function') {
+      desktopMq.addEventListener('change', handleViewportChange);
+    } else if (typeof desktopMq.addListener === 'function') {
+      desktopMq.addListener(handleViewportChange);
+    }
 
     const switchPane = (paneId) => {
       document.querySelectorAll('[data-pane]').forEach((pane) => {
