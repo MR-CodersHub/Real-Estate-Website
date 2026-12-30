@@ -183,6 +183,18 @@
     grid-template-columns: 1fr;
   }
 
+  .stats-strip-box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-strip-box__cell:nth-child(odd) {
+    border-left: none;
+  }
+
+  .stats-strip-box__cell:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   .stats-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -403,6 +415,10 @@
 
   .stat-cell {
     padding: 1.35rem 0.75rem;
+  }
+
+  .agent-modal-stats {
+    grid-template-columns: 1fr;
   }
 
   .prop-card__body {

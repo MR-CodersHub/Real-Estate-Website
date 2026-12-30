@@ -718,6 +718,27 @@
                   <a href="contact.html?ref=${encodeURIComponent('Advisor: ' + a.name)}" class="btn btn--primary btn--sm">Send Enquiry</a>
                   <a data-whatsapp-link data-whatsapp-msg="Hello, I would like to connect with ${UI.escapeHtml(a.name)}." target="_blank" rel="noopener" class="btn btn--outline btn--sm">WhatsApp</a>
                 </div>
+                <div class="agent-modal-stats">
+                  <div class="agent-modal-stat">
+                    <div class="agent-modal-stat__val">${UI.escapeHtml(String(a.experience || '').split(' ')[0] || '10+')}</div>
+                    <div class="agent-modal-stat__lbl">Years Exp.</div>
+                  </div>
+                  <div class="agent-modal-stat">
+                    <div class="agent-modal-stat__val">${listings.length}</div>
+                    <div class="agent-modal-stat__lbl">Active Listings</div>
+                  </div>
+                  <div class="agent-modal-stat">
+                    <div class="agent-modal-stat__val">${(a.specializations || []).length}</div>
+                    <div class="agent-modal-stat__lbl">Focus Areas</div>
+                  </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.15rem;">
+                  ${(a.specializations || []).map((sp) => `<span class="lang-chip">${UI.escapeHtml(sp)}</span>`).join('')}
+                </div>
+                <div class="agent-modal-note">
+                  <p>&ldquo;Every mandate begins with listening closely to light, proportion, and long-term purpose.&rdquo;</p>
+                  <span>Mon – Sat &middot; Private Appointments &amp; Twilight Viewings</span>
+                </div>
               </div>
             </div>
             ${listings.length ? `
@@ -873,6 +894,57 @@
           </div>
         </article>
       `).join('');
+    }
+
+    const revForm = document.querySelector('#reviewSubmitForm');
+    if (revForm) {
+      const starBtns = Array.from(revForm.querySelectorAll('[data-star]'));
+      const ratingInput = revForm.querySelector('#rvRating');
+      const setRating = (val) => {
+        if (ratingInput) ratingInput.value = String(val);
+        starBtns.forEach((b) => b.classList.toggle('is-active', Number(b.getAttribute('data-star')) <= val));
+      };
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setRating(Number(btn.getAttribute('data-star')) || 5));
+      });
+
+      revForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!UI.validateForm(revForm)) return;
+        const fd = new FormData(revForm);
+        const name = String(fd.get('name') || '').trim();
+        const tx = String(fd.get('transaction') || 'Client Story').trim();
+        const rating = Math.max(1, Math.min(5, Number(fd.get('rating') || 5)));
+        const quote = String(fd.get('quote') || '').trim();
+        if (grid) {
+          const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'CL';
+          const stars = '★ '.repeat(rating).trim();
+          const card = document.createElement('article');
+          card.className = 'review-card reveal is-visible';
+          card.innerHTML = `
+            <div class="review-card__stars" aria-label="${rating} out of 5 rating">${stars}</div>
+            <blockquote>“${UI.escapeHtml(quote)}”</blockquote>
+            <div class="review-card__footer">
+              <div class="review-card__author">
+                <span class="review-avatar">${UI.escapeHtml(initials)}</span>
+                <div>
+                  <div class="quote-slide__name">${UI.escapeHtml(name)}</div>
+                  <div class="meta-text" style="margin-top:0.2rem;">Submitted Client Perspective</div>
+                </div>
+              </div>
+              <span class="review-tag">${UI.escapeHtml(tx)}</span>
+            </div>`;
+          grid.prepend(card);
+        }
+        const fb = revForm.querySelector('.form-feedback');
+        if (fb) {
+          fb.innerHTML = `<strong>Thank You, ${UI.escapeHtml(name)}</strong>Your review has been added to the stories grid above.`;
+          fb.classList.add('is-visible');
+        }
+        UI.showToast('Thank you for sharing your experience with VALEN Estates.');
+        revForm.reset();
+        setRating(5);
+      });
     }
   }
 

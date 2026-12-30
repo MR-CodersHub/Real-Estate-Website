@@ -1911,12 +1911,31 @@ textarea.form-control {
   max-width: 920px;
   max-height: 90vh;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(193, 166, 135, 0.42) rgba(17, 19, 21, 0.55);
   background: var(--bg-charcoal);
   border: 1px solid var(--border-dark);
   padding: clamp(1.75rem, 3.5vw, 3rem);
   transform: translateY(20px) scale(0.985);
   opacity: 0;
   transition: transform var(--dur-med) var(--ease-editorial), opacity var(--dur-med) var(--ease-smooth);
+}
+
+.modal__dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal__dialog::-webkit-scrollbar-track {
+  background: rgba(17, 19, 21, 0.55);
+}
+
+.modal__dialog::-webkit-scrollbar-thumb {
+  background: rgba(193, 166, 135, 0.42);
+  border-radius: 999px;
+}
+
+.modal__dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(193, 166, 135, 0.72);
 }
 
 .modal.is-open .modal__dialog {
