@@ -262,7 +262,7 @@
       if (href.endsWith('.html') || href.includes('.html?')) {
         e.preventDefault();
         veil.classList.add('is-active');
-        setTimeout(() => { location.href = href; }, 190);
+        setTimeout(() => { location.href = href; }, 260);
       }
     });
 
@@ -310,10 +310,11 @@
       });
     }
 
-    // Subtle scroll parallax on hero & banner imagery (disabled on small screens / reduced motion)
+    // Subtle scroll parallax + hero depth curtain (disabled on small screens / reduced motion)
     if (!prefersReduced && window.innerWidth > 900) {
       const parallaxEls = document.querySelectorAll('[data-parallax]');
-      if (parallaxEls.length) {
+      const heroEl = document.querySelector('.hero-cinematic');
+      if (parallaxEls.length || heroEl) {
         let ticking = false;
         const update = () => {
           parallaxEls.forEach((el) => {
@@ -325,6 +326,11 @@
               el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.09)`;
             }
           });
+          if (heroEl) {
+            const hRect = heroEl.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1, -hRect.top / Math.max(hRect.height, 1)));
+            heroEl.style.setProperty('--hero-scroll', progress.toFixed(3));
+          }
           ticking = false;
         };
         window.addEventListener('scroll', () => {
@@ -333,7 +339,57 @@
             ticking = true;
           }
         }, { passive: true });
+        update();
       }
+    }
+
+    // Pointer-tracking bronze sheen & glass hover ring (desktop fine pointer only)
+    if (!prefersReduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const initSpotlight = (root = document) => {
+        const sel = '.mosaic-card, .prop-card__media, .svc-card__media, .project-card__media, .spec-card';
+        root.querySelectorAll(sel).forEach((card) => {
+          if (card.dataset.spotlightBound) return;
+          card.dataset.spotlightBound = '1';
+          let ring = null;
+          if (card.classList.contains('mosaic-card')) {
+            ring = document.createElement('span');
+            ring.className = 'card-hover-ring';
+            ring.setAttribute('aria-hidden', 'true');
+            card.appendChild(ring);
+          }
+          let raf = 0;
+          let lastX = 0;
+          let lastY = 0;
+          card.addEventListener('pointermove', (ev) => {
+            const r = card.getBoundingClientRect();
+            lastX = ev.clientX - r.left;
+            lastY = ev.clientY - r.top;
+            if (!raf) {
+              raf = requestAnimationFrame(() => {
+                card.style.setProperty('--mx', `${lastX.toFixed(0)}px`);
+                card.style.setProperty('--my', `${lastY.toFixed(0)}px`);
+                if (ring) {
+                  ring.style.transform = `translate3d(${(lastX - 29).toFixed(1)}px, ${(lastY - 29).toFixed(1)}px, 0) scale(1)`;
+                }
+                raf = 0;
+              });
+            }
+          }, { passive: true });
+          card.addEventListener('pointerleave', () => {
+            if (ring) {
+              ring.style.transform = `translate3d(${(lastX - 29).toFixed(1)}px, ${(lastY - 29).toFixed(1)}px, 0) scale(0.72)`;
+            }
+          }, { passive: true });
+        });
+      };
+      initSpotlight();
+      // Re-bind dynamically rendered property/mosaic cards cleanly
+      const mo = new MutationObserver((muts) => {
+        for (const m of muts) {
+          if (m.addedNodes.length) { initSpotlight(); break; }
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
     }
 
     // Animated counters
