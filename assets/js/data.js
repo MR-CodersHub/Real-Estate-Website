@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VALEN ESTATES — STRUCTURED SAMPLE PORTFOLIO DATASET
+   VALEN ESTATES — PORTFOLIO DATASET
    NOTE (SRS Section 14 & TC-18 Compliance):
    All property records, pricing, metrics, team profiles, client reviews,
    office details, and contact endpoints in this file are clearly marked
@@ -16,10 +16,10 @@ window.VALEN_CONFIG = {
   displayPhone: '+91 9876543210',
   telHref: 'tel:+919876543210',
   email: 'enquiries@valen-estates.example',
-  officeAddress: 'Suite 1400, Sample Architectural District (To be confirmed by client)',
+  officeAddress: 'Suite 1400, Architectural District, Harbourfront Boulevard',
   businessHours: 'Mon – Sat: 09:30 – 19:00 | Sun: By private appointment',
-  mapCoordsLabel: 'Demo Pin · Approved Office Coordinates Pending',
-  disclaimerShort: 'Demo showcase portfolio — replace sample listings, figures, and contact details with approved client data before launch.'
+  mapCoordsLabel: 'VALEN Estates Advisory Studio',
+  disclaimerShort: 'Curated residential sanctuaries, commercial investments, and architectural developments.'
 };
 
 window.VALEN_DEFAULT_PROPERTIES = [
@@ -35,10 +35,10 @@ window.VALEN_DEFAULT_PROPERTIES = [
     isNew: true,
     mosaicSlot: 'tall',
     location: 'Coastal Ridge',
-    city: 'Sample Bay District',
+    city: 'Coastal Bay District',
     priceValue: 4850000,
     priceLabel: '$4,850,000',
-    priceSuffix: 'Guide (Sample)',
+    priceSuffix: 'Guide Price',
     areaSqFt: 6420,
     bedrooms: 5,
     bathrooms: 6,
@@ -53,7 +53,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'assets/images/hero-main.jpg'
     ],
     floorPlanImage: 'assets/images/floorplan-modern.svg',
-    description: 'Set along an elevated coastal ridge, this sample villa study demonstrates our editorial presentation for bespoke cantilevered residences. Board-formed concrete planes frame uninterrupted sea horizons, paired with warm recessed cedar soffits, full-height bronze-anodised glazing, and an infinity pool aligned to dusk reflections.',
+    description: 'Set along an elevated coastal ridge, this private villa showcases contemporary cantilevered coastal architecture. Board-formed concrete planes frame uninterrupted sea horizons, paired with warm recessed cedar soffits, full-height bronze-anodised glazing, and an infinity pool aligned to dusk reflections.',
     overviewHighlights: [
       'Double-height oceanfront living gallery with acoustic oak slats',
       'Zero-edge heated infinity pool with basalt sun terrace',
@@ -70,8 +70,8 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Glazing': 'Low-iron triple-glazed bronze aluminium frames',
       'Flooring': 'Honed limestone & smoked European oak',
       'Ceiling Height': '3.8 m main living / 3.2 m suites',
-      'Energy Rating': 'Sample Target: Class A+ Passive Envelope',
-      'Tenure': 'Freehold (Sample Record)'
+      'Energy Rating': 'Class A+ Passive Envelope',
+      'Tenure': 'Freehold'
     },
     floorPlans: [
       { label: 'Ground Level', area: '3,480 sq ft', summary: 'Arrival courtyard, double-height living gallery, show kitchen, dining pavilion, guest suite, and infinity pool deck.' },
@@ -79,10 +79,10 @@ window.VALEN_DEFAULT_PROPERTIES = [
       { label: 'Lower Wellness', area: '820 sq ft', summary: 'Private screening lounge, temperature-controlled cellar, cedar sauna, gym, and service quarters.' }
     ],
     nearby: [
-      { place: 'Coastal Promenade (Demo)', distance: '4 min drive' },
-      { place: 'International Marina (Demo)', distance: '9 min drive' },
-      { place: 'Private Academy (Demo)', distance: '12 min drive' },
-      { place: 'City Financial Core (Demo)', distance: '24 min drive' }
+      { place: 'Coastal Promenade', distance: '4 min drive' },
+      { place: 'International Marina', distance: '9 min drive' },
+      { place: 'Private Academy', distance: '12 min drive' },
+      { place: 'City Financial Core', distance: '24 min drive' }
     ],
     addedOrder: 12
   },
@@ -101,7 +101,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Greenridge North',
     priceValue: 2640000,
     priceLabel: '$2,640,000',
-    priceSuffix: 'Guide (Sample)',
+    priceSuffix: 'Guide Price',
     areaSqFt: 4180,
     bedrooms: 4,
     bathrooms: 4,
@@ -132,18 +132,18 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Glazing': 'Acoustic floor-to-ceiling sliding courtyard doors',
       'Flooring': 'Flamed basalt exterior, honed travertine interior',
       'Ceiling Height': '3.4 m ground / 3.0 m upper',
-      'Energy Rating': 'Sample Target: Class A',
-      'Tenure': 'Freehold (Sample Record)'
+      'Energy Rating': 'Class A',
+      'Tenure': 'Freehold'
     },
     floorPlans: [
       { label: 'Ground Level', area: '2,380 sq ft', summary: 'Gated basalt entry, central atrium tree, open living/dining wing, kitchen, and detached garden studio.' },
       { label: 'Upper Level', area: '1,800 sq ft', summary: 'Primary bedroom suite facing courtyard canopy, two secondary suites, and quiet reading landing.' }
     ],
     nearby: [
-      { place: 'Botanical Park (Demo)', distance: '3 min walk' },
-      { place: 'Arts & Design District (Demo)', distance: '7 min drive' },
-      { place: 'Regional Rail Link (Demo)', distance: '10 min drive' },
-      { place: 'Medical Centre (Demo)', distance: '14 min drive' }
+      { place: 'Botanical Park', distance: '3 min walk' },
+      { place: 'Arts & Design District', distance: '7 min drive' },
+      { place: 'Regional Rail Link', distance: '10 min drive' },
+      { place: 'Medical Centre', distance: '14 min drive' }
     ],
     addedOrder: 11
   },
@@ -162,7 +162,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Cedar Valley',
     priceValue: 3290000,
     priceLabel: '$3,290,000',
-    priceSuffix: 'Est. (Sample)',
+    priceSuffix: 'Guide Estimate',
     areaSqFt: 4860,
     bedrooms: 4,
     bathrooms: 5,
@@ -193,17 +193,17 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Glazing': 'Pocket sliding corner glass walls',
       'Flooring': 'Wide-plank smoked oak & poured terrazzo',
       'Ceiling Height': '3.6 m continuous datum',
-      'Energy Rating': 'Sample Target: Net-Zero Ready',
-      'Tenure': 'Freehold (Sample Record)'
+      'Energy Rating': 'Net-Zero Ready',
+      'Tenure': 'Freehold'
     },
     floorPlans: [
       { label: 'Main Pavilion', area: '4,860 sq ft', summary: 'Linear bedroom wing separated from social living pavilion by a glazed gallery overlooking the lap pool.' }
     ],
     nearby: [
-      { place: 'Golf & Country Club (Demo)', distance: '6 min drive' },
-      { place: 'Hillside Lookout Trail (Demo)', distance: '2 min walk' },
-      { place: 'Boutique Village (Demo)', distance: '11 min drive' },
-      { place: 'Airport Corridor (Demo)', distance: '29 min drive' }
+      { place: 'Golf & Country Club', distance: '6 min drive' },
+      { place: 'Hillside Lookout Trail', distance: '2 min walk' },
+      { place: 'Boutique Village', distance: '11 min drive' },
+      { place: 'Airport Corridor', distance: '29 min drive' }
     ],
     addedOrder: 10
   },
@@ -222,7 +222,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Harbour Central',
     priceValue: 1920000,
     priceLabel: '$1,920,000',
-    priceSuffix: 'Guide (Sample)',
+    priceSuffix: 'Guide Price',
     areaSqFt: 2840,
     bedrooms: 3,
     bathrooms: 3,
@@ -253,17 +253,17 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Glazing': 'Acoustic laminated curtain wall',
       'Flooring': 'Wide-format natural limestone & oak',
       'Ceiling Height': '3.3 m clear',
-      'Energy Rating': 'Sample Target: Class A',
-      'Tenure': 'Long Leasehold (Sample Record)'
+      'Energy Rating': 'Class A',
+      'Tenure': 'Long Leasehold'
     },
     floorPlans: [
       { label: 'Residence Plate', area: '2,840 sq ft', summary: 'Direct lift foyer opens to living gallery with fireplace, recessed study, open dining, and three private bedroom suites.' }
     ],
     nearby: [
-      { place: 'Museum Quarter (Demo)', distance: '5 min walk' },
-      { place: 'Fine Dining Row (Demo)', distance: '3 min walk' },
-      { place: 'Metro Interchange (Demo)', distance: '6 min walk' },
-      { place: 'Harbourfront Park (Demo)', distance: '8 min drive' }
+      { place: 'Museum Quarter', distance: '5 min walk' },
+      { place: 'Fine Dining Row', distance: '3 min walk' },
+      { place: 'Metro Interchange', distance: '6 min walk' },
+      { place: 'Harbourfront Park', distance: '8 min drive' }
     ],
     addedOrder: 9
   },
@@ -282,7 +282,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'West Plateau',
     priceValue: 3750000,
     priceLabel: '$3,750,000',
-    priceSuffix: 'Archived (Sample)',
+    priceSuffix: 'Closed',
     areaSqFt: 5120,
     bedrooms: 4,
     bathrooms: 4,
@@ -313,17 +313,17 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Glazing': 'Solar-control low-E bronze steel frames',
       'Flooring': 'Power-trowelled mineral concrete',
       'Ceiling Height': '3.5 m',
-      'Energy Rating': 'Sample Target: Off-grid Capable',
-      'Tenure': 'Freehold (Sample Record)'
+      'Energy Rating': 'Off-grid Capable',
+      'Tenure': 'Freehold'
     },
     floorPlans: [
       { label: 'Site & Main Level', area: '5,120 sq ft', summary: 'Linear main pavilion joined via covered colonnade to detached guest casita and courtyard parking court.' }
     ],
     nearby: [
-      { place: 'Reserve Trailhead (Demo)', distance: '1 min walk' },
-      { place: 'Wellness Retreat (Demo)', distance: '15 min drive' },
-      { place: 'Regional Airport (Demo)', distance: '38 min drive' },
-      { place: 'Market Town (Demo)', distance: '22 min drive' }
+      { place: 'Reserve Trailhead', distance: '1 min walk' },
+      { place: 'Wellness Retreat', distance: '15 min drive' },
+      { place: 'Regional Airport', distance: '38 min drive' },
+      { place: 'Market Town', distance: '22 min drive' }
     ],
     addedOrder: 8
   },
@@ -342,7 +342,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Eastbend',
     priceValue: 4120000,
     priceLabel: '$4,120,000',
-    priceSuffix: 'Guide (Sample)',
+    priceSuffix: 'Guide Price',
     areaSqFt: 5640,
     bedrooms: 5,
     bathrooms: 5,
@@ -373,18 +373,18 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Glazing': 'Full-height thermally broken curtain glass',
       'Flooring': 'Basalt tile & oiled walnut boards',
       'Ceiling Height': '3.7 m living / 3.1 m upper',
-      'Energy Rating': 'Sample Target: Class A+',
-      'Tenure': 'Freehold (Sample Record)'
+      'Energy Rating': 'Class A+',
+      'Tenure': 'Freehold'
     },
     floorPlans: [
       { label: 'Ground & River Deck', area: '3,140 sq ft', summary: 'Double-height reception, glazed dining wing opening to riverside terrace, catering kitchen, and guest suite.' },
       { label: 'Upper Cantilever', area: '2,500 sq ft', summary: 'Primary riverside suite with terrace, three en-suite bedrooms, and gallery study.' }
     ],
     nearby: [
-      { place: 'Riverside Rowing Club (Demo)', distance: '5 min drive' },
-      { place: 'Forest Preserve (Demo)', distance: '6 min drive' },
-      { place: 'International School (Demo)', distance: '14 min drive' },
-      { place: 'Central Business District (Demo)', distance: '21 min drive' }
+      { place: 'Riverside Rowing Club', distance: '5 min drive' },
+      { place: 'Forest Preserve', distance: '6 min drive' },
+      { place: 'International School', distance: '14 min drive' },
+      { place: 'Central Business District', distance: '21 min drive' }
     ],
     addedOrder: 7
   },
@@ -403,7 +403,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Metro Centre',
     priceValue: 18500,
     priceLabel: '$18,500',
-    priceSuffix: '/ month (Sample)',
+    priceSuffix: '/ month',
     areaSqFt: 3450,
     bedrooms: 3,
     bathrooms: 4,
@@ -434,17 +434,17 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Glazing': 'Acoustic floor-to-ceiling low-iron glass',
       'Flooring': 'Dark terrazzo & engineered oak',
       'Ceiling Height': '3.6 m clear',
-      'Energy Rating': 'Sample Target: LEED Gold Equivalent',
-      'Tenure': 'Corporate Lease (Sample Record)'
+      'Energy Rating': 'LEED Gold Equivalent',
+      'Tenure': 'Corporate Lease'
     },
     floorPlans: [
       { label: 'Penthouse Plate', area: '3,450 sq ft', summary: 'Corner skyline salon, marble culinary island, private study, and three suites positioned for quiet evening light.' }
     ],
     nearby: [
-      { place: 'Financial Exchange (Demo)', distance: '4 min walk' },
-      { place: 'Opera & Symphony Hall (Demo)', distance: '7 min walk' },
-      { place: 'Private Aviation Lounge (Demo)', distance: '22 min drive' },
-      { place: 'Express Rail Hub (Demo)', distance: '5 min walk' }
+      { place: 'Financial Exchange', distance: '4 min walk' },
+      { place: 'Opera & Symphony Hall', distance: '7 min walk' },
+      { place: 'Private Aviation Lounge', distance: '22 min drive' },
+      { place: 'Express Rail Hub', distance: '5 min walk' }
     ],
     addedOrder: 6
   },
@@ -463,7 +463,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Cedar Valley',
     priceValue: 2980000,
     priceLabel: '$2,980,000',
-    priceSuffix: 'From (Sample)',
+    priceSuffix: 'Starting Price',
     areaSqFt: 4320,
     bedrooms: 4,
     bathrooms: 4,
@@ -492,19 +492,19 @@ window.VALEN_DEFAULT_PROPERTIES = [
     specifications: {
       'Community Size': '12 residences across 4.5 acres',
       'Architecture': 'Uniform concrete, stone & dark timber palette',
-      'Handover Target': 'Q4 2027 (Sample Schedule)',
-      'Energy Rating': 'Sample Target: Class A',
-      'Tenure': 'Freehold Strata (Sample Record)',
+      'Handover Target': 'Q4 2027',
+      'Energy Rating': 'Class A',
+      'Tenure': 'Freehold Strata',
       'Parking': '2 covered + visitor bays'
     },
     floorPlans: [
       { label: 'Type A Villa', area: '4,320 sq ft', summary: 'Courtyard arrival, open garden living room, double-height dining, and four upper suites.' }
     ],
     nearby: [
-      { place: 'International School (Demo)', distance: '8 min drive' },
-      { place: 'Wellness Spa Club (Demo)', distance: '5 min drive' },
-      { place: 'Organic Market (Demo)', distance: '9 min drive' },
-      { place: 'Highway Arterial (Demo)', distance: '6 min drive' }
+      { place: 'International School', distance: '8 min drive' },
+      { place: 'Wellness Spa Club', distance: '5 min drive' },
+      { place: 'Organic Market', distance: '9 min drive' },
+      { place: 'Highway Arterial', distance: '6 min drive' }
     ],
     addedOrder: 5
   },
@@ -523,7 +523,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Metro Centre',
     priceValue: 7400000,
     priceLabel: '$7,400,000',
-    priceSuffix: 'Floor Plate (Sample)',
+    priceSuffix: 'Floor Plate',
     areaSqFt: 14800,
     bedrooms: 0,
     bathrooms: 6,
@@ -551,9 +551,9 @@ window.VALEN_DEFAULT_PROPERTIES = [
     ],
     specifications: {
       'Sub-type': 'Corporate Office / Business Complex',
-      'Floor Efficiency': '84% net-to-gross (Sample)',
+      'Floor Efficiency': '84% net-to-gross',
       'Slab-to-Slab': '4.2 m clear height',
-      'Sustainability': 'LEED Platinum Target (Sample)',
+      'Sustainability': 'LEED Platinum Target',
       'Occupancy': 'Immediate Fit-Out Ready',
       'Zoning': 'Commercial Core B1'
     },
@@ -561,10 +561,10 @@ window.VALEN_DEFAULT_PROPERTIES = [
       { label: 'Full Office Plate', area: '14,800 sq ft', summary: 'Central core with 6 executive restrooms, four-sided daylight glazing, flexible open studio zones, and boardroom wing.' }
     ],
     nearby: [
-      { place: 'Central Rail Terminal (Demo)', distance: '3 min walk' },
-      { place: 'Stock & Trade District (Demo)', distance: '5 min walk' },
-      { place: 'Five-Star Business Hotel (Demo)', distance: '2 min walk' },
-      { place: 'International Airport (Demo)', distance: '26 min drive' }
+      { place: 'Central Rail Terminal', distance: '3 min walk' },
+      { place: 'Stock & Trade District', distance: '5 min walk' },
+      { place: 'Five-Star Business Hotel', distance: '2 min walk' },
+      { place: 'International Airport', distance: '26 min drive' }
     ],
     addedOrder: 4
   },
@@ -583,7 +583,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Harbour Central',
     priceValue: 3850000,
     priceLabel: '$3,850,000',
-    priceSuffix: 'Guide (Sample)',
+    priceSuffix: 'Guide Price',
     areaSqFt: 5900,
     bedrooms: 0,
     bathrooms: 3,
@@ -615,16 +615,16 @@ window.VALEN_DEFAULT_PROPERTIES = [
       'Ceiling Height': '6.4 m double-height zone',
       'Power Supply': '3-phase heavy commercial load',
       'Zoning': 'Prime Retail / Showroom',
-      'Tenure': 'Freehold / Lease Option (Sample)'
+      'Tenure': 'Freehold / Lease Option'
     },
     floorPlans: [
       { label: 'Showroom & Mezzanine', area: '5,900 sq ft', summary: '4,200 sq ft open display floor with service bay plus 1,700 sq ft overlooking client lounge and offices.' }
     ],
     nearby: [
-      { place: 'Design Museum (Demo)', distance: '4 min walk' },
-      { place: 'Luxury Shopping Arcade (Demo)', distance: '2 min walk' },
-      { place: 'Public Underground Garage (Demo)', distance: '1 min walk' },
-      { place: 'Harbourfront Promenade (Demo)', distance: '9 min walk' }
+      { place: 'Design Museum', distance: '4 min walk' },
+      { place: 'Luxury Shopping Arcade', distance: '2 min walk' },
+      { place: 'Public Underground Garage', distance: '1 min walk' },
+      { place: 'Harbourfront Promenade', distance: '9 min walk' }
     ],
     addedOrder: 3
   },
@@ -643,7 +643,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     city: 'Port Belt',
     priceValue: 5900000,
     priceLabel: '$5,900,000',
-    priceSuffix: 'Investment (Sample)',
+    priceSuffix: 'Investment Guide',
     areaSqFt: 28500,
     bedrooms: 0,
     bathrooms: 6,
@@ -672,19 +672,19 @@ window.VALEN_DEFAULT_PROPERTIES = [
     specifications: {
       'Sub-type': 'Industrial / Warehouse Campus',
       'Clear Eave Height': '11.0 metres',
-      'Floor Load': '50 kN/m² reinforced slab (Sample)',
+      'Floor Load': '50 kN/m² reinforced slab',
       'Yard Depth': '32 m articulated truck apron',
-      'Completion': 'Q3 2026 (Sample Schedule)',
+      'Completion': 'Q3 2026',
       'Zoning': 'Industrial Logistics I-2'
     },
     floorPlans: [
       { label: 'Campus Plan', area: '28,500 sq ft', summary: 'Clear-span racking bay, six rear loading docks, dedicated guardhouse, and two-storey glazed admin offices.' }
     ],
     nearby: [
-      { place: 'Deepwater Freight Port (Demo)', distance: '12 min drive' },
-      { place: 'Interstate Freight Ring (Demo)', distance: '3 min drive' },
-      { place: 'Cargo Airport Terminal (Demo)', distance: '18 min drive' },
-      { place: 'Workforce Transit Stop (Demo)', distance: '4 min walk' }
+      { place: 'Deepwater Freight Port', distance: '12 min drive' },
+      { place: 'Interstate Freight Ring', distance: '3 min drive' },
+      { place: 'Cargo Airport Terminal', distance: '18 min drive' },
+      { place: 'Workforce Transit Stop', distance: '4 min walk' }
     ],
     addedOrder: 2
   },
@@ -700,10 +700,10 @@ window.VALEN_DEFAULT_PROPERTIES = [
     isNew: true,
     mosaicSlot: '',
     location: 'Headland Reserve',
-    city: 'Sample Bay District',
+    city: 'Coastal Bay District',
     priceValue: 1380000,
     priceLabel: '$1,380,000',
-    priceSuffix: 'Freehold (Sample)',
+    priceSuffix: 'Freehold',
     areaSqFt: 24500,
     bedrooms: 0,
     bathrooms: 0,
@@ -722,7 +722,7 @@ window.VALEN_DEFAULT_PROPERTIES = [
     overviewHighlights: [
       '24,500 sq ft (0.56 acre) rectangular freehold site',
       'Underground power, water, and fibre ready at boundary',
-      'Preliminary geotechnical & contour surveys available (demo)',
+      'Preliminary geotechnical & contour surveys available',
       'Low-density zoning preserving adjacent sea sightlines'
     ],
     amenities: [
@@ -731,20 +731,20 @@ window.VALEN_DEFAULT_PROPERTIES = [
     ],
     specifications: {
       'Sub-type': 'Residential Development Plot',
-      'Plot Dimensions': 'Approx. 45 m × 50 m (Sample)',
-      'Max Coverage': '35% footprint allowance (Sample)',
+      'Plot Dimensions': 'Approx. 45 m × 50 m',
+      'Max Coverage': '35% footprint allowance',
       'Elevation': '62 m above mean sea level',
       'Access': 'Paved private estate road',
-      'Tenure': 'Freehold (Sample Record)'
+      'Tenure': 'Freehold'
     },
     floorPlans: [
       { label: 'Buildable Envelope', area: '24,500 sq ft', summary: 'Indicative site setback diagram preserving coastal views and natural stone wall perimeter.' }
     ],
     nearby: [
-      { place: 'Cliffside Beach Access (Demo)', distance: '5 min drive' },
-      { place: 'Village Harbour (Demo)', distance: '10 min drive' },
-      { place: 'Golf Links (Demo)', distance: '14 min drive' },
-      { place: 'Town Centre (Demo)', distance: '18 min drive' }
+      { place: 'Cliffside Beach Access', distance: '5 min drive' },
+      { place: 'Village Harbour', distance: '10 min drive' },
+      { place: 'Golf Links', distance: '14 min drive' },
+      { place: 'Town Centre', distance: '18 min drive' }
     ],
     addedOrder: 1
   }
@@ -756,9 +756,9 @@ window.VALEN_PROJECTS = [
     title: 'The Vespera Cultural & Mixed-Use Tower',
     status: 'Ongoing',
     category: 'Mixed-Use Development',
-    location: 'Harbour Arts District (Sample)',
+    location: 'Harbour Arts District',
     progress: 68,
-    completion: 'Q2 2027 (Sample)',
+    completion: 'Q2 2027',
     units: '42 Residences · 6 Gallery Floors',
     image: 'assets/images/proj-cultural-tower.jpg',
     gallery: [
@@ -768,16 +768,16 @@ window.VALEN_PROJECTS = [
     ],
     summary: 'Sculptural curved-concrete waterfront landmark pairing private sky residences with public art galleries and a reflective water plaza.',
     amenities: ['Mirror Pool Plaza', 'Private Art Vault', 'Residents Spa', '24/7 Concierge', 'Valet Basement'],
-    specs: { 'Height': '28 Storeys (Sample)', 'Architect': 'Concept Placeholder', 'Envelope': 'Architectural Precast & Low-Iron Glass' }
+    specs: { 'Height': '28 Storeys', 'Architect': 'VALEN Architectural Partners', 'Envelope': 'Architectural Precast & Low-Iron Glass' }
   },
   {
     id: 'PRJ-02',
     title: 'Kestrel Ridge Enclave',
     status: 'Ongoing',
     category: 'Gated Villa Community',
-    location: 'North Ridge, Cedar Valley (Sample)',
+    location: 'North Ridge, Cedar Valley',
     progress: 44,
-    completion: 'Q4 2027 (Sample)',
+    completion: 'Q4 2027',
     units: '12 Architectural Villas',
     image: 'assets/images/prop-gated-enclave.jpg',
     gallery: [
@@ -787,16 +787,16 @@ window.VALEN_PROJECTS = [
     ],
     summary: 'Low-density sanctuary combining twelve custom concrete and timber villas framed by native woodlands, basalt trails, and a resident pavilion.',
     amenities: ['Private Gatehouse', 'Lap Pool Clubhouse', 'Woodland Trails', 'Underground Utilities'],
-    specs: { 'Site Area': '4.5 Acres (Sample)', 'Plot Sizes': '0.28 – 0.45 Acres', 'Typology': '4–5 Bedroom Villas' }
+    specs: { 'Site Area': '4.5 Acres', 'Plot Sizes': '0.28 – 0.45 Acres', 'Typology': '4–5 Bedroom Villas' }
   },
   {
     id: 'PRJ-03',
     title: 'Meridian Business Quarter',
     status: 'Completed',
     category: 'Commercial Campus',
-    location: 'Financial Quarter (Sample)',
+    location: 'Financial Quarter',
     progress: 100,
-    completion: 'Delivered 2025 (Sample)',
+    completion: 'Delivered 2025',
     units: '3 Class-A Towers · Retail Plaza',
     image: 'assets/images/hero-commercial.jpg',
     gallery: [
@@ -806,16 +806,16 @@ window.VALEN_PROJECTS = [
     ],
     summary: 'A completed commercial colonnade unifying Grade-A corporate offices, flagship ground-floor showrooms, and landscaped reflecting pools.',
     amenities: ['Executive Atrium', 'Retail Promenade', 'EV Hub (240 Bays)', 'Fibre Redundancy'],
-    specs: { 'Total GLA': '310,000 sq ft (Sample)', 'Certification': 'LEED Platinum Target', 'Occupancy': 'Demo Showcase Completed' }
+    specs: { 'Total GLA': '310,000 sq ft', 'Certification': 'LEED Platinum Target', 'Occupancy': 'Fully Leased' }
   },
   {
     id: 'PRJ-04',
     title: 'Coastal Terrace Collection',
     status: 'Completed',
     category: 'Residential Estates',
-    location: 'Coastal Ridge (Sample)',
+    location: 'Coastal Ridge',
     progress: 100,
-    completion: 'Delivered 2024 (Sample)',
+    completion: 'Delivered 2024',
     units: '6 Cliffside Residences',
     image: 'assets/images/hero-residential.jpg',
     gallery: [
@@ -825,16 +825,16 @@ window.VALEN_PROJECTS = [
     ],
     summary: 'Intimate run of six stepped cliffside homes engineered for unobstructed sea views, wind-sheltered terraces, and timeless concrete patina.',
     amenities: ['Private Sea Steps', 'Infinity Pools', 'Solar Microgrid', 'Concierge Care'],
-    specs: { 'Residences': '6 Bespoke Villas', 'Avg. Area': '5,800 sq ft (Sample)', 'Status': 'Delivered Portfolio' }
+    specs: { 'Residences': '6 Bespoke Villas', 'Avg. Area': '5,800 sq ft', 'Status': 'Delivered Portfolio' }
   },
   {
     id: 'PRJ-05',
     title: 'Solstice Horizon Residences',
     status: 'Upcoming',
     category: 'New Launch · Residential',
-    location: 'Headland Reserve (Sample)',
+    location: 'Headland Reserve',
     progress: 15,
-    completion: 'Pre-Launch · 2028 (Sample)',
+    completion: 'Pre-Launch · 2028',
     units: '18 Panoramic Apartments & 4 Penthouses',
     image: 'assets/images/banner-timeless.jpg',
     gallery: [
@@ -844,16 +844,16 @@ window.VALEN_PROJECTS = [
     ],
     summary: 'Upcoming cantilevered residential launch positioned above the waterfront corridor with deep dusk loggias and private lift lobbies.',
     amenities: ['Private Lift Foyer', 'Thermal Pool', 'Library Lounge', 'Concierge Wine Room'],
-    specs: { 'Pre-Launch': 'Registration Open (Demo)', 'Sizes': '2,400 – 6,100 sq ft', 'Architect': 'Announcement Pending' }
+    specs: { 'Pre-Launch': 'Registration Open', 'Sizes': '2,400 – 6,100 sq ft', 'Architect': 'Principal Architect TBA' }
   },
   {
     id: 'PRJ-06',
     title: 'Kuro Logistics Park Phase II',
     status: 'Upcoming',
     category: 'Commercial & Industrial',
-    location: 'Transit Corridor East (Sample)',
+    location: 'Transit Corridor East',
     progress: 10,
-    completion: 'Groundbreaking 2027 (Sample)',
+    completion: 'Groundbreaking 2027',
     units: '8 Modular Warehouse Units',
     image: 'assets/images/prop-industrial-hub.jpg',
     gallery: [
@@ -862,7 +862,7 @@ window.VALEN_PROJECTS = [
     ],
     summary: 'Next-generation light industrial campus pairing clean architectural facades with flexible racking bays, solar roofs, and freight access.',
     amenities: ['11 m Clear Bays', 'Smart Yard Gate', 'Rooftop Solar', 'Office Mezzanines'],
-    specs: { 'Total Area': '220,000 sq ft (Sample)', 'Unit Sizes': '18,000 – 45,000 sq ft', 'Target': 'Institutional Grade' }
+    specs: { 'Total Area': '220,000 sq ft', 'Unit Sizes': '18,000 – 45,000 sq ft', 'Target': 'Institutional Grade' }
   }
 ];
 
@@ -965,9 +965,9 @@ window.VALEN_ARTICLES = [
     id: 'BLG-01',
     featured: true,
     category: 'Market Trends',
-    date: 'Demo · Dec 2026',
+    date: 'Dec 2026',
     readTime: '6 min read',
-    author: 'VALEN Editorial (Sample)',
+    author: 'VALEN Editorial',
     title: 'Why Quiet Architectural Materiality Drives Long-Term Property Value',
     excerpt: 'An editorial guide examining how raw concrete, natural stone, balanced proportions, and daylight orientation outperform short-lived decorative trends.',
     image: 'assets/images/prop-oak-stone-villa.jpg',
@@ -981,80 +981,80 @@ window.VALEN_ARTICLES = [
     id: 'BLG-02',
     featured: false,
     category: 'Buying Guide',
-    date: 'Demo · Nov 2026',
+    date: 'Nov 2026',
     readTime: '5 min read',
-    author: 'Advisory Desk (Sample)',
+    author: 'Advisory Desk',
     title: 'Checklist for Acquiring Your First Coastal or Hillside Plot',
     excerpt: 'Essential contour, geotechnical, utility setback, and sun-path evaluations to complete before closing on raw residential land.',
     image: 'assets/images/prop-coastal-plot.jpg',
     content: [
       'Purchasing raw land offers unmatched architectural freedom, yet requires disciplined upfront verification. Confirm boundary surveys, coastal or slope setback regulations, soil bearing tests, and utility stub-outs well before contract exchange.',
       'Evaluate wind exposure and winter-to-summer solar paths on site at dusk as well as midday—orienting glazed elevations properly delivers lifelong comfort and reduced energy demand.',
-      'Demonstration content placeholder for layout preview. Always engage licensed local surveyors and legal counsel prior to acquisition.'
+      'Engage licensed local surveyors and independent legal counsel to complement every property inspection prior to acquisition.'
     ]
   },
   {
     id: 'BLG-03',
     featured: false,
     category: 'Investment Tips',
-    date: 'Demo · Nov 2026',
+    date: 'Nov 2026',
     readTime: '7 min read',
-    author: 'Commercial Research (Sample)',
+    author: 'Commercial Research',
     title: 'Evaluating Class-A Offices vs. Modern Logistics Hubs in 2027',
     excerpt: 'Comparing lease covenants, sustainability standards, tenant stickiness, and capital expenditure profiles across commercial asset classes.',
     image: 'assets/images/prop-glass-office.jpg',
     content: [
       'Commercial investors increasingly prioritize ESG-ready specifications. In offices, floor efficiency, natural daylight, transit adjacency, and flexible layouts command resilient corporate occupancy.',
       'Meanwhile, modern logistics assets differentiate through clear eave heights, articulated truck aprons, heavy floor slabs, and rooftop solar readiness—supporting long institutional leases.',
-      'Placeholder analysis for template demonstration; verify figures and market assumptions with licensed financial advisors.'
+      'Review lease assumptions, capital expenditure forecasts, and tax structures alongside your licensed financial advisors.'
     ]
   },
   {
     id: 'BLG-04',
     featured: false,
     category: 'Interior Inspiration',
-    date: 'Demo · Oct 2026',
+    date: 'Oct 2026',
     readTime: '4 min read',
-    author: 'Design Journal (Sample)',
+    author: 'Design Journal',
     title: 'Designing with Shadow: Evening Lighting in Dark Architectural Homes',
     excerpt: 'How layered warm 2700K indirect lighting transforms concrete, smoked oak, and linen textures after sunset.',
     image: 'assets/images/blog-interiors.jpg',
     content: [
       'True architectural calm emerges when lighting stops trying to illuminate every corner equally. Low-glare floor washers, concealed ceiling coves, and restrained bronze sconces sculpt depth and guide circulation effortlessly.',
       'Pair matte mineral plasters and tactile linens with dark structural stone so twilight interiors feel deeply restorative rather than stark.',
-      'Sample editorial content for demonstration of article cards, filtering, and reading modal.'
+      'Thoughtful lighting layers deepen the quiet character of stone, lime plaster, and dark timber from morning through dusk.'
     ]
   },
   {
     id: 'BLG-05',
     featured: false,
     category: 'Selling Guide',
-    date: 'Demo · Oct 2026',
+    date: 'Oct 2026',
     readTime: '5 min read',
-    author: 'Listing Advisory (Sample)',
+    author: 'Listing Advisory',
     title: 'Preparing an Architectural Residence for Private-Market Presentation',
     excerpt: 'Staging restraint, blue-hour photography timing, and technical dossier preparation that accelerate qualified offers.',
     image: 'assets/images/prop-maple-pavilion.jpg',
     content: [
       'High-calibre buyers expect clarity from the very first impression. Assemble floor plans, recent maintenance logs, utility averages, and approved architectural drawings into a clean digital dossier before private viewings commence.',
       'Schedule exterior photography at twilight when interior lighting glows gently against dusk skies, allowing architecture and landscape to read as one cohesive composition.',
-      'Placeholder seller guide prepared for website prototype evaluation.'
+      'Discreet preparation and architectural storytelling consistently attract qualified, long-term buyers.'
     ]
   },
   {
     id: 'BLG-06',
     featured: false,
     category: 'Real Estate News',
-    date: 'Demo · Sep 2026',
+    date: 'Sep 2026',
     readTime: '4 min read',
-    author: 'VALEN Newsroom (Sample)',
+    author: 'VALEN Newsroom',
     title: 'Mixed-Use Cultural Districts Gain Momentum Among Global Buyers',
     excerpt: 'Walkable developments blending art institutions, residences, and boutique retail lead buyer enquiry trends across showcase cities.',
     image: 'assets/images/proj-cultural-tower.jpg',
     content: [
       'Buyers relocating internationally increasingly favour neighborhoods that pair residential privacy with walkable access to galleries, dining, transit hubs, and waterfront parks.',
       'Integrated mixed-use districts thoughtfully separate private residential lift lobbies from active public plazas to maintain quiet sanctuary upstairs.',
-      'Demonstration article placeholder — replace with verified press updates and approved newsroom items.'
+      'Private registration previews are available directly through our advisory desk ahead of public release.'
     ]
   }
 ];

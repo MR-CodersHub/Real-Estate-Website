@@ -267,7 +267,7 @@
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('registered') === '1') {
-      showAlert(alertBox, 'Account created successfully in local demo storage. Sign in to continue.', 'success');
+      showAlert(alertBox, 'Account created successfully. Sign in to continue.', 'success');
       if (params.get('email') && emailInput) emailInput.value = params.get('email');
     } else if (params.get('signedout') === '1') {
       showAlert(alertBox, 'You have been signed out.', 'success');

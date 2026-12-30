@@ -105,6 +105,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proc-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .proc-rail::before {
+    display: none;
+  }
+
   .process-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -354,6 +366,11 @@
 
   .detail-gallery__thumbs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-grid,
+  .proc-rail {
+    grid-template-columns: 1fr;
   }
 
   .home-stats__grid,

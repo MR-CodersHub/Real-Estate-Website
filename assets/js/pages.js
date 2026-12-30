@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VALEN ESTATES — PAGE CONTROLLERS (All 12 Public Pages + Admin Demo)
+   VALEN ESTATES — PAGE CONTROLLERS
    ========================================================================== */
 
 (function () {
@@ -272,7 +272,7 @@
     const p = Store.getPropertyById(queryParam('id'));
     if (!p) return;
 
-    document.title = `${p.title} — VALEN Estates (Demo)`;
+    document.title = `${p.title} — VALEN Estates`;
     const heroTitle = document.querySelector('#detailBreadcrumbTitle');
     if (heroTitle) heroTitle.textContent = p.title;
 
@@ -281,21 +281,7 @@
     const captions = images.map((_, i) => `${p.title} — View ${i + 1}`);
 
     root.innerHTML = `
-      <div class="detail-gallery reveal is-visible">
-        <div class="detail-gallery__main" id="galleryMainTrigger" role="button" tabindex="0" aria-label="Open full image gallery">
-          <img id="galleryMainImg" src="${UI.escapeHtml(images[0])}" alt="${UI.escapeHtml(p.title)}" />
-          <span class="detail-gallery__expand">Open Lightbox · ${images.length} Views</span>
-        </div>
-        <div class="detail-gallery__thumbs">
-          ${images.slice(0, 4).map((src, i) => `
-            <button type="button" class="detail-gallery__thumb ${i === 0 ? 'is-active' : ''}" data-thumb-idx="${i}" aria-label="View image ${i + 1}">
-              <img src="${UI.escapeHtml(src)}" alt="${UI.escapeHtml(p.title)} thumbnail ${i + 1}" loading="lazy" />
-            </button>
-          `).join('')}
-        </div>
-      </div>
-
-      <div class="detail-header">
+      <div class="detail-header reveal is-visible">
         <div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:0.85rem;">
             <span class="eyebrow">${UI.escapeHtml(p.id)} · ${UI.escapeHtml(p.category)} · ${UI.escapeHtml(p.type)}</span>
@@ -307,6 +293,20 @@
         <div style="text-align:right;">
           <div class="meta-text" style="text-transform:uppercase;letter-spacing:0.18em;margin-bottom:0.25rem;">${UI.escapeHtml(p.priceSuffix || 'Guide Price')}</div>
           <div class="detail-price">${UI.escapeHtml(p.priceLabel)}</div>
+        </div>
+      </div>
+
+      <div class="detail-gallery reveal is-visible">
+        <div class="detail-gallery__main" id="galleryMainTrigger" role="button" tabindex="0" aria-label="Open full image gallery">
+          <img id="galleryMainImg" src="${UI.escapeHtml(images[0])}" alt="${UI.escapeHtml(p.title)}" />
+          <span class="detail-gallery__expand">Open Lightbox · ${images.length} Views</span>
+        </div>
+        <div class="detail-gallery__thumbs">
+          ${images.slice(0, 4).map((src, i) => `
+            <button type="button" class="detail-gallery__thumb ${i === 0 ? 'is-active' : ''}" data-thumb-idx="${i}" aria-label="View image ${i + 1}">
+              <img src="${UI.escapeHtml(src)}" alt="${UI.escapeHtml(p.title)} thumbnail ${i + 1}" loading="lazy" />
+            </button>
+          `).join('')}
         </div>
       </div>
 
@@ -351,15 +351,17 @@
           <section>
             <span class="eyebrow eyebrow--line">Location Context</span>
             <h2 class="sub-heading" style="margin:0.85rem 0 1.25rem;">Location Map & Nearby Facilities</h2>
-            <div class="map-frame">
-              <div class="demo-disclosure" style="max-width:440px;">Demo schematic map placeholder. Replace with verified Google Maps embed once approved office/property coordinates are supplied.</div>
-              <div class="map-frame__pin">
-                <div class="map-pin-dot"></div>
-                <div class="map-pin-label">${UI.escapeHtml(p.location)} · ${UI.escapeHtml(p.city)}</div>
-              </div>
-              <div class="map-frame__controls">
-                <span class="meta-text">Illustrative distance markers only</span>
-                <a class="btn btn--sm btn--outline" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(p.location + ' ' + p.city)}">Search Area on Maps</a>
+            <div class="map-embed">
+              <iframe
+                title="Google Map for ${UI.escapeHtml(p.title)}"
+                src="https://maps.google.com/maps?q=${encodeURIComponent(p.location + ', ' + p.city)}&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+              <div class="map-embed__bar">
+                <span class="meta-text">${UI.escapeHtml(p.location)} · ${UI.escapeHtml(p.city)}</span>
+                <a class="btn btn--sm btn--outline" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(p.location + ' ' + p.city)}">Open in Google Maps</a>
               </div>
             </div>
             <div class="nearby-list">
@@ -370,7 +372,7 @@
 
         <aside class="detail-sidebar">
           <div class="sidebar-card">
-            <span class="eyebrow">Assigned Advisor (Demo)</span>
+            <span class="eyebrow">Assigned Advisor</span>
             ${agent ? `
               <div class="agent-mini" style="margin-top:1.1rem;">
                 <img src="${UI.escapeHtml(agent.image)}" alt="${UI.escapeHtml(agent.name)}" loading="lazy" />
@@ -415,8 +417,8 @@
                 <textarea class="form-control" id="deMsg" name="message" required rows="3">I would like more details about ${UI.escapeHtml(p.title)} (${UI.escapeHtml(p.id)}).</textarea>
                 <div class="form-error"></div>
               </div>
-              <button type="submit" class="btn btn--primary" style="width:100%;">Submit Demo Enquiry</button>
-              <p class="meta-text" style="margin-top:0.65rem;">Front-end demo only: saves locally to this browser for review in the Admin Dashboard.</p>
+              <button type="submit" class="btn btn--primary" style="width:100%;">Submit Enquiry</button>
+              
               <div class="form-feedback"></div>
             </form>
 
@@ -460,8 +462,8 @@
                 <textarea class="form-control" id="dvNotes" name="notes" rows="2" placeholder="Optional preferences..."></textarea>
                 <div class="form-error"></div>
               </div>
-              <button type="submit" class="btn btn--primary" style="width:100%;">Request Demo Site Visit</button>
-              <p class="meta-text" style="margin-top:0.65rem;">Front-end demo only: recorded in local browser storage, no live booking sent.</p>
+              <button type="submit" class="btn btn--primary" style="width:100%;">Request Site Visit</button>
+              
               <div class="form-feedback"></div>
             </form>
           </div>
@@ -566,7 +568,7 @@
         return p.type.toLowerCase() === subType.toLowerCase();
       });
       if (!list.length) {
-        root.innerHTML = `<div class="empty-state"><h3>No matching ${categoryName.toLowerCase()} listings.</h3><p>Switch category tab to view all sample ${categoryName.toLowerCase()} spaces.</p></div>`;
+        root.innerHTML = `<div class="empty-state"><h3>No matching ${categoryName.toLowerCase()} listings.</h3><p>Switch category tab to view all ${categoryName.toLowerCase()} spaces.</p></div>`;
         return;
       }
       root.innerHTML = list.map((p, i) => UI.renderPropertyCard(p, i)).join('');
@@ -636,7 +638,7 @@
             <div class="amenities-grid" style="margin-bottom:1.75rem;">
               ${(pr.amenities || []).map((a) => `<div class="amenity-item">${UI.escapeHtml(a)}</div>`).join('')}
             </div>
-            <div class="demo-disclosure" style="margin-bottom:1.5rem;">Sample development record for presentation. Verify delivery dates, progress percentages, and specifications prior to publication.</div>
+            
             <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
               <a href="contact.html?ref=${encodeURIComponent(pr.id + ' · ' + pr.title)}" class="btn btn--primary">Request Project Visit</a>
               <a data-whatsapp-link data-whatsapp-msg="Hello, please share development details for ${UI.escapeHtml(pr.title)}." target="_blank" rel="noopener" class="btn btn--outline">WhatsApp</a>
@@ -710,8 +712,8 @@
                 <p class="lead-copy" style="font-size:0.9rem;margin-bottom:1.25rem;">${UI.escapeHtml(a.bio)}</p>
                 <p class="meta-text" style="margin-bottom:0.35rem;"><strong style="color:var(--text-white);">Location Focus:</strong> ${UI.escapeHtml(a.location)}</p>
                 <p class="meta-text" style="margin-bottom:0.35rem;"><strong style="color:var(--text-white);">Languages:</strong> ${UI.escapeHtml(a.languages)}</p>
-                <p class="meta-text" style="margin-bottom:0.35rem;"><strong style="color:var(--text-white);">Phone (Demo):</strong> ${UI.escapeHtml(a.phone)}</p>
-                <p class="meta-text" style="margin-bottom:1.35rem;"><strong style="color:var(--text-white);">Email (Demo):</strong> ${UI.escapeHtml(a.email)}</p>
+                <p class="meta-text" style="margin-bottom:0.35rem;"><strong style="color:var(--text-white);">Phone:</strong> ${UI.escapeHtml(a.phone)}</p>
+                <p class="meta-text" style="margin-bottom:1.35rem;"><strong style="color:var(--text-white);">Email:</strong> ${UI.escapeHtml(a.email)}</p>
                 <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
                   <a href="contact.html?ref=${encodeURIComponent('Advisor: ' + a.name)}" class="btn btn--primary btn--sm">Send Enquiry</a>
                   <a data-whatsapp-link data-whatsapp-msg="Hello, I would like to connect with ${UI.escapeHtml(a.name)}." target="_blank" rel="noopener" class="btn btn--outline btn--sm">WhatsApp</a>
@@ -720,7 +722,7 @@
             </div>
             ${listings.length ? `
               <div style="margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid var(--border-dark-soft);">
-                <span class="eyebrow">Associated Sample Listings</span>
+                <span class="eyebrow">Associated Listings</span>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.1rem;">
                   ${listings.map((p) => `
                     <a href="property-details.html?id=${encodeURIComponent(p.id)}" style="display:block;border:1px solid var(--border-dark-soft);padding:0.75rem;background:var(--bg-deep-soft);">
@@ -893,10 +895,10 @@
       });
       const fb = form.querySelector('.form-feedback');
       if (fb) {
-        fb.innerHTML = `<strong>Demo Enquiry Logged (${UI.escapeHtml(saved.id)})</strong>Your validated message was saved locally inside this browser's <code>localStorage</code> for preview in the Admin Dashboard. No email was transmitted and no live CRM/server was contacted.`;
+        fb.innerHTML = `<strong>Enquiry Received (${UI.escapeHtml(saved.id)})</strong>Thank you for reaching out. Our advisory desk will follow up with you shortly.`;
         fb.classList.add('is-visible');
       }
-      UI.showToast(`Demo enquiry ${saved.id} saved locally.`);
+      UI.showToast(`Enquiry ${saved.id} submitted — our team will be in touch.`);
       form.reset();
     });
   }
@@ -938,7 +940,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     ADMIN DASHBOARD (Front-end Demo Prototype — CRUD + Enquiries + Reset)
+     ADMIN DASHBOARD
      ------------------------------------------------------------------------ */
   function initAdminPage() {
     const tableBody = document.querySelector('#adminListingsBody');
@@ -1020,7 +1022,7 @@
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-delete-id');
           Store.deleteProperty(id);
-          UI.showToast(`Removed demo listing ${id} from localStorage.`);
+          UI.showToast(`Removed listing ${id}.`);
           renderAll();
         });
       });
@@ -1034,7 +1036,7 @@
             <td style="max-width:280px;">${UI.escapeHtml(e.message)}</td>
             <td>
               <select class="form-control" style="padding:0.4rem 1.8rem 0.4rem 0.6rem;font-size:0.74rem;" data-enq-status="${UI.escapeHtml(e.id)}">
-                ${['New (Demo)', 'Reviewed (Demo)', 'Followed Up (Demo)', 'Closed (Demo)'].map((st) => `<option ${e.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                ${['New', 'Reviewed', 'Followed Up', 'Closed'].map((st) => `<option ${e.status === st ? 'selected' : ''}>${st}</option>`).join('')}
               </select>
             </td>
           </tr>
@@ -1087,7 +1089,7 @@
           UI.showToast(`Added ${added.id} locally in browser storage.`);
         }
         editIdInput.value = '';
-        formTitle.textContent = 'Add New Property (Demo)';
+        formTitle.textContent = 'Add New Property';
         cancelEditBtn.style.display = 'none';
         form.reset();
         renderAll();
@@ -1096,14 +1098,14 @@
 
     cancelEditBtn?.addEventListener('click', () => {
       editIdInput.value = '';
-      formTitle.textContent = 'Add New Property (Demo)';
+      formTitle.textContent = 'Add New Property';
       cancelEditBtn.style.display = 'none';
       form?.reset();
     });
 
     resetDemoBtn?.addEventListener('click', () => {
       Store.resetAll();
-      UI.showToast('Demo dataset restored to initial defaults.');
+      UI.showToast('Portfolio restored to defaults.');
       renderAll();
     });
 

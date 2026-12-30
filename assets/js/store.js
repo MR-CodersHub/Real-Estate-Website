@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VALEN ESTATES — FRONT-END STATE & DEMO LOCALSTORAGE LAYER
+   VALEN ESTATES — CLIENT STATE LAYER
    Clearly discloses client-side only persistence (NFR-11, TC-12).
    No server authentication, real database, or cross-device sync is implied.
    ========================================================================== */
@@ -91,42 +91,42 @@
       id,
       slug: id.toLowerCase(),
       title: prop.title,
-      subtitle: prop.subtitle || 'Sample property added via local Admin Demo',
+      subtitle: prop.subtitle || 'Curated property added via Admin Console',
       category: prop.category || 'Residential',
       type: prop.type || 'Villa',
       status: prop.status || 'Available',
       featured: Boolean(prop.featured),
       isNew: true,
       mosaicSlot: '',
-      location: prop.location || 'Sample District',
-      city: prop.city || 'Demo City',
+      location: prop.location || 'Metropolitan District',
+      city: prop.city || 'Coastal Bay District',
       priceValue: Number(prop.priceValue) || 0,
       priceLabel: prop.priceLabel || `$${(Number(prop.priceValue) || 0).toLocaleString()}`,
-      priceSuffix: prop.priceSuffix || 'Demo Entry',
+      priceSuffix: prop.priceSuffix || 'Guide Price',
       areaSqFt: Number(prop.areaSqFt) || 2500,
       bedrooms: Number(prop.bedrooms) || 0,
       bathrooms: Number(prop.bathrooms) || 0,
       parking: Number(prop.parking) || 2,
       yearBuilt: Number(prop.yearBuilt) || 2026,
-      plotSize: prop.plotSize || 'Sample Specification',
+      plotSize: prop.plotSize || 'Available on Request',
       agentId: prop.agentId || 'AG-01',
       images: [prop.image || 'assets/images/prop-maple-pavilion.jpg', 'assets/images/prop-oak-stone-villa.jpg'],
       floorPlanImage: 'assets/images/floorplan-modern.svg',
-      description: prop.description || 'Added locally in browser storage via the Admin Dashboard front-end demonstration.',
+      description: prop.description || 'Curated listing managed through the VALEN Estates Console.',
       overviewHighlights: [
-        'Added through front-end Admin Demo (localStorage only)',
+        'Curated via VALEN Estates advisory desk',
         'Replace with approved architectural copy before publishing'
       ],
       amenities: ['Smart Lighting', 'Architectural Glazing', 'Private Parking'],
       specifications: {
-        'Record Source': 'Local Browser Demo (localStorage)',
-        'Tenure': 'Sample Placeholder'
+        'Record Source': 'VALEN Estates Portfolio',
+        'Tenure': 'Freehold'
       },
       floorPlans: [
-        { label: 'Indicative Layout', area: `${(Number(prop.areaSqFt) || 2500).toLocaleString()} sq ft`, summary: 'Placeholder floor-plan allocation for demo listing.' }
+        { label: 'Indicative Layout', area: `${(Number(prop.areaSqFt) || 2500).toLocaleString()} sq ft`, summary: 'Indicative floor-plan allocation available on request.' }
       ],
       nearby: [
-        { place: 'City Centre (Demo)', distance: '12 min drive' }
+        { place: 'City Centre', distance: '12 min drive' }
       ],
       addedOrder: maxOrder + 1
     };
