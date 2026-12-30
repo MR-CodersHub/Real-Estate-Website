@@ -210,55 +210,205 @@
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE MAP PLACEHOLDER -->
-    <section class="band band--deep">
+    <!-- SECTION 3: EMBEDDED GOOGLE MAP & ADVISORY STUDIO SHOWCASE (DEEP) -->
+    <section class="band band--deep" aria-labelledby="locationMapHeading">
       <div class="container">
         <div class="section-bar section-bar--stacked-center reveal">
           <div class="section-bar__title">
             <span class="eyebrow eyebrow--line">Location Map</span>
-            <h2 class="section-heading">Office <em>location</em> display</h2>
+            <h2 id="locationMapHeading" class="section-heading">Visit our <em>advisory studio</em></h2>
           </div>
         </div>
-        <div class="map-frame reveal">
-          <p class="meta-text" style="max-width:460px;">Private office consultations are hosted by appointment at our advisory studio.</p>
-          <div class="map-frame__pin">
-            <div class="map-pin-dot"></div>
-            <div class="map-pin-label">VALEN Estates Advisory Studio</div>
-          </div>
-          <div class="map-frame__controls">
-            <span class="meta-text">Open directions and regional view in Google Maps</span>
-            <a href="https://maps.google.com/" target="_blank" rel="noopener" class="btn btn--outline btn--sm">Open Google Maps</a>
+        <div class="contact-map-showcase reveal">
+          <aside class="studio-card">
+            <span class="eyebrow">Flagship Studio</span>
+            <h3 class="studio-card__title">Harbourfront Advisory Office</h3>
+            <p class="studio-card__address">Suite 1400, Architectural District<br />Harbourfront Boulevard</p>
+            <div class="studio-info-list">
+              <div class="studio-info-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                <div><small>Studio Hours</small>Mon – Sat: 09:30 – 19:00<br />Sunday: Private appointments</div>
+              </div>
+              <div class="studio-info-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+                <div><small>Parking</small>Complimentary underground valet bays</div>
+              </div>
+              <div class="studio-info-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <div><small>Access</small>4 min walk from Central Metro Terminal</div>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=Marina+Beach+Chennai" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:auto;width:100%;justify-content:center;">Open Directions</a>
+          </aside>
+          <div class="map-embed">
+            <iframe title="Google Map of VALEN Estates Advisory Studio" src="https://maps.google.com/maps?q=Marina+Beach+Chennai&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="map-embed__bar">
+              <span class="meta-text">Suite 1400, Architectural District · Harbourfront Boulevard</span>
+              <a href="https://maps.google.com/?q=Marina+Beach+Chennai" target="_blank" rel="noopener" class="btn btn--outline btn--sm">Full Map View</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: DEDICATED SITE VISIT SCHEDULER -->
-    <section class="band band--charcoal" id="siteVisitSection">
-      <div class="container container--narrow">
+    <!-- SECTION 4: REDESIGNED PRIVATE VIEWING SPLIT CARD (CHARCOAL) -->
+    <section class="band band--charcoal" id="siteVisitSection" aria-labelledby="privateViewingHeading">
+      <div class="container">
         <div class="section-bar section-bar--stacked-center reveal">
           <div class="section-bar__title">
             <span class="eyebrow eyebrow--line">Private Viewing</span>
-            <h2 class="section-heading">Schedule a <em>site visit</em></h2>
+            <h2 id="privateViewingHeading" class="section-heading">Schedule a <em>site visit</em></h2>
           </div>
         </div>
-        <form id="contactVisitForm" class="reveal" style="background:var(--bg-deep-soft);border:1px solid var(--border-dark);padding:clamp(1.5rem,3vw,2.5rem);" novalidate>
-          <div class="form-grid">
-            <div class="form-group form-group--full">
-              <label class="form-label" for="cvRef">Property / Project Reference <span class="req">*</span></label>
-              <input id="cvRef" name="propertyRef" class="form-control" type="text" required placeholder="e.g. VE-101 · The Cliffside Residence" />
-              <div class="form-error"></div>
+        <div class="viewing-panel reveal">
+          <div class="viewing-panel__aside">
+            <div>
+              <span class="eyebrow">By Appointment</span>
+              <h3>Tour residences <em>in person</em></h3>
+              <p class="lead-copy" style="font-size:0.86rem;margin-top:0.85rem;">Reserve a private, unhurried walkthrough with an advisor prepared with floor plans, light studies, and neighbourhood context.</p>
+              <div class="viewing-perks">
+                <div class="viewing-perk">
+                  <span class="viewing-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+                  <div><strong>Daylight &amp; Twilight Slots</strong><span>Flexible appointments from 10:00 to 17:30</span></div>
+                </div>
+                <div class="viewing-perk">
+                  <span class="viewing-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></span>
+                  <div><strong>Senior Advisor Escort</strong><span>One-to-one tour tailored to your brief</span></div>
+                </div>
+                <div class="viewing-perk">
+                  <span class="viewing-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h9l4 4v14H6V3z"/><path d="M14 3v5h5M9.5 13h6M9.5 16.5h4.5"/></svg></span>
+                  <div><strong>Printed Dossier Provided</strong><span>Specs, plans, and availability checklist</span></div>
+                </div>
+              </div>
             </div>
-            <div class="form-group"><label class="form-label" for="cvName">Name <span class="req">*</span></label><input id="cvName" name="name" class="form-control" type="text" required /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="cvPhone">Phone <span class="req">*</span></label><input id="cvPhone" name="phone" class="form-control" type="tel" required /><div class="form-error"></div></div>
-            <div class="form-group form-group--full"><label class="form-label" for="cvEmail">Email <span class="req">*</span></label><input id="cvEmail" name="email" class="form-control" type="email" required /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="cvDate">Preferred Date <span class="req">*</span></label><input id="cvDate" name="preferredDate" class="form-control" type="date" data-future-date required /><div class="form-error"></div></div>
-            <div class="form-group"><label class="form-label" for="cvTime">Preferred Time <span class="req">*</span></label><select id="cvTime" name="preferredTime" class="form-control" required><option value="">Select time</option><option>10:00</option><option>12:30</option><option>15:00</option><option>17:30</option></select><div class="form-error"></div></div>
-            <div class="form-group form-group--full"><label class="form-label" for="cvNotes">Notes</label><textarea id="cvNotes" name="notes" class="form-control" rows="2" placeholder="Optional viewing preferences..."></textarea><div class="form-error"></div></div>
+            <a data-whatsapp-link data-whatsapp-msg="Hello, I would like to arrange a private site visit." target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="width:100%;justify-content:center;">Book via WhatsApp</a>
           </div>
-          <button type="submit" class="btn btn--primary" style="margin-top:1.35rem;width:100%;">Request Site Visit</button>
-          <div class="form-feedback"></div>
-        </form>
+          <form id="contactVisitForm" class="viewing-panel__form" novalidate>
+            <div class="form-grid">
+              <div class="form-group form-group--full">
+                <label class="form-label" for="cvRef">Property / Project Reference <span class="req">*</span></label>
+                <input id="cvRef" name="propertyRef" class="form-control" type="text" required placeholder="e.g. VE-101 · The Cliffside Residence" />
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cvName">Full Name <span class="req">*</span></label>
+                <input id="cvName" name="name" class="form-control" type="text" required placeholder="Your full name" />
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cvPhone">Phone <span class="req">*</span></label>
+                <input id="cvPhone" name="phone" class="form-control" type="tel" required placeholder="+91 9876543210" />
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="cvEmail">Email Address <span class="req">*</span></label>
+                <input id="cvEmail" name="email" class="form-control" type="email" required placeholder="Your email address" />
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cvDate">Preferred Date <span class="req">*</span></label>
+                <input id="cvDate" name="preferredDate" class="form-control" type="date" data-future-date required />
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cvTime">Preferred Time <span class="req">*</span></label>
+                <select id="cvTime" name="preferredTime" class="form-control" required>
+                  <option value="">Select preferred time</option>
+                  <option>10:00</option>
+                  <option>12:30</option>
+                  <option>15:00</option>
+                  <option>17:30</option>
+                </select>
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="cvNotes">Notes</label>
+                <textarea id="cvNotes" name="notes" class="form-control" rows="2" placeholder="Optional viewing preferences..."></textarea>
+                <div class="form-error"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary" style="margin-top:1.35rem;width:100%;">Request Site Visit</button>
+            <div class="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DEPARTMENT DESKS (IVORY) -->
+    <section class="band band--ivory" aria-labelledby="departmentDesksHeading">
+      <div class="container">
+        <div class="section-bar section-bar--stacked-center reveal">
+          <div class="section-bar__title">
+            <span class="eyebrow eyebrow--line">Department Desks</span>
+            <h2 id="departmentDesksHeading" class="section-heading">Direct routing by <em>mandate</em></h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          <a href="#contactEnquiryForm" class="feature-card reveal" data-select-enquiry="Residential Buying">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>
+              <span class="feature-card__num">01</span>
+            </div>
+            <h3 class="feature-card__title">Residential Desk</h3>
+            <p class="feature-card__text">Villas, penthouses, courtyard homes, gated enclaves, and coastal plots.</p>
+            <div class="feature-card__foot"><span>Select Desk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          </a>
+          <a href="#contactEnquiryForm" class="feature-card reveal delay-1" data-select-enquiry="Commercial Leasing">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"><rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12M2 21h20M8 8h2M8 12h2"/></svg></span>
+              <span class="feature-card__num">02</span>
+            </div>
+            <h3 class="feature-card__title">Commercial Desk</h3>
+            <p class="feature-card__text">Class-A offices, flagship retail showrooms, and modern logistics parks.</p>
+            <div class="feature-card__foot"><span>Select Desk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          </a>
+          <a href="#contactEnquiryForm" class="feature-card reveal delay-2" data-select-enquiry="Selling / Valuation">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8.1-7 9.5-4-1.4-7-5-7-9.5V6l7-3z"/><path d="M9.2 12.2l2 2 3.8-4"/></svg></span>
+              <span class="feature-card__num">03</span>
+            </div>
+            <h3 class="feature-card__title">Private Sales</h3>
+            <p class="feature-card__text">Confidential valuations, twilight photography, and discreet seller mandates.</p>
+            <div class="feature-card__foot"><span>Select Desk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          </a>
+          <a href="#contactEnquiryForm" class="feature-card reveal delay-3" data-select-enquiry="Project Visit">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+              <span class="feature-card__num">04</span>
+            </div>
+            <h3 class="feature-card__title">Development Desk</h3>
+            <p class="feature-card__text">Ongoing builds, architect partnerships, and pre-launch registration previews.</p>
+            <div class="feature-card__foot"><span>Select Desk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT FAQ ACCORDION (CHARCOAL) -->
+    <section class="band band--charcoal band--bordered-top" aria-labelledby="contactFaqHeading">
+      <div class="container container--narrow">
+        <div class="section-bar section-bar--stacked-center reveal">
+          <div class="section-bar__title">
+            <span class="eyebrow eyebrow--line">Quick Answers</span>
+            <h2 id="contactFaqHeading" class="section-heading">Before you <em>reach out</em></h2>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false"><h3>How quickly does the advisory desk respond?</h3><span class="accordion-plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">Every consultation enquiry and site-visit request is reviewed by a senior advisor within one business day, with same-day response prioritized on direct phone and WhatsApp enquiries during studio hours.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false"><h3>Can international or remote buyers arrange virtual viewings?</h3><span class="accordion-plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">Yes. Mention your time zone in the enquiry notes and our advisors will coordinate live guided video walkthroughs along with digital floor-plan dossiers.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false"><h3>Are evening twilight or Sunday appointments available?</h3><span class="accordion-plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">Twilight slots at 17:30 are available Monday through Saturday to experience architectural lighting firsthand. Sunday private briefings are hosted strictly by prior appointment.</div></div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false"><h3>What information helps us prepare the best shortlist?</h3><span class="accordion-plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">Sharing your preferred districts, residential or commercial format, approximate area or bedroom requirements, and target move-in timeline lets us prepare a focused comparison ahead of your first call.</div></div>
+        </div>
       </div>
     </section>
   </main>

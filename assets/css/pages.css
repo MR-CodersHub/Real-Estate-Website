@@ -3563,3 +3563,179 @@
 .article-card__link {
   display: block;
 }
+
+
+/* --------------------------------------------------------------------------
+   12B. CONTACT — Embedded Map Showcase & Balanced Private Viewing Split
+   -------------------------------------------------------------------------- */
+.contact-map-showcase {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 0;
+  border: 1px solid rgba(193, 166, 135, 0.24);
+  background: var(--bg-charcoal);
+  overflow: hidden;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+}
+
+.studio-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: linear-gradient(160deg, rgba(24, 27, 31, 0.96) 0%, rgba(15, 17, 20, 0.98) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.studio-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  font-weight: 400;
+  color: var(--text-white);
+  line-height: 1.18;
+  margin-top: 0.65rem;
+}
+
+.studio-card__address {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-top: 0.65rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-dark-soft);
+}
+
+.studio-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.studio-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 0.84rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.studio-info-row svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent-bronze-light);
+  flex-shrink: 0;
+  margin-top: 0.16rem;
+}
+
+.studio-info-row small {
+  display: block;
+  font-size: 0.59rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-bronze-light);
+  margin-bottom: 0.12rem;
+}
+
+.contact-map-showcase .map-embed {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.contact-map-showcase .map-embed iframe {
+  flex: 1;
+  min-height: 390px;
+  height: 100%;
+}
+
+/* Balanced Private Viewing Split Card (Fixes Overly Wide Single Form) */
+.viewing-panel {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  background: var(--bg-deep-soft);
+  border: 1px solid rgba(193, 166, 135, 0.24);
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36);
+}
+
+.viewing-panel__aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.85rem, 3.2vw, 2.75rem);
+  background:
+    radial-gradient(ellipse 90% 70% at 10% 10%, rgba(165, 138, 106, 0.16) 0%, transparent 70%),
+    linear-gradient(165deg, #1A1D21 0%, #111315 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.viewing-panel__aside h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+  font-weight: 300;
+  color: var(--text-white);
+  line-height: 1.15;
+  margin-top: 0.75rem;
+}
+
+.viewing-panel__aside h3 em {
+  font-style: italic;
+  color: var(--accent-bronze-light);
+}
+
+.viewing-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  margin-block: 1.75rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border-dark-soft);
+  border-bottom: 1px solid var(--border-dark-soft);
+}
+
+.viewing-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.viewing-perk__icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(193, 166, 135, 0.34);
+  background: rgba(165, 138, 106, 0.09);
+  color: var(--accent-bronze-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.viewing-perk__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.viewing-perk strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-white);
+  letter-spacing: 0.04em;
+}
+
+.viewing-perk span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.viewing-panel__form {
+  padding: clamp(1.85rem, 3.2vw, 2.75rem);
+  background: #14171A;
+}

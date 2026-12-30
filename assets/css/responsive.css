@@ -139,6 +139,21 @@
     grid-template-columns: 1fr;
   }
 
+  .contact-map-showcase,
+  .viewing-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-card,
+  .viewing-panel__aside {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .contact-map-showcase .map-embed iframe {
+    min-height: 320px;
+  }
+
   .detail-sidebar {
     position: static;
   }

@@ -1087,6 +1087,13 @@
       bindEnquiryForm(form, 'Consultation / General Enquiry');
     }
     bindVisitForm(document.querySelector('#contactVisitForm'));
+    document.querySelectorAll('[data-select-enquiry]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const val = card.getAttribute('data-select-enquiry');
+        const sel = document.querySelector('#ceType');
+        if (sel && val) sel.value = val;
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
