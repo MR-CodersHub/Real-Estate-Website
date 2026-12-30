@@ -47,6 +47,15 @@
   }
 }
 
+/* Desktop Safety: Never display mobile drawer above 1024px */
+@media (min-width: 1025px) {
+  .mobile-drawer {
+    display: none;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 /* Tablet Landscape & Compact Laptop */
 @media (max-width: 1024px) {
   .header-inner {

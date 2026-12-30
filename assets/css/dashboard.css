@@ -915,6 +915,15 @@
   }
 }
 
+/* Desktop Safety: Never display mobile sidebar backdrop above 1024px */
+@media (min-width: 1025px) {
+  .app-backdrop {
+    display: none;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .app-layout {
     grid-template-columns: 1fr;

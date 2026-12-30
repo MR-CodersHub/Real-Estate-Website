@@ -213,18 +213,37 @@
         const firstFocusable = drawer.querySelector('button, a');
         if (firstFocusable) firstFocusable.focus();
       };
-      const closeDrawer = () => {
+      const closeDrawer = (restoreFocus = true) => {
+        if (!drawer.classList.contains('is-open')) return;
         drawer.classList.remove('is-open');
         drawer.setAttribute('aria-hidden', 'true');
         toggleBtn.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('no-scroll');
-        toggleBtn.focus();
+        if (restoreFocus && toggleBtn.offsetParent !== null) {
+          toggleBtn.focus();
+        }
+      };
+      const syncDrawerViewport = () => {
+        if (window.innerWidth > 1024 && drawer.classList.contains('is-open')) {
+          closeDrawer(false);
+        }
       };
       toggleBtn.addEventListener('click', openDrawer);
-      closeBtns.forEach((b) => b.addEventListener('click', closeDrawer));
+      closeBtns.forEach((b) => b.addEventListener('click', () => closeDrawer(true)));
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer(true);
       });
+      const desktopMq = window.matchMedia('(min-width: 1025px)');
+      if (typeof desktopMq.addEventListener === 'function') {
+        desktopMq.addEventListener('change', (e) => {
+          if (e.matches) closeDrawer(false);
+        });
+      } else if (typeof desktopMq.addListener === 'function') {
+        desktopMq.addListener((e) => {
+          if (e.matches) closeDrawer(false);
+        });
+      }
+      window.addEventListener('resize', syncDrawerViewport, { passive: true });
     }
 
     // Short internal page opacity transition (never blocks navigation)
