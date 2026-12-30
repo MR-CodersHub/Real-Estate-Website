@@ -931,6 +931,78 @@
     }, { passive: true });
   }
 
+  /* ------------------------------------------------------------------------
+     Asset Classes Scatter Cluster Animation (Clusters at center → Scatters on view)
+     ------------------------------------------------------------------------ */
+  function initSpecScatter() {
+    const stage = document.querySelector('[data-spec-scatter]');
+    if (!stage) return;
+    const cards = [...stage.querySelectorAll('.spec-scatter__card')];
+    if (!cards.length) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rotations = [-9, 8, -5, 7, -6];
+
+    if (prefersReduced || window.innerWidth <= 980 || !('IntersectionObserver' in window)) {
+      stage.classList.add('is-scattered');
+      return;
+    }
+
+    // Compute exact offset vector pulling each card cleanly to dead-center stack
+    const computeOffsets = () => {
+      if (window.innerWidth <= 980) {
+        stage.classList.add('is-scattered');
+        return;
+      }
+      const sr = stage.getBoundingClientRect();
+      const scx = sr.left + sr.width / 2;
+      const scy = sr.top + sr.height / 2;
+      // Temporarily measure resting positions without current scatter transform
+      const wasScattered = stage.classList.contains('is-scattered');
+      stage.classList.add('is-scattered');
+      const prevTrans = cards.map((c) => c.style.transition);
+      cards.forEach((c) => { c.style.transition = 'none'; });
+      void stage.offsetHeight;
+
+      cards.forEach((card, i) => {
+        const cr = card.getBoundingClientRect();
+        const ccx = cr.left + cr.width / 2;
+        const ccy = cr.top + cr.height / 2;
+        const jitterX = [0, 10, -14, 16, -6][i] || 0;
+        const jitterY = [-8, 12, 10, -10, 4][i] || 0;
+        card.style.setProperty('--cx', `${(scx - ccx + jitterX).toFixed(1)}px`);
+        card.style.setProperty('--cy', `${(scy - ccy + jitterY).toFixed(1)}px`);
+        card.style.setProperty('--rot', `${rotations[i] || 0}deg`);
+      });
+
+      void stage.offsetHeight;
+      cards.forEach((c, i) => { c.style.transition = prevTrans[i]; });
+      if (!wasScattered) stage.classList.remove('is-scattered');
+    };
+
+    computeOffsets();
+
+    let timer = null;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => stage.classList.add('is-scattered'), 140);
+        } else {
+          if (timer) clearTimeout(timer);
+          stage.classList.remove('is-scattered');
+        }
+      });
+    }, { threshold: 0.22 });
+    obs.observe(stage);
+
+    let rRaf = 0;
+    window.addEventListener('resize', () => {
+      if (rRaf) cancelAnimationFrame(rRaf);
+      rRaf = requestAnimationFrame(computeOffsets);
+    }, { passive: true });
+  }
+
   function initFooterNewsletter() {
     const form = document.querySelector('#footerNewsletterForm');
     if (!form) return;
@@ -965,6 +1037,7 @@
     initAccordions();
     initCarousels();
     initStatsShelf();
+    initSpecScatter();
     initCustomSearchSelects();
     initFooterNewsletter();
   });

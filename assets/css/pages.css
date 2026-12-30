@@ -1349,16 +1349,199 @@
    -------------------------------------------------------------------------- */
 .spec-band {
   background:
-    radial-gradient(ellipse 65% 80% at 85% 20%, rgba(165, 138, 106, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 80% at 50% 50%, rgba(165, 138, 106, 0.1) 0%, transparent 66%),
     var(--bg-charcoal);
   border-top: 1px solid var(--border-dark-soft);
   border-bottom: 1px solid var(--border-dark-soft);
+  overflow-x: clip;
 }
 
 .spec-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(0.9rem, 1.5vw, 1.25rem);
+}
+
+/* Scatter Cluster Composition & Animation (Desktop / Laptop) */
+.spec-scatter {
+  position: relative;
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spec-scatter__center {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 440px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  opacity: 0;
+  transform: translateY(-38px) scale(0.86);
+  transition: opacity 0.72s var(--ease-editorial) 0.14s, transform 0.85s var(--ease-editorial) 0.14s;
+}
+
+.spec-scatter.is-scattered .spec-scatter__center {
+  opacity: 1;
+  transform: translateY(-38px) scale(1);
+}
+
+.spec-scatter__center .section-heading {
+  font-size: clamp(2.15rem, 3.6vw, 3.4rem);
+  line-height: 1.06;
+}
+
+.spec-scatter__cta {
+  margin-top: 0.35rem;
+}
+
+.spec-scatter__cards {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.spec-scatter .spec-scatter__card {
+  position: absolute;
+  width: 232px;
+  min-height: 192px;
+  padding: 1.35rem 1.3rem;
+  pointer-events: auto;
+  background: #14171A;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
+  transition:
+    transform 1.05s cubic-bezier(0.18, 0.9, 0.25, 1),
+    border-color var(--dur-med) var(--ease-smooth),
+    background-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
+  will-change: transform;
+}
+
+/* Balanced wide constellation — zero card-to-card or card-to-heading overlap */
+.spec-scatter__card[data-scatter-idx="0"] { top: 10px; left: 16%; z-index: 5; }
+.spec-scatter__card[data-scatter-idx="1"] { top: 10px; right: 16%; z-index: 4; }
+.spec-scatter__card[data-scatter-idx="2"] { top: 274px; left: 0%; z-index: 3; }
+.spec-scatter__card[data-scatter-idx="3"] { top: 274px; right: 0%; z-index: 2; }
+.spec-scatter__card[data-scatter-idx="4"] { bottom: 10px; left: 50%; margin-left: -116px; z-index: 6; }
+
+/* Tight stacked rotated cluster at center before scattering */
+.js-ready .spec-scatter:not(.is-scattered) .spec-scatter__card {
+  transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) rotate(var(--rot, 0deg)) scale(0.96);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62);
+}
+
+.js-ready .spec-scatter.is-scattered .spec-scatter__card {
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+.js-ready .spec-scatter.is-scattered .spec-scatter__card[data-scatter-idx="1"] { transition-delay: 45ms; }
+.js-ready .spec-scatter.is-scattered .spec-scatter__card[data-scatter-idx="2"] { transition-delay: 90ms; }
+.js-ready .spec-scatter.is-scattered .spec-scatter__card[data-scatter-idx="3"] { transition-delay: 135ms; }
+.js-ready .spec-scatter.is-scattered .spec-scatter__card[data-scatter-idx="4"] { transition-delay: 180ms; }
+
+.js-ready .spec-scatter.is-scattered .spec-scatter__card:hover {
+  transform: translate3d(0, -7px, 0) scale(1.03);
+  transition-delay: 0ms;
+  z-index: 8;
+}
+
+@media (max-width: 1180px) {
+  .spec-scatter {
+    min-height: 700px;
+  }
+
+  .spec-scatter__center {
+    max-width: 390px;
+    transform: translateY(-28px) scale(0.86);
+  }
+
+  .spec-scatter.is-scattered .spec-scatter__center {
+    transform: translateY(-28px) scale(1);
+  }
+
+  .spec-scatter .spec-scatter__card {
+    width: 204px;
+    min-height: 170px;
+    padding: 1.15rem 1.05rem;
+  }
+
+  .spec-scatter__card[data-scatter-idx="0"] { top: 8px; left: 8%; }
+  .spec-scatter__card[data-scatter-idx="1"] { top: 8px; right: 8%; }
+  .spec-scatter__card[data-scatter-idx="2"] { top: 256px; left: 0%; }
+  .spec-scatter__card[data-scatter-idx="3"] { top: 256px; right: 0%; }
+  .spec-scatter__card[data-scatter-idx="4"] { bottom: 8px; left: 50%; margin-left: -102px; }
+}
+
+@media (max-width: 980px) {
+  .spec-scatter {
+    min-height: auto;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .spec-scatter__center {
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 0;
+  }
+
+  .spec-scatter__cards {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    pointer-events: auto;
+  }
+
+  .spec-scatter .spec-scatter__card,
+  .js-ready .spec-scatter:not(.is-scattered) .spec-scatter__card,
+  .js-ready .spec-scatter.is-scattered .spec-scatter__card {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    margin: 0;
+    transform: none !important;
+  }
+
+  .spec-scatter__card[data-scatter-idx="4"] {
+    grid-column: 1 / -1;
+    max-width: 340px;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .spec-scatter__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-scatter__card[data-scatter-idx="4"] {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spec-scatter__center {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .js-ready .spec-scatter .spec-scatter__card {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .spec-card {
