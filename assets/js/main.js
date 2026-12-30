@@ -1003,6 +1003,259 @@
     }, { passive: true });
   }
 
+  /* ------------------------------------------------------------------------
+     Shared-Element FLIP Expand-to-Fullscreen Card Showcase
+     Applies cleanly to Service cards, Project cards & Property card photos
+     ------------------------------------------------------------------------ */
+  function initFlipShowcase() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let overlay = null;
+    let activeCard = null;
+    let activeGrid = null;
+    let isAnimating = false;
+
+    const ensureOverlay = () => {
+      if (overlay) return overlay;
+      overlay = document.createElement('div');
+      overlay.className = 'flip-showcase';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.innerHTML = `
+        <div class="flip-showcase__backdrop" data-flip-close></div>
+        <div class="flip-showcase__panel">
+          <div class="flip-showcase__topbar">
+            <span class="flip-showcase__eyebrow" data-flip-eyebrow></span>
+            <button type="button" class="flip-showcase__close" data-flip-close aria-label="Close expanded view">
+              <span>Close</span>
+              ${ICONS.close}
+            </button>
+          </div>
+          <div class="flip-showcase__grid">
+            <div class="flip-showcase__copy">
+              <div class="flip-showcase__meta" data-flip-meta></div>
+              <h2 class="flip-showcase__title" data-flip-title></h2>
+              <div class="flip-showcase__price" data-flip-price></div>
+              <p class="flip-showcase__desc" data-flip-desc></p>
+              <div class="flip-showcase__specs" data-flip-specs></div>
+              <div class="flip-showcase__actions">
+                <a class="btn btn--primary" data-flip-cta href="#"></a>
+                <button type="button" class="btn btn--outline" data-flip-close>Back to Grid</button>
+              </div>
+            </div>
+            <div class="flip-showcase__media">
+              <img data-flip-img src="" alt="" />
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(overlay);
+      overlay.querySelectorAll('[data-flip-close]').forEach((el) => el.addEventListener('click', closeShowcase));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeShowcase();
+      });
+      return overlay;
+    };
+
+    const extractData = (card) => {
+      if (card.classList.contains('svc-card')) {
+        const badge = card.querySelector('.svc-card__badge')?.textContent?.trim() || '';
+        const tag = card.querySelector('.svc-card__tag')?.textContent?.trim() || 'Advisory Service';
+        const title = card.querySelector('.svc-card__title')?.textContent?.trim() || '';
+        const desc = card.querySelector('.svc-card__text')?.textContent?.trim() || '';
+        const img = card.querySelector('.svc-card__media img');
+        const link = card.querySelector('.svc-card__foot a');
+        return {
+          eyebrow: `${badge ? badge + ' · ' : ''}${tag}`,
+          meta: 'VALEN Estates Advisory Discipline',
+          title,
+          price: '',
+          desc,
+          specs: ['Tailored Mandate', 'End-to-End Execution', 'Direct Advisor Desk'],
+          imgSrc: img?.getAttribute('src') || '',
+          imgAlt: img?.getAttribute('alt') || title,
+          ctaHref: link?.getAttribute('href') || 'contact.html',
+          ctaLabel: 'Enquire About Service'
+        };
+      }
+      if (card.classList.contains('project-card')) {
+        const cat = card.querySelector('.prop-card__type-tag')?.textContent?.trim() || 'Development';
+        const status = card.querySelector('.status-badge')?.textContent?.trim() || '';
+        const loc = card.querySelector('.project-card__body .meta-text')?.textContent?.trim() || '';
+        const title = card.querySelector('.project-card__body h3')?.textContent?.trim() || '';
+        const desc = card.querySelector('.project-card__body .lead-copy')?.textContent?.trim() || '';
+        const img = card.querySelector('.project-card__media img');
+        const link = card.querySelector('a[href]');
+        const progText = [...card.querySelectorAll('.project-card__body span')].map((s) => s.textContent.trim()).find((t) => /^\d+%$/.test(t));
+        const specs = [cat];
+        if (status) specs.push(status);
+        if (progText) specs.push(`Progress: ${progText}`);
+        return {
+          eyebrow: `${cat}${status ? ' · ' + status : ''}`,
+          meta: loc,
+          title,
+          price: '',
+          desc,
+          specs,
+          imgSrc: img?.getAttribute('src') || '',
+          imgAlt: img?.getAttribute('alt') || title,
+          ctaHref: link?.getAttribute('href') || 'contact.html',
+          ctaLabel: 'Schedule a Briefing'
+        };
+      }
+      // Property card
+      const idxMeta = card.querySelector('.prop-card__index')?.textContent?.trim() || '';
+      const type = card.querySelector('.prop-card__type-tag')?.textContent?.trim() || '';
+      const status = card.querySelector('.status-badge')?.textContent?.trim() || '';
+      const title = card.querySelector('.prop-card__title')?.textContent?.trim() || '';
+      const loc = card.querySelector('.prop-card__location')?.textContent?.trim() || '';
+      const desc = card.querySelector('.prop-card__excerpt')?.textContent?.trim() || '';
+      const price = card.querySelector('.prop-card__price')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+      const specs = [...card.querySelectorAll('.prop-card__specs > span')].map((s) => s.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const img = card.querySelector('.prop-card__media img');
+      const link = card.querySelector('.prop-card__title a') || card.querySelector('.prop-card__media');
+      return {
+        eyebrow: `${idxMeta ? idxMeta + ' · ' : ''}${type}${status ? ' · ' + status : ''}`,
+        meta: loc,
+        title,
+        price,
+        desc: desc || `${title} in ${loc}. Inspect full floor plans, gallery images, specifications, and location context in the property dossier.`,
+        specs,
+        imgSrc: img?.getAttribute('src') || '',
+        imgAlt: img?.getAttribute('alt') || title,
+        ctaHref: link?.getAttribute('href') || 'properties.html',
+        ctaLabel: 'Open Full Dossier'
+      };
+    };
+
+    const openShowcase = (card) => {
+      if (isAnimating || !card) return;
+      isAnimating = true;
+      const ui = ensureOverlay();
+      const panel = ui.querySelector('.flip-showcase__panel');
+      const data = extractData(card);
+
+      ui.querySelector('[data-flip-eyebrow]').textContent = data.eyebrow;
+      ui.querySelector('[data-flip-meta]').textContent = data.meta;
+      ui.querySelector('[data-flip-title]').textContent = data.title;
+      const priceEl = ui.querySelector('[data-flip-price]');
+      priceEl.textContent = data.price;
+      priceEl.style.display = data.price ? 'block' : 'none';
+      ui.querySelector('[data-flip-desc]').textContent = data.desc;
+      ui.querySelector('[data-flip-specs]').innerHTML = data.specs.map((s) => `<span class="flip-showcase__chip">${escapeHtml(s)}</span>`).join('');
+      const imgEl = ui.querySelector('[data-flip-img]');
+      imgEl.src = data.imgSrc;
+      imgEl.alt = data.imgAlt;
+      const cta = ui.querySelector('[data-flip-cta]');
+      cta.href = data.ctaHref;
+      cta.innerHTML = `${escapeHtml(data.ctaLabel)} ${ICONS.arrowRight}`;
+
+      activeCard = card;
+      activeGrid = card.closest('.svc-grid, .project-grid, .listings-grid, .grid-3, .grid-2');
+      const origin = card.getBoundingClientRect();
+
+      ui.classList.remove('is-content-ready');
+      panel.style.transition = 'none';
+      panel.style.transform = 'none';
+      ui.classList.add('is-open');
+      ui.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('no-scroll');
+
+      if (activeGrid) activeGrid.classList.add('has-flip-open');
+      card.classList.add('is-flip-source');
+
+      if (prefersReduced) {
+        ui.classList.add('is-content-ready');
+        isAnimating = false;
+        ui.querySelector('.flip-showcase__close')?.focus();
+        return;
+      }
+
+      const finalRect = panel.getBoundingClientRect();
+      const dx = (origin.left + origin.width / 2) - (finalRect.left + finalRect.width / 2);
+      const dy = (origin.top + origin.height / 2) - (finalRect.top + finalRect.height / 2);
+      const sx = Math.max(0.18, origin.width / Math.max(finalRect.width, 1));
+      const sy = Math.max(0.18, origin.height / Math.max(finalRect.height, 1));
+
+      panel.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      void panel.offsetWidth;
+
+      requestAnimationFrame(() => {
+        panel.style.transition = 'transform 580ms cubic-bezier(0.22, 1, 0.36, 1)';
+        panel.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+        ui.classList.add('is-content-ready');
+        setTimeout(() => {
+          isAnimating = false;
+          ui.querySelector('.flip-showcase__close')?.focus();
+        }, 590);
+      });
+    };
+
+    const closeShowcase = () => {
+      if (!overlay || !overlay.classList.contains('is-open') || isAnimating) return;
+      isAnimating = true;
+      const ui = overlay;
+      const panel = ui.querySelector('.flip-showcase__panel');
+      const card = activeCard;
+      const grid = activeGrid;
+
+      ui.classList.remove('is-content-ready');
+
+      const finish = () => {
+        ui.classList.remove('is-open');
+        ui.setAttribute('aria-hidden', 'true');
+        panel.style.transition = 'none';
+        panel.style.transform = 'none';
+        if (grid) grid.classList.remove('has-flip-open');
+        if (card) card.classList.remove('is-flip-source');
+        document.body.classList.remove('no-scroll');
+        activeCard = null;
+        activeGrid = null;
+        isAnimating = false;
+      };
+
+      if (prefersReduced || !card) {
+        finish();
+        return;
+      }
+
+      const origin = card.getBoundingClientRect();
+      const finalRect = panel.getBoundingClientRect();
+      const dx = (origin.left + origin.width / 2) - (finalRect.left + finalRect.width / 2);
+      const dy = (origin.top + origin.height / 2) - (finalRect.top + finalRect.height / 2);
+      const sx = Math.max(0.18, origin.width / Math.max(finalRect.width, 1));
+      const sy = Math.max(0.18, origin.height / Math.max(finalRect.height, 1));
+
+      panel.style.transition = 'transform 460ms cubic-bezier(0.4, 0, 0.2, 1)';
+      panel.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      setTimeout(finish, 465);
+    };
+
+    // Capture phase listener so .prop-card__media opens FLIP smoothly instead of jumping straight to page
+    document.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+
+      // Case 1: Property card photo thumbnail opens FLIP preview (title / "View" still navigate directly)
+      const propMedia = e.target.closest('.prop-card__media');
+      if (propMedia) {
+        const card = propMedia.closest('.prop-card');
+        if (card) {
+          e.preventDefault();
+          e.stopPropagation();
+          openShowcase(card);
+        }
+        return;
+      }
+
+      // Case 2: Service card or Project card body opens FLIP preview (direct links/buttons inside still work)
+      if (e.target.closest('a, button')) return;
+      const card = e.target.closest('.svc-card, .project-card');
+      if (card) {
+        e.preventDefault();
+        openShowcase(card);
+      }
+    }, true);
+  }
+
   function initFooterNewsletter() {
     const form = document.querySelector('#footerNewsletterForm');
     if (!form) return;
@@ -1038,6 +1291,7 @@
     initCarousels();
     initStatsShelf();
     initSpecScatter();
+    initFlipShowcase();
     initCustomSearchSelects();
     initFooterNewsletter();
   });
