@@ -125,6 +125,16 @@
   .contact-layout,
   .split-editorial,
   .split-editorial--reverse,
+  .article-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-featured__media {
+    height: auto;
+    max-height: 320px;
+    aspect-ratio: 16 / 9;
+  }
+
   .blog-featured {
     grid-template-columns: 1fr;
   }
@@ -419,6 +429,27 @@
 
   .agent-modal-stats {
     grid-template-columns: 1fr;
+  }
+
+  .read-digest-item {
+    grid-template-columns: 74px 1fr;
+  }
+
+  .read-digest-item img {
+    width: 74px;
+    height: 60px;
+  }
+
+  .read-digest-item svg {
+    display: none;
+  }
+
+  .article-nav-row {
+    grid-template-columns: 1fr;
+  }
+
+  .article-nav-card--next {
+    text-align: left;
   }
 
   .prop-card__body {

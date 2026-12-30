@@ -705,7 +705,15 @@
           const listings = Store.getProperties().filter((p) => p.agentId === a.id);
           UI.openModal(`
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;align-items:start;">
-              <img src="${UI.escapeHtml(a.image)}" alt="${UI.escapeHtml(a.name)}" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;" />
+              <div class="agent-modal-left">
+                <img src="${UI.escapeHtml(a.image)}" alt="${UI.escapeHtml(a.name)}" />
+                <div class="agent-modal-quick">
+                  <div class="agent-modal-quick__row"><span>Direct</span><a href="tel:+919876543210">${UI.escapeHtml(a.phone)}</a></div>
+                  <div class="agent-modal-quick__row"><span>Territory</span><strong>${UI.escapeHtml(a.location)}</strong></div>
+                  <div class="agent-modal-quick__row"><span>Languages</span><strong>${UI.escapeHtml(a.languages)}</strong></div>
+                  <div class="agent-modal-quick__row"><span>Availability</span><strong>Mon – Sat &middot; By Appt.</strong></div>
+                </div>
+              </div>
               <div>
                 <span class="eyebrow">${UI.escapeHtml(a.role)}</span>
                 <h2 class="section-heading" style="margin:0.6rem 0 0.75rem;">${UI.escapeHtml(a.name)}</h2>
@@ -780,78 +788,148 @@
     const articles = window.VALEN_ARTICLES || [];
     const pills = document.querySelectorAll('[data-blog-filter]');
 
-    const openArticle = (articleId) => {
-      const a = articles.find((x) => x.id === articleId);
-      if (!a) return;
-      const related = articles.filter((x) => x.id !== a.id).slice(0, 3);
-      UI.openModal(`
-        <span class="eyebrow">${UI.escapeHtml(a.category)} · ${UI.escapeHtml(a.date)} · ${UI.escapeHtml(a.readTime)}</span>
-        <h2 class="section-heading" style="margin:0.75rem 0 1.25rem;">${UI.escapeHtml(a.title)}</h2>
-        <img src="${UI.escapeHtml(a.image)}" alt="${UI.escapeHtml(a.title)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:1.5rem;" />
-        <p class="meta-text" style="margin-bottom:1.25rem;">By ${UI.escapeHtml(a.author)}</p>
-        <div style="display:flex;flex-direction:column;gap:1.1rem;font-size:0.96rem;line-height:1.78;color:var(--text-light);margin-bottom:2.25rem;">
-          ${(a.content || []).map((para) => `<p>${UI.escapeHtml(para)}</p>`).join('')}
-        </div>
-        <div style="border-top:1px solid var(--border-dark-soft);padding-top:1.75rem;">
-          <span class="eyebrow">Related Insights</span>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;">
-            ${related.map((r) => `
-              <button type="button" data-open-article="${UI.escapeHtml(r.id)}" style="text-align:left;border:1px solid var(--border-dark-soft);padding:0.85rem;background:var(--bg-deep-soft);">
-                <div class="meta-text" style="color:var(--accent-bronze-light);margin-bottom:0.3rem;">${UI.escapeHtml(r.category)}</div>
-                <div style="font-family:var(--font-serif);font-size:1.15rem;color:var(--text-white);line-height:1.25;">${UI.escapeHtml(r.title)}</div>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `);
-      document.querySelectorAll('[data-open-article]').forEach((b) => {
-        b.addEventListener('click', () => openArticle(b.getAttribute('data-open-article')));
-      });
-    };
-
     const feat = articles.find((x) => x.featured) || articles[0];
     if (featuredRoot && feat) {
+      const featUrl = `blog-details.html?id=${encodeURIComponent(feat.id)}`;
       featuredRoot.innerHTML = `
         <article class="blog-featured">
-          <div class="blog-featured__media"><img src="${UI.escapeHtml(feat.image)}" alt="${UI.escapeHtml(feat.title)}" /></div>
+          <a href="${featUrl}" class="blog-featured__media" aria-label="Read ${UI.escapeHtml(feat.title)}"><img src="${UI.escapeHtml(feat.image)}" alt="${UI.escapeHtml(feat.title)}" /></a>
           <div class="blog-featured__body">
             <span class="eyebrow">${UI.escapeHtml(feat.category)} · Featured Insight</span>
-            <h2 class="section-heading" style="margin:0.85rem 0 1rem;font-size:clamp(1.85rem,3vw,2.65rem);">${UI.escapeHtml(feat.title)}</h2>
-            <p class="lead-copy" style="font-size:0.9rem;margin-bottom:1.5rem;">${UI.escapeHtml(feat.excerpt)}</p>
-            <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn--primary btn--sm" data-open-article="${UI.escapeHtml(feat.id)}">Read Article</button>
+            <h2 class="section-heading" style="margin:0.75rem 0 0.85rem;font-size:clamp(1.65rem,2.4vw,2.2rem);"><a href="${featUrl}">${UI.escapeHtml(feat.title)}</a></h2>
+            <p class="lead-copy" style="font-size:0.88rem;margin-bottom:1.3rem;">${UI.escapeHtml(feat.excerpt)}</p>
+            <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+              <a href="${featUrl}" class="btn btn--primary btn--sm">Read Article</a>
               <span class="meta-text">${UI.escapeHtml(feat.date)} · ${UI.escapeHtml(feat.readTime)}</span>
             </div>
           </div>
         </article>`;
-      featuredRoot.querySelector('[data-open-article]')?.addEventListener('click', () => openArticle(feat.id));
     }
 
     const render = (cat) => {
       const list = cat && cat !== 'All' ? articles.filter((a) => a.category === cat) : articles.filter((a) => !a.featured);
-      gridRoot.innerHTML = list.map((a) => `
+      gridRoot.innerHTML = list.map((a) => {
+        const url = `blog-details.html?id=${encodeURIComponent(a.id)}`;
+        return `
         <article class="article-card reveal is-visible">
-          <div class="article-card__media"><img src="${UI.escapeHtml(a.image)}" alt="${UI.escapeHtml(a.title)}" loading="lazy" /></div>
+          <a href="${url}" class="article-card__media article-card__link" aria-label="Read ${UI.escapeHtml(a.title)}"><img src="${UI.escapeHtml(a.image)}" alt="${UI.escapeHtml(a.title)}" loading="lazy" /></a>
           <div class="article-card__meta"><span>${UI.escapeHtml(a.category)}</span><span>·</span><span>${UI.escapeHtml(a.readTime)}</span></div>
-          <h3>${UI.escapeHtml(a.title)}</h3>
+          <h3><a href="${url}">${UI.escapeHtml(a.title)}</a></h3>
           <p>${UI.escapeHtml(a.excerpt)}</p>
-          <button type="button" class="link-arrow" data-open-article="${UI.escapeHtml(a.id)}">Read Story ${UI.ICONS.arrowRight}</button>
-        </article>
-      `).join('');
-      gridRoot.querySelectorAll('[data-open-article]').forEach((b) => {
-        b.addEventListener('click', () => openArticle(b.getAttribute('data-open-article')));
-      });
+          <a href="${url}" class="link-arrow">Read Story ${UI.ICONS.arrowRight}</a>
+        </article>`;
+      }).join('');
+    };
+
+    const activateTopic = (cat) => {
+      pills.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-blog-filter') === cat));
+      render(cat);
     };
 
     pills.forEach((btn) => {
+      btn.addEventListener('click', () => activateTopic(btn.getAttribute('data-blog-filter')));
+    });
+
+    document.querySelectorAll('[data-jump-topic]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        pills.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        render(btn.getAttribute('data-blog-filter'));
+        activateTopic(btn.getAttribute('data-jump-topic'));
+        gridRoot.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     });
 
     render('All');
+  }
+
+  /* ------------------------------------------------------------------------
+     10B. BLOG DETAILS PAGE (Dynamic Single File via ?id=...)
+     ------------------------------------------------------------------------ */
+  function initBlogDetailPage() {
+    const root = document.querySelector('#blogDetailRoot');
+    if (!root) return;
+    const articles = window.VALEN_ARTICLES || [];
+    const reqId = queryParam('id');
+    const idx = Math.max(0, articles.findIndex((x) => x.id === reqId));
+    const a = articles[idx] || articles[0];
+    if (!a) return;
+
+    document.title = `${a.title} — VALEN Estates`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', a.excerpt || '');
+    const metaTop = document.querySelector('#blogDetailMetaTop');
+    if (metaTop) metaTop.textContent = `${a.category} · ${a.date}`;
+
+    const prevArt = articles[(idx - 1 + articles.length) % articles.length];
+    const nextArt = articles[(idx + 1) % articles.length];
+    const related = articles.filter((x) => x.id !== a.id).slice(0, 3);
+    const paras = a.content || [];
+
+    root.innerHTML = `
+      <header class="article-detail-header reveal is-visible">
+        <div class="article-detail-meta">
+          <span>${UI.escapeHtml(a.category)}</span>
+          <span>·</span>
+          <span>${UI.escapeHtml(a.date)}</span>
+          <span>·</span>
+          <span>${UI.escapeHtml(a.readTime)}</span>
+        </div>
+        <h1 class="article-detail-title">${UI.escapeHtml(a.title)}</h1>
+        <p class="article-detail-lead">${UI.escapeHtml(a.excerpt)}</p>
+      </header>
+
+      <div class="article-detail-hero reveal is-visible">
+        <img src="${UI.escapeHtml(a.image)}" alt="${UI.escapeHtml(a.title)}" />
+      </div>
+
+      <div class="article-detail-layout">
+        <div>
+          <article class="article-detail-prose">
+            ${paras.map((para, i) => i === 1 ? `<blockquote class="article-pullquote">&ldquo;${UI.escapeHtml(a.excerpt)}&rdquo;</blockquote><p>${UI.escapeHtml(para)}</p>` : `<p>${UI.escapeHtml(para)}</p>`).join('')}
+          </article>
+
+          <div class="article-nav-row">
+            <a href="blog-details.html?id=${encodeURIComponent(prevArt.id)}" class="article-nav-card">
+              <span>Previous Story</span>
+              <strong>${UI.escapeHtml(prevArt.title)}</strong>
+            </a>
+            <a href="blog-details.html?id=${encodeURIComponent(nextArt.id)}" class="article-nav-card article-nav-card--next">
+              <span>Next Story</span>
+              <strong>${UI.escapeHtml(nextArt.title)}</strong>
+            </a>
+          </div>
+        </div>
+
+        <aside class="detail-sidebar">
+          <div class="sidebar-card">
+            <span class="eyebrow">Article Dossier</span>
+            <div class="agent-modal-quick" style="margin-top:1.1rem;">
+              <div class="agent-modal-quick__row"><span>Author</span><strong>${UI.escapeHtml(a.author)}</strong></div>
+              <div class="agent-modal-quick__row"><span>Category</span><strong>${UI.escapeHtml(a.category)}</strong></div>
+              <div class="agent-modal-quick__row"><span>Published</span><strong>${UI.escapeHtml(a.date)}</strong></div>
+              <div class="agent-modal-quick__row"><span>Read Time</span><strong>${UI.escapeHtml(a.readTime)}</strong></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.65rem;margin-top:1.25rem;">
+              <a href="contact.html?ref=${encodeURIComponent('Journal: ' + a.title)}" class="btn btn--primary btn--sm" style="width:100%;">Discuss This Topic</a>
+              <a href="${UI.buildWhatsAppHref('Hello, I just read "' + a.title + '" and would like to speak with an advisor.')}" target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="width:100%;">WhatsApp Advisory</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    const relGrid = document.querySelector('#blogRelatedGrid');
+    if (relGrid) {
+      relGrid.innerHTML = related.map((r) => {
+        const url = `blog-details.html?id=${encodeURIComponent(r.id)}`;
+        return `
+          <article class="article-card reveal is-visible">
+            <a href="${url}" class="article-card__media article-card__link" aria-label="Read ${UI.escapeHtml(r.title)}"><img src="${UI.escapeHtml(r.image)}" alt="${UI.escapeHtml(r.title)}" loading="lazy" /></a>
+            <div class="article-card__meta"><span>${UI.escapeHtml(r.category)}</span><span>·</span><span>${UI.escapeHtml(r.readTime)}</span></div>
+            <h3><a href="${url}">${UI.escapeHtml(r.title)}</a></h3>
+            <p>${UI.escapeHtml(r.excerpt)}</p>
+            <a href="${url}" class="link-arrow">Read Story ${UI.ICONS.arrowRight}</a>
+          </article>`;
+      }).join('');
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1206,6 +1284,7 @@
     if (page === 'projects') initProjectsPage();
     if (page === 'agents') initAgentsPage();
     if (page === 'blog') initBlogPage();
+    if (page === 'blog-details') initBlogDetailPage();
     if (page === 'testimonials') initTestimonialsPage();
     if (page === 'contact') initContactPage();
     if (page === 'admin') initAdminPage();

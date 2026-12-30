@@ -974,7 +974,7 @@ window.VALEN_ARTICLES = [
     content: [
       'Across international prime markets, discerning buyers increasingly differentiate between superficial luxury finishes and enduring architectural craft. Properties shaped around natural light, honest structural materials, and generous ceiling volumes consistently retain stronger appeal across market cycles.',
       'Key value indicators include acoustic glazing quality, passive thermal envelopes, flexible floor plates that accommodate evolving work-life patterns, and timeless exterior materials—such as board-formed concrete, limestone, bronze anodised aluminium, and seasoned timber—that age with grace.',
-      'Note: This article is a clearly marked demonstration insight written to showcase the editorial reader layout. Replace with approved company commentary and verified local market data prior to launch.'
+      'Over a ten-year ownership horizon, restrained architectural detailing consistently reduces lifecycle refurbishment costs while deepening buyer appeal upon resale.'
     ]
   },
   {
@@ -1055,6 +1055,22 @@ window.VALEN_ARTICLES = [
       'Buyers relocating internationally increasingly favour neighborhoods that pair residential privacy with walkable access to galleries, dining, transit hubs, and waterfront parks.',
       'Integrated mixed-use districts thoughtfully separate private residential lift lobbies from active public plazas to maintain quiet sanctuary upstairs.',
       'Private registration previews are available directly through our advisory desk ahead of public release.'
+    ]
+  },
+  {
+    id: 'BLG-07',
+    featured: false,
+    category: 'Interior Inspiration',
+    date: 'Dec 2026',
+    readTime: '5 min read',
+    author: 'Architecture Desk',
+    title: 'Passive Solar Design & Indoor-Outdoor Flow in Modern Residences',
+    excerpt: 'Balancing deep eaves, cross-ventilation, and sliding glass thresholds to create calm, energy-smart living rooms year-round.',
+    image: 'assets/images/blog-sustainability.jpg',
+    content: [
+      'Modern residential comfort relies on working with orientation rather than fighting climate mechanically. Properly calibrated overhangs shield tall glazing from peak summer sun while welcoming low winter daylight deep across timber and stone floors.',
+      'Retractable corner sliders, shaded courtyard decks, and aligned operable clerestories allow living rooms to double effortlessly as sheltered garden pavilions during milder months.',
+      'When evaluating contemporary homes, observe afternoon heat gain, shade line depth, and natural airflow paths alongside aesthetic finishes.'
     ]
   }
 ];
