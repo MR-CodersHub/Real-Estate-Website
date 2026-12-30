@@ -1206,6 +1206,10 @@
     opacity: 1;
     pointer-events: auto;
   }
+
+  .home-stats__shelf .stat-book:nth-child(n + 5) {
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
