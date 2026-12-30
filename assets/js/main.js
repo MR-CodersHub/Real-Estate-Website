@@ -846,6 +846,91 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Home Stats 3D Book-Spine Shelf Accordion (Click / Hover / Keyboard / Auto)
+     ------------------------------------------------------------------------ */
+  function initStatsShelf() {
+    const shelf = document.querySelector('.home-stats__shelf');
+    if (!shelf) return;
+    const books = [...shelf.querySelectorAll('[data-stat-book]')];
+    if (!books.length) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = Math.max(0, books.findIndex((b) => b.classList.contains('is-active')));
+    let timer = null;
+    let inView = false;
+    let userPaused = false;
+
+    const activate = (idx) => {
+      current = ((idx % books.length) + books.length) % books.length;
+      books.forEach((b, i) => {
+        const active = i === current;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    };
+
+    const stopAuto = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      if (prefersReduced || userPaused || !inView || window.innerWidth <= 900) return;
+      timer = setInterval(() => activate(current + 1), 3400);
+    };
+
+    books.forEach((book, idx) => {
+      book.addEventListener('click', () => activate(idx));
+      book.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && window.innerWidth > 900) activate(idx);
+      });
+      book.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate(idx);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (idx + 1) % books.length;
+          activate(next);
+          books[next].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (idx - 1 + books.length) % books.length;
+          activate(prev);
+          books[prev].focus();
+        }
+      });
+    });
+
+    shelf.addEventListener('pointerenter', () => { userPaused = true; stopAuto(); });
+    shelf.addEventListener('pointerleave', () => { userPaused = false; startAuto(); });
+    shelf.addEventListener('focusin', () => { userPaused = true; stopAuto(); });
+    shelf.addEventListener('focusout', () => { userPaused = false; startAuto(); });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          inView = entry.isIntersecting;
+          if (inView) startAuto();
+          else stopAuto();
+        });
+      }, { threshold: 0.25 });
+      obs.observe(shelf);
+    } else {
+      inView = true;
+      startAuto();
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 900) stopAuto();
+      else startAuto();
+    }, { passive: true });
+  }
+
   function initFooterNewsletter() {
     const form = document.querySelector('#footerNewsletterForm');
     if (!form) return;
@@ -879,6 +964,7 @@
     initScrollMotion();
     initAccordions();
     initCarousels();
+    initStatsShelf();
     initCustomSearchSelects();
     initFooterNewsletter();
   });

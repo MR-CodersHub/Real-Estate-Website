@@ -907,6 +907,7 @@
 .home-stats-band {
   position: relative;
   padding-block: clamp(3rem, 5.2vw, 4.5rem);
+  overflow-x: clip;
   background:
     radial-gradient(ellipse 70% 100% at 50% 0%, rgba(165, 138, 106, 0.09) 0%, transparent 70%),
     var(--bg-charcoal);
@@ -925,10 +926,305 @@
   pointer-events: none;
 }
 
+.home-stats__head {
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
 .home-stats__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+/* 3D Rotating Book-Spine Shelf Accordion (10 Volumes) */
+.home-stats__shelf {
+  --book-cover-w: 360px;
+  --book-spine-w: 66px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 318px;
+  margin-inline: auto;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+}
+
+.stat-book {
+  position: relative;
+  flex: 0 0 var(--book-spine-w);
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition:
+    flex-basis 0.82s var(--ease-editorial),
+    transform 0.55s var(--ease-editorial);
+}
+
+.stat-book.is-active {
+  flex: 0 0 var(--book-cover-w);
+  cursor: default;
+}
+
+.stat-book:not(.is-active):hover {
+  transform: translateY(-6px);
+}
+
+.stat-book:focus-visible {
+  outline: 1.5px solid var(--accent-bronze-light);
+  outline-offset: 5px;
+}
+
+/* Collapsed vertical book spine face */
+.stat-book__spine {
+  position: absolute;
+  inset: 0;
+  width: var(--book-spine-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.35rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg) translateZ(0);
+  opacity: 1;
+  transition:
+    transform 0.82s var(--ease-editorial),
+    opacity 0.45s var(--ease-smooth),
+    box-shadow 0.5s var(--ease-smooth),
+    border-color var(--dur-fast);
+  box-shadow: inset -6px 0 14px rgba(0, 0, 0, 0.32), 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+.stat-book:not(.is-active):hover .stat-book__spine {
+  border-color: rgba(193, 166, 135, 0.58);
+  box-shadow: inset -4px 0 12px rgba(0, 0, 0, 0.25), 0 22px 42px rgba(0, 0, 0, 0.48);
+}
+
+.stat-book.is-active .stat-book__spine {
+  transform: rotateY(-88deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stat-book__spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stat-book__spine-num {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  padding-top: 0.75rem;
+  border-top: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+/* Muted architectural spine tones matching VALEN Estates palette */
+.stat-book--bronze .stat-book__spine {
+  background: linear-gradient(180deg, #9B7F5E 0%, #7C6348 100%);
+  color: #F8F5F0;
+  border-color: rgba(241, 238, 232, 0.22);
+}
+
+.stat-book--charcoal .stat-book__spine {
+  background: linear-gradient(180deg, #2B2F35 0%, #1C1F23 100%);
+  color: #EAE7E1;
+  border-color: rgba(193, 166, 135, 0.25);
+}
+
+.stat-book--ivory .stat-book__spine {
+  background: linear-gradient(180deg, #EAE5DC 0%, #D2CBC0 100%);
+  color: #16191C;
+  border-color: rgba(17, 19, 21, 0.16);
+}
+
+.stat-book--slate .stat-book__spine {
+  background: linear-gradient(180deg, #1E2226 0%, #131518 100%);
+  color: var(--accent-bronze-light);
+  border-color: rgba(193, 166, 135, 0.34);
+}
+
+.stat-book--stone .stat-book__spine {
+  background: linear-gradient(180deg, #C7BEB0 0%, #ABA090 100%);
+  color: #16191C;
+  border-color: rgba(17, 19, 21, 0.16);
+}
+
+.stat-book--espresso .stat-book__spine {
+  background: linear-gradient(180deg, #43372B 0%, #261F18 100%);
+  color: #ECE3D6;
+  border-color: rgba(193, 166, 135, 0.34);
+}
+
+.stat-book--sage .stat-book__spine {
+  background: linear-gradient(180deg, #3A433A 0%, #212721 100%);
+  color: #E2E9DF;
+  border-color: rgba(184, 196, 178, 0.32);
+}
+
+.stat-book--taupe .stat-book__spine {
+  background: linear-gradient(180deg, #756A5E 0%, #524A41 100%);
+  color: #F4F0EA;
+  border-color: rgba(241, 238, 232, 0.24);
+}
+
+.stat-book--graphite .stat-book__spine {
+  background: linear-gradient(180deg, #323941 0%, #1F242A 100%);
+  color: #DCE3EA;
+  border-color: rgba(169, 182, 196, 0.28);
+}
+
+.stat-book--pearl .stat-book__spine {
+  background: linear-gradient(180deg, #F1EEE8 0%, #DDD7CC 100%);
+  color: #16191C;
+  border-color: rgba(17, 19, 21, 0.16);
+}
+
+/* Expanded front-facing monograph cover card */
+.stat-book .stat-book__cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--book-cover-w);
+  height: 100%;
+  justify-content: space-between;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(88deg) translateZ(1px);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: -8px 18px 46px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.82s var(--ease-editorial),
+    opacity 0.48s var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth);
+}
+
+.stat-book.is-active .stat-book__cover {
+  transform: rotateY(0deg) translateZ(0);
+  opacity: 1;
+  pointer-events: auto;
+  border-color: rgba(193, 166, 135, 0.42);
+}
+
+.stat-book.is-active .stat-book__cover::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.stat-book--bronze .stat-book__cover {
+  background: linear-gradient(155deg, rgba(165, 138, 106, 0.16) 0%, rgba(17, 19, 21, 0.96) 62%);
+}
+
+.stat-book--ivory .stat-book__cover {
+  background: linear-gradient(155deg, rgba(241, 238, 232, 0.08) 0%, rgba(20, 23, 26, 0.96) 60%);
+}
+
+.stat-book--stone .stat-book__cover {
+  background: linear-gradient(155deg, rgba(199, 190, 176, 0.12) 0%, rgba(19, 22, 25, 0.96) 62%);
+}
+
+.stat-book--espresso .stat-book__cover {
+  background: linear-gradient(155deg, rgba(142, 116, 86, 0.18) 0%, rgba(17, 19, 21, 0.96) 62%);
+}
+
+.stat-book--sage .stat-book__cover {
+  background: linear-gradient(155deg, rgba(155, 172, 148, 0.14) 0%, rgba(17, 19, 21, 0.96) 62%);
+}
+
+.stat-book--taupe .stat-book__cover {
+  background: linear-gradient(155deg, rgba(165, 138, 106, 0.13) 0%, rgba(20, 22, 25, 0.96) 62%);
+}
+
+.stat-book--graphite .stat-book__cover {
+  background: linear-gradient(155deg, rgba(140, 154, 168, 0.14) 0%, rgba(17, 19, 21, 0.96) 62%);
+}
+
+.stat-book--pearl .stat-book__cover {
+  background: linear-gradient(155deg, rgba(241, 238, 232, 0.1) 0%, rgba(20, 23, 26, 0.96) 60%);
+}
+
+@media (max-width: 1120px) {
+  .home-stats__shelf {
+    --book-cover-w: 310px;
+    --book-spine-w: 52px;
+    gap: 0.62rem;
+    height: 300px;
+  }
+
+  .stat-book__spine-title {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+
+  .stat-book__spine-num {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-stats__shelf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    gap: 1rem;
+    perspective: none;
+  }
+
+  .stat-book,
+  .stat-book.is-active {
+    flex: none;
+    height: auto;
+    transform: none !important;
+  }
+
+  .stat-book__spine {
+    display: none;
+  }
+
+  .stat-book .stat-book__cover,
+  .stat-book.is-active .stat-book__cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-stats__shelf {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-book .stat-book__cover,
+  .stat-book.is-active .stat-book__cover {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-book,
+  .stat-book__spine,
+  .stat-book__cover {
+    transition: none !important;
+  }
 }
 
 .stat-card {
